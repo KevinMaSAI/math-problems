@@ -1,0 +1,3 @@
+Generation seconds: 39.970973299990874
+All 0 <= n <= 384 certified by signs at increasing rational samples.
+Total seconds: 76.43906679999782

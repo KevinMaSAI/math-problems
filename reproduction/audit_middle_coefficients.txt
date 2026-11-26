@@ -1,0 +1,7 @@
+385 71 exact match
+599 95 exact match
+1000 68 exact match
+1451 84 exact match
+2999 102 exact match
+3000 96 exact match
+5999 32 exact match

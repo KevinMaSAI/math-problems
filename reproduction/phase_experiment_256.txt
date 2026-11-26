@@ -1,0 +1,4 @@
+n through 256
+mismatches at interior nodes: []
+Exact proof for tested n: Q(0)>0, signs at ordered rational nodes alternate, and the sign at -infinity is (-1)^floor(n/2).
+Seconds: 105.18190409999806

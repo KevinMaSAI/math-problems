@@ -1,0 +1,10 @@
+compact low x milli-upper-bound 895
+compact moderate x milli-upper-bound 712
+right milli-upper-bound 164
+n 6000 shifted True worst j 7 ratio ceiling per mille 989
+Generation seconds: 0.00014620000729337335
+All 0 <= n <= 10 certified by signs at increasing rational samples.
+Total seconds: 0.0004175000067334622
+38 endpoint signs and the transition order certified for every n from 385 through 385.
+Total seconds: 27.017
+Portability smoke test passed in separate directory.

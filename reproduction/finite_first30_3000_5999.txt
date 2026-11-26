@@ -1,0 +1,8 @@
+verified through n = 3499
+verified through n = 3999
+verified through n = 4499
+verified through n = 4999
+verified through n = 5499
+verified through n = 5999
+All 30 endpoint signs verified for every n from 3000 through 5999.
+Total seconds: 180.728

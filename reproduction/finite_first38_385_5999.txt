@@ -1,0 +1,13 @@
+verified through n = 884
+verified through n = 1384
+verified through n = 1884
+verified through n = 2384
+verified through n = 2884
+verified through n = 3384
+verified through n = 3884
+verified through n = 4384
+verified through n = 4884
+verified through n = 5384
+verified through n = 5884
+38 endpoint signs and the transition order certified for every n from 385 through 5999.
+Total seconds: 552.170
