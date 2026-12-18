@@ -1,0 +1,75 @@
+Checking audit_bulk_constants.py
+local0 milli-upper-bound 573674
+local1 milli-upper-bound 65596
+local2 milli-upper-bound 14665
+right milli-upper-bound 598
+mid milli-upper-bound 707
+small milli-upper-bound 845
+Checking audit_compact_39.py
+compact low x milli-upper-bound 895
+compact moderate x milli-upper-bound 712
+right milli-upper-bound 164
+Checking left_effective_margins.py
+1 153 100 1359
+2 264 100 1317
+3 375 100 1299
+4 486 100 1288
+5 597 100 1281
+6 708 100 1275
+7 819 100 1270
+8 930 100 1266
+9 1041 100 1262
+10 1152 100 1258
+11 1263 100 1255
+12 1374 100 1252
+13 1485 100 1249
+14 1596 100 1246
+15 1707 100 1243
+16 1818 100 1241
+17 1929 100 1238
+18 2040 100 1235
+19 2151 100 1233
+20 2262 100 1230
+21 2373 100 1228
+22 2484 100 1225
+23 2595 100 1223
+24 2706 100 1220
+25 2817 100 1218
+26 2928 100 1215
+27 3039 100 1213
+28 3150 100 1211
+29 3261 100 1208
+30 3372 100 1206
+All 30 sign margins strictly exceed exp(2*sqrt(2)*R)/(20*R^(3/2)).
+Checking left_transfer_cert.py 6000 --shifted
+n 6000 shifted True worst j 7 ratio ceiling per mille 989
+Checking audit_middle_coefficients.py
+385 71 exact match
+599 95 exact match
+1000 68 exact match
+1451 84 exact match
+2999 102 exact match
+3000 96 exact match
+5999 32 exact match
+Checking finite_phase_fast.py 384
+Generation seconds: 32.87005070000305
+All 0 <= n <= 384 certified by signs at increasing rational samples.
+Total seconds: 62.77429359999951
+Checking finite_first38.py 385 2999
+verified through n = 884
+verified through n = 1384
+verified through n = 1884
+verified through n = 2384
+verified through n = 2884
+38 endpoint signs and the transition order certified for every n from 385 through 2999.
+Total seconds: 157.458
+Checking finite_first30.py 3000 5999
+verified through n = 3499
+verified through n = 3999
+verified through n = 4499
+verified through n = 4999
+verified through n = 5499
+verified through n = 5999
+All 30 endpoint signs verified for every n from 3000 through 5999.
+Total seconds: 169.698
+All arithmetic replays succeeded. See README_PROOF.md for the analytic proof.

@@ -1,0 +1,3 @@
+compact low x milli-upper-bound 895
+compact moderate x milli-upper-bound 712
+right milli-upper-bound 164

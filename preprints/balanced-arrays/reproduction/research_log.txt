@@ -1,0 +1,21 @@
+2026-11-26 UTC, initial cycle
+- Public source check completed; exact coverage and unavailable local-proof distinction recorded.
+- Built sorted-target DP and independent two-pair formula. Cross-checked through 16, integer Sturm through 100 and a subsequent bounded check through 160 separately recorded if it completes.
+- Analytic route: tetrahedral change of variables; exact global modulus maximum; excluded incorrect shortcut of discarding wrong-sign large-r points at a fixed global gap. Quantified their scale n/r. Left argument change supplies correct index, rather than guessing an index from a cosine. Right endpoint walk tracks lattice parity.
+- Wrote a self-contained non-effective eventual proof draft; separate audit of phase monotonicity made that part fully explicit. Fixed singleton multiplicities also give real-rooted contributions, but not necessarily their sum. No claim of all-n resolution.
+- Next: get numerical bounds outside/in the local Gaussian neighborhoods; use finite, exact phase-interval verification for the endpoint signs; replace tail convergence over the coarse coefficient majorants by torus-integral error comparisons where advantageous.
+## Exact experiments and elapsed time
+- Request received 2026-11-26 01:04:18 UTC. This checkpoint assembled at about 01:16 UTC, roughly 12 minutes elapsed.
+- Independent DP versus two-pair coefficients through n=16. A third singleton-profile enumeration agreed through n=12.
+- Integer Sturm confirmed full degree and distinct negative roots through n=100. Program wall time in the measured n<=100 rerun: 8.824 s, independent of the earlier n<=40 run.
+- Separate sign certificates at rational phase-inspired points established distinct negative roots for all n<=256. Root placement used floating point ONLY to propose points, never to certify signs. The largest run reported 105.182 s with simultaneous experiments.
+- Exact alternating-series sign certificates at 80 dyadic left-limit points; 0.118 s. This cuts out any need to numerically guess the first 80 signs of the limiting entire function, but NOT the need to transfer them to all sufficiently large finite n with a verified bound.
+- Aggregate CPU across all calls, token consumption and billable/tool quota were not provided; no estimate is claimed.
+
+## Reproduce with Python 3, standard library only
+    python -B exact_counts.py --dp 16 --sturm 100
+    python -B audit_counts.py
+    python -B phase_sign_experiment.py 256
+    python -B left_anchor_signs.py 80
+
+All output files represent bounded checks. For the all-n attempt, read research_report.md, then structure_and_phase.md and effective_bounds.md. The latter includes a simplified four-saddle treatment at the right end, plus exact Gaussian geometry and a quantitative left comparison. The proof remains non-effective overall.

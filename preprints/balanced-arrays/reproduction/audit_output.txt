@@ -1,0 +1,1 @@
+Independent profile counts and opposing-pair coordinate mapping verified through n=12.

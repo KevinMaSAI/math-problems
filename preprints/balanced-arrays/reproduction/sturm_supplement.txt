@@ -1,0 +1,1 @@
+After the checkpoint draft: the separate standard-library integer Sturm run through n=160 completed with all degree-matching negative and simple. Windows measured wall time: 344.322 seconds for that run. The independent rational-sign coverage still extends farther, through n=256. No implication about all n.

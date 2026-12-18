@@ -1,0 +1,2 @@
+Exact faster coefficient generation through 240 in 4.632 seconds.
+Cross-checks versus direct formula passed. No root claim from this script.

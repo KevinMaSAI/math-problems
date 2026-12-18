@@ -1,0 +1,13 @@
+Raw progress of the exact first-38 run (starting n=385).
+Each progress marker reports an inclusive prefix, checked without gaps.
+The main theorem needs only n=385..2999 from this run; an independent run verifies n=3000..5999.
+The larger run was allowed to continue after the required coverage was complete.
+verified through n = 884
+verified through n = 1384
+verified through n = 1884
+verified through n = 2384
+verified through n = 2884
+verified through n = 3384
+verified through n = 3884
+verified through n = 4384
+verified through n = 4884

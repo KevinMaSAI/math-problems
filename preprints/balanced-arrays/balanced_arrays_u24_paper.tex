@@ -1,0 +1,155 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[hmargin=1.02in,vmargin=.92in]{geometry}
+\usepackage{amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\fp}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{2em}
+\title[Real zeros of balanced array polynomials]{Real zeros of balanced binary array polynomials with four columns}
+\date{26 November 2026. Unreviewed preprint.}
+\subjclass[2020]{05A15, 26C10, 30E15, 65G30}
+\keywords{real-rootedness, balanced binary arrays, complex saddle points, exact arithmetic}
+\begin{document}
+\begin{abstract}
+Let \(a_{n,k}\) count labeled \(n\times4\) binary arrays whose row sums are at most two and whose four column sums equal \(k\). We prove that \(\sum_k a_{n,k}t^k\) has precisely \(\lfloor n/2\rfloor\) distinct negative real zeros. Uniform estimates on a three-dimensional torus control the infinite range \(n\ge6000\), and exact integer and rational certificates cover every smaller \(n\). Floating-point arithmetic proposes some rational sample locations but does not determine signs or ordering.
+\end{abstract}
+\maketitle
+\section{Statement and scope}
+Let \(Q_n(t)=\sum_{k\ge0}a_{n,k}t^k\). The all-zero matrix gives \(a_{n,0}=1\), including \(n=0\). Counting entries gives \(4k\le2n\); \(k\) rows of type \(1100\), \(k\) rows of type \(0011\), and zero rows elsewhere show that every \(0\le k\le\lfloor n/2\rfloor\) occurs. Thus \(m=\lfloor n/2\rfloor\) is the degree.
+\begin{theorem}
+For every \(n\ge0\), \(Q_n\) has exactly \(\lfloor n/2\rfloor\) distinct negative real zeros. In particular \(Q_0=Q_1=1\).
+\end{theorem}
+This is the fixed \(U(2,4)\) case of the balanced-array question \cite{symcat,issue}, not the consecutive-interlacing question or the conjecture with arbitrary numbers of columns. The problem record \cite{issue} describes an eventual-real-rootedness approach; here we give quantitative estimates and a finite bridge. The wide-array result \cite{wide} does not give a fixed-four threshold. Examples are \(Q_2(t)=1+6t\) and \(Q_4(t)=1+204t+90t^2\).
+
+\section{Torus representation and phase nodes}
+The eleven summands of \(F=1+\sum_\ell x_\ell+\sum_{\ell<j}x_\ell x_j\) are the legal row types. Hence \(a_{n,k}=[x_1^k\cdots x_4^k]F^n\).
+Let \(\sigma_\ell\) be the four sign triples with product \(+1\) and set \(x_\ell=w\exp(\ii\sigma_\ell\cdot u)\). The three frequency coordinates vanish precisely when all four exponents are equal. With \(d\mu=(2\pi)^{-3}du\) on the torus,
+\[
+ Q_n(w^4)=\int G(w,u)^n\,d\mu(u),\qquad
+ G=1+4w(C-\ii S)+2w^2D,
+\]
+where
+\[
+ C=\prod_{i=1}^3\cos u_i,\qquad S=\prod_{i=1}^3\sin u_i,\qquad D=\sum_{i=1}^3\cos(2u_i).
+\]
+For \(t=-r^4\), put \(w=r\exp(\ii\pi/4)\), \(x=\sqrt2 r\),
+\[
+ p_\pm=1\pm4w+6w^2,\quad B_\pm=\pm2w+4w^2,\quad h_\pm=B_\pm/p_\pm,
+ \qquad \Psi_n(r)=n\arg p_+-\tfrac32\arg h_+.
+\]
+The derivative of \(\arg p_+\) has positive numerator \(2\sqrt2+12r+12\sqrt2r^2\) over \(|p_+|^2\). Subtracting the derivative of \(\arg B_+\) gives a rational function with positive denominator and numerator proportional to \(1+6\sqrt2r+28r^2+24\sqrt2r^3+12r^4\). Thus \(\arg h_+\) decreases from \(\pi/4\) to \(0\), whereas \(\Psi_n\) increases strictly from \(-3\pi/8\) to \(n\pi/2\). Let \(r_j(n)\) be the unique positive radius with \(\Psi_n=j\pi\) for \(1\le j\le m-1\). At this radius \(nx\ge j\pi/2\), since \(\arg p_+\le (2x+3x^2)/(1+2x)\le2x\).
+
+\section{Uniform interior signs}
+\begin{lemma}\label{bulk}
+The sign of \(Q_n(-r_j(n)^4)\) is \((-1)^j\) when \(n\ge384\) and \(39\le j\le m-1\), or when \(n\ge3000\) and \(31\le j\le m-1\).
+\end{lemma}
+
+\subsection*{Geometry}
+Let \(M=|p_+|^2=1+4x+8x^2+12x^3+9x^4\), \(s=\Re h_+\), so \(Ms=x+4x^2+7x^3+6x^4\). The identity
+\[
+ |G|^2=1+4x(C+S)+8x^2(C^2+S^2)+4x^3D(C-S)+x^4D^2
+\]
+shows four separate nonnegative losses from \(M\), as \(|C|+|S|\le1,\ |D|\le3\). To see the former inequality use AM--GM with \(q=\min(U,3-U)/3\), \(U=\sum\sin^2u_i\), giving \(|C|+|S|\le(1-q)^{3/2}+q^{3/2}\le1\). Each of \(C=1,S=1,C=-1,S=-1\) occurs at four centers. Their values are \(p_+,\overline{p_+},p_-,\overline{p_-}\), respectively. Let \(d\) be distance to the nearest of these sixteen centers. For \(d\le\rho\le1\) put \(a=\tfrac12-\rho^2/8-\rho/(3\sqrt3)\), \(b=2(1-\rho^2/3)\). The four losses \(1-C-S,\ 1-C^2-S^2,\ 3-D(C-S),\ 9-D^2\) are bounded below by \(d^2\) times, respectively,
+\[
+ a,\quad 1-\rho^2/2-\rho^4/27,\quad b+3a-ab\rho^2,\quad 4(1-\rho^2/3)(3-\rho^2).
+\]
+Indeed the centered cosine product is bounded by \(\exp(-d^2/2)\) and the centered sine product by \(d^3/(3\sqrt3)\), with the roles exchanged at sine centers. The centered sum of squared sines lies between \((1-\rho^2/3)d^2\) and \(d^2\). Thus \(|D|\le3-bd^2\); one may also use \(b\) alone for the third coefficient. Comparison with \(2Ms\) gives \(|G/p_+|^n\le\exp(-cnsd^2)\) for
+\[
+ (\rho,c)=(2/5,4/5),(1/2,2/3),(3/4,1/2),(1,1/3).
+\]
+For \(d\ge1\), scaling the two class-wise nearest coordinate vectors down to norm one gives \(\min(U,3-U)\ge2/3\), since their coordinate magnitudes are at most \(\pi/2\). Thus \(q\ge2/9\); the same AM--GM bounds give the losses at least \(1/5,14/27,5/3,56/9\), respectively. This gives \(|G/p_+|^n\le\exp(-2ns/5)\). These comparisons use \(\sqrt{1-z}\le\exp(-z/2)\).
+
+Write \(T=ns\), \(f(y)=(2/\sqrt\pi)(y+1/(2y))\ee^{-y^2}\), and
+\begin{align*}
+ W(T)={}&2^{3/4} f(2\sqrt T/5)
+ +2(3\sqrt2/2)^{3/2}f(2\sqrt{2T/3}/5)
+ +2(2\sqrt2)^{3/2}f(\sqrt{T/2}/2)\\
+ &+2(3\sqrt2)^{3/2}f(3\sqrt{T/3}/4)
+ +\pi^{3/2}(\sqrt2 T)^{3/2}\ee^{-2T/5}.
+\end{align*}
+By integration by parts \(f(y)\) bounds the normalized three-dimensional Gaussian tail. In \(W\), the first term bounds Gaussian extension off the eight good balls of radius \(2/5\); the next three bound the actual annuli with successive radii \(2/5,1/2,3/4,1\). Use the sixteen nearest-center cells as subsets of Euclidean space and normalize by eight good Gaussian contributions. The last term uses the full torus volume. All terms decrease for \(T\ge40\).
+
+\subsection*{Local estimates}
+At a good center set \(v=|u-u_0|\) and \(G/p_+=1+E+O\), with \(E\) even and \(O\) odd in centered coordinates. For \(H=(\sqrt2 x+2x^2)/|p_+|\) the scalar cosine remainder gives
+\(|E+h_+v^2|\le Hv^4/3\); the singleton and pair exponent vectors have summed squared projections \(4v^2,8v^2\), respectively. The exact odd part is proportional to \(\prod\sin u_i\), with coefficient of modulus \(4r/|p_+|\). One has \(H/s\le\sqrt2\): multiplying \(M\) by \(2+6x+4x^2\) and subtracting from \(2(1+4x+7x^2+6x^3)^2\) leaves \(2x+16x^2+48x^3+72x^4+66x^5+36x^6\). Thus \(|O|\le 2\sqrt2s|u_1u_2u_3|\le(11/20)sv^3\) and \(|\Re O|\le |O|/\sqrt2\) by the phase of \(\ii w/p_+\).
+The component ratios give \(|h_+|\le2/3\), \(s\ge x/(1+2x)\). On \(v\le2/5\), \(|E\pm O|\le(7/4)sv^2\). Using \(|\log(1+z)-z|\le |z|^2/(2(1-|z|))\), write
+\[
+ \log(G/p_+)=-h_+v^2+O+J,\quad |J|\le J_0sv^4 ,
+ \quad J_0=7/4 \text{ or }11/10\text{ if }x\le1/4 .
+\]
+For the smaller bound use \(s\le\sqrt2 x<9/25\). The exact and approximate exponents have real parts at most \(-4sv^2/5\). Exponential interpolation bounds the error from \(J\), and pairing opposite centered coordinates cancels the linear odd term. Use \(|\cosh z-1|\le(|z|^2/2)\exp(|\Re z|)\). The normalized radial and mixed Gaussian moments under \(\exp(-av^2)\) are \(15/(4a^2)\) for \(v^4\) and \(1/(8a^3)\) for \(u_1^2u_2^2u_3^2\). Thus the local relative error before Gaussian extension is bounded by \(27/T\), or \(18/T\) when \(x\le1/4\); the exact constant comparisons are in \fp{audit_compact_39.py}.
+The conjugate good groups yield \(A\cos\Psi_n\), with positive amplitude \(A=8|p_+|^n\pi^{3/2}/((2\pi)^3(n|h_+|)^{3/2})\).
+
+In bad balls of radius \(2/5\), \(1-C-S\ge1\) and \(D(C-S)\le-2\) from the signs at the center and product bounds \(1-v^2/2\) and \(v^3/(3\sqrt3)\). For \(x\le1/2\) the first loss gives \(\ee^{-T/8}\), and even \(\ee^{-3T/4}\) if \(x\le1/4\), by \(2x/(Ms)\ge64/81\) there. For \(1/2\le x\le10\) the cubic loss gives \(\ee^{-T/8}\), as \(10/(4+8+7+60)>1/8\). Averaging with \(-2Tv^2/3\) in the exponent and integrating gives normalized bad errors at most \(9\ee^{-T/16}\) and \(9\ee^{-3T/8}\), respectively. Thus the total error from the good cosine is \(<19/20\) for \(x\le1/4,T\ge40\), and \(<4/5\) for \(1/4\le x\le10,T\ge60\), using the preceding bounds plus \(W(T)\).
+
+For \(x\ge10\) retain both conjugate pairs of Gaussian groups. With \(s_\pm=\Re h_\pm\) one has \(9/20\le s_\pm\le3/4,\ |h_\pm|/s_\pm\le101/100,\ H/s_\pm\le5/3\), where \(H=(\sqrt2 x+2x^2)/|p_\pm|\). For the minus group the component ratios are in \([1/2,3/4]\); \(B_-\) and \(p_-\) both lie within \(1/14\) of the positive imaginary direction. For the plus group use \(s\ge x/(1+2x)\), \(\arg h_+\le2/(3x)\), and the bound for \(H/s\) above. Also \(|p_\pm|\ge(14/5)x^2\) gives odd coefficient at most \(s_\pm/4\). Thus the even remainder is \(\le(5/9)s_\pm v^4\), the odd part is \(\le(s_\pm/4)|u_1u_2u_3|\le s_\pm v^3/20\), and \(|E\pm O|\le(9/8)s_\pm v^2\) on the ball. The log estimate gives \(|J|\le(9/8)s_\pm v^4\) and real exponent \(\le-4s_\pm v^2/5\). The same integration gives relative local error \(<10/(ns_\pm)\).
+
+At interior phase nodes and \(n\ge12\),
+\(\pi\le n\pi/2-\Psi_n\le(n+3/2)2/(3x)\), so \(n/x\ge4\pi/3\).
+The facts \(|p_+|^2-|p_-|^2=8x+24x^3\), \(M<11x^4\), and \(|h_+|/|h_-|\le |B_+|/|B_-|\le2\) bound the bad Gaussian amplitude relative to \(A\) by \(2^{3/2}\exp(-16\pi/11)<1/10\). For \(n\ge384\), both \(ns_\pm\ge172\), so the normalized total error from the main cosine is at most \((11/10)(10/172+W(172))+1/10<1/5\), including the bad main term.
+Finally for \(x\le1/4\), \(T\ge j\pi/3\), and \(j\ge39\) suffices. For \(1/4\le x\le10\), \(T\ge n/6\). To reach \(j=31\) at \(n\ge3000\), use \(T\ge5j\pi/12\) at \(x\le1/10\), and \(T\ge n/12\) for \(x\ge1/10\) in the compact region. This proves Lemma~\ref{bulk}.
+\section{The first thirty signs, uniformly for \(n\ge6000\)}
+For \(1\le j\le30\) put \(R=(111j+42)/100\), \(R'=R+R^2/(\sqrt2 n)\), \(w=R\exp(\ii\pi/4)\), \(w'=R'\exp(\ii\pi/4)\), and \(Z=C-\ii S\).
+The function \(L(z)=\sum_{k\ge0}z^k/(k!)^4\) has \(L(w^4)=\int\exp(4wZ)d\mu\), by expansion in the four column variables. Put \(K=2D-8Z^2\). The identity \(e_2-e_1^2/2=-\tfrac12\sum x_\ell^2\) gives \(|K|\le2\), and \(K=-2\prod\cos(2u_i)+2\ii\prod\sin(2u_i)\).
+The cubic log term of \(1+e_1+e_2\) is \(-e_1^3/6+(e_1/2)\sum x_\ell^2\), bounded by \((56/3)(R'/n)^3\). For \(R'/n\le1/16\), the fourth and higher terms, multiplied by \(n\), are bounded by \(250R'^4/n^3\). Indeed with \(|e_1|\le4R'/n\), \(|e_2|\le6(R'/n)^2\), the terms through degree three in \(e_1+e_2\) beyond cubic order in \(R'/n\) have constant at most \(18+96+144/16+72/16^2\), and the log tail contributes at most \((35/8)^4/[4(1-35/128)]\). For the given radii \(R'<34\) when \(n\ge3000\), so cubic and higher terms together are at most \(22R'^3/n^2\).
+
+Write \(U=R^2/n\), \(B=27R^3/n^2\). After normalizing the \(Q_n\) integrand by \(\exp(-2U)\), its exponent differs from that of \(L\) by
+\[
+ \Delta=U[(2+2\ii)Z+\ii K-2]+E,\qquad |E|\le B .
+\]
+This uses \(4(w'-w)=(2+2\ii)U\) and replacement of \(R'^2\) by \(R^2\) in the quadratic term at cost at most \((2\sqrt2+R/n)R^3/n^2\). The bracket has modulus \(<7\) and real part \(2(C+S)-16CS-2\le2\). At a good center it vanishes. For \(v\le1/2\) there the changes of \(Z,K\) are at most \((3/5)v^2\) and \((4+8/(3\sqrt3))v^2\). The bracket thus has modulus at most \(8v^2\), and real part \(\le v^2\) by \(1-C-S\ge(37/100)v^2\) and \(|CS|\le v^3/(3\sqrt3)\).
+Using the integral remainder of the exponential, \(|\ee^\Delta-1|\) is at most \((7U+B)\ee^{2U+B}\) globally and \((8Uv^2+B)\ee^{U/4+B}\) on the eight good balls.
+
+With \(q=2\sqrt2R\), divide the integrated error by \(\ee^q R^{-3/2}\). On the good balls use the entire Gaussian integral and its second moment. On the bad balls of radius \(1/2\), \(C+S\le0\). On the annuli \([1/2,3/4]\) and \([3/4,1]\) use the first-loss coefficients \(1/4\) and \(1/6\); on \(d\ge1\) use first loss at least \(1/5\). These give the upper bound
+\begin{align*}
+ &\frac{8U\cdot3/(2(37/100)q)+B}{[\pi(2\sqrt2)(37/100)]^{3/2}}\ee^{U/4+B}\\
+ &\qquad +(7U+B)\ee^{2U+B}
+ \left[\frac{R^{3/2}\ee^{-q}}{6\pi^2}
+ +\frac{2f(\sqrt{q/16})}{[\pi(2\sqrt2)/4]^{3/2}}
+ +\frac{2f(\sqrt{3q/32})}{[\pi(2\sqrt2)/6]^{3/2}}+R^{3/2}\ee^{-q/5}\right].
+\end{align*}
+The simpler global bound \(R^{3/2}(7U+B)\ee^{2U+B}\) also holds. Both decrease with \(n\); use their minimum.
+
+Two consecutive alternating partial sums through degrees \(160,161\) enclose \(L(-R^4)\), since the tail magnitudes decrease. The rational replay \fp{left_transfer_cert.py 6000 --shifted} compares the error bound to the signed lower enclosure of \((-1)^jL(-R^4)\ee^{-q}R^{3/2}\) at each of the thirty \(R\)'s. It gives ratio at most \(989/1000\); exponentials are enclosed by positive Taylor sums with geometric tails, and square roots by integer square roots. It follows that \(Q_n(-(R'/n)^4)\) has sign \((-1)^j\) for every \(n\ge6000\). These radii increase, and the last precedes phase \(31\pi\) since \(\Psi_n(R'/n)\le2\sqrt2 R'\le2\sqrt2(33.72)+2(33.72)^2/n<31\pi\).
+
+\section{Exact finite certificates and conclusion}
+Let \(m_e\) count the \(e\)-edge matchings in \(K_{k,k,k,k}\), with the parts corresponding to separately labeled occurrences in the four columns. Pair and singleton occurrences occupy distinct rows, so
+\[
+ a_{n,k}=(k!)^{-4}\sum_e m_e(n)_{4k-e}.
+\]
+The divisor removes only the freely chosen occurrence labels. Inclusion--exclusion on within-part pairs computes \(m_e\): if \(b_l\) is the coefficient of \(z^l\) in
+\[
+ \left(\sum_{j=0}^{\lfloor k/2\rfloor}
+       \frac{k!}{(k-2j)!\,2^j j!}z^j\right)^4 ,
+\]
+then \(m_e=\sum_{l\le e}(-1)^l b_l(4k-2l)!/[(4k-2e)!\,2^{e-l}(e-l)!]\).
+The exact convolutions use integer packing without carries, splitting signs before subtraction. For the low-degree checks, the initial \(d\)-th forward difference in \(n\) is \(d!m_{4k-d}/(k!)^4\) by \((n)_d=d!\binom nd\). An ascending in-place update adds each next difference to its predecessor. Independent checks use the factorization \(F=(1+x_1+x_2)(1+x_3+x_4)+x_1x_2+x_3x_4\) and direct counting.
+
+Dropping the row cap gives \(a_{n,k}\le\binom nk^4\le n^{4k}/(k!)^4\). At radius \(R_*/n\), the absolute tail after degree \(d\) is bounded by \(2R_*^{4(d+1)}/((d+1)!)^4\) under the checked ratio bound \(R_*^4/(d+2)^4<1/2\). It is below \(10^{-16}\) for \(R_*<50,d=150\), or \(R_*<34,d=100\). Integer Horner evaluation certifies a larger signed margin at each rational sample. In the first finite bridge the last \(x\) is proved to precede phase \(39\pi\) using \(\arg B_+\ge\pi/4\) and the rational bound \(\arctan z\le z-z^3/3+z^5/5\) for \(z=(2x+3x^2)/(1+2x)\in(0,1)\). In the second bridge use increasing rational shifted points \(R'=R+(707/1000)R^2/n\); the final phase is bounded above by \(2\sqrt2 R'<31\pi\).
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Range of \(n\)&Exact certificate or comparison&Uniform phase nodes\\
+\midrule
+\(0,\ldots,384\)&\fp{finite_phase_fast.py 384}& not needed\\
+\(385,\ldots,2999\)&\fp{finite_first38.py 385 2999}& \(j\ge39\)\\
+\(3000,\ldots,5999\)&\fp{finite_first30.py 3000 5999}& \(j\ge31\)\\
+\(6000,\ldots\)&uniform left comparison above& \(j\ge31\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each nonconstant case, sign \(+1\) at zero, signs \((-1)^j\) at the ordered interior samples, and sign \((-1)^m\) at a sufficiently large radius give \(m\) disjoint negative intervals of sign change. The degree is \(m\), so the resulting roots exhaust it and are simple.
+
+\section*{Reproducibility and disclosure}
+The \href{https://github.com/KevinMaSAI/balanced-arrays-u24-real-rootedness}{companion repository on GitHub} contains this manuscript, expanded estimates, arithmetic code, and logs. Run \fp{python -B replay_all.py} inside \fp{reproduction} with standard Python, without optimization that disables assertions. The programs replay the arithmetic; the estimates and the root-count argument are mathematical parts of the proof.
+
+OpenAI ChatGPT was used substantially in developing the proof, code, and manuscript; the exact model version is not recorded. The user selected the question, directed the proof objectives and verification requirements, and authorized release. This artifact does not assign human authorship. It is an unreviewed preprint, not a claim of priority.
+\begin{thebibliography}{9}
+\bibitem{symcat} P.\ Alexandersson, \emph{Real-rooted polynomials: open problems}, Balanced arrays of uniform matroids, \url{https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjBalancedArrays}.
+\bibitem{issue} P.\ Alexandersson, \emph{Real-rootedness of balanced arrays for uniform matroids; \(U(2,4)\) first}, RealRooted issue 2005, \url{https://github.com/PerAlexandersson/RealRooted/issues/2005}.
+\bibitem{wide} Davis, \emph{Balanced arrays of uniform matroids: simple negative roots for wide arrays}, \href{https://github.com/1337isnot1337/solved-conjectures/blob/2f3a0e089bb70041a6d156e53e8431099075b74e/research/alexandersson-balanced-uniform/WIDE.md}{Versioned research note, WIDE.md}.
+\end{thebibliography}
+\end{document}
