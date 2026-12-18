@@ -17,15 +17,27 @@
 | [集合划分](preprints/threshold-four/) | 按大小至少为 4 的块数计数，研究所得多项式的负单根。 | [PDF](preprints/threshold-four/threshold4_paper.pdf) |
 | [平衡二元矩阵](preprints/balanced-arrays/) | 固定 4 列、每行至多两个 1，按共同列和计数，研究多项式的实根。 | [PDF](preprints/balanced-arrays/balanced_arrays_u24_paper.pdf) |
 | [长循环排列](preprints/long-cycles/) | 限制最小循环长度，给出超越数多项式实根性与交错性的候选证明。 | [PDF](preprints/long-cycles/Long-Cycle-Excedance-Preprint.pdf) |
-| [整数进制展开](preprints/integer-base-expansions/) | 研究平方词、回文、有理平移与因子熵。 | [1](preprints/integer-base-expansions/paper1-squares-disjoint-repeats-finite-windows.pdf) · [2](preprints/integer-base-expansions/paper2-powers-palindromes-growing-multipliers.pdf) · [3](preprints/integer-base-expansions/paper3-rational-translation-cantor-set.pdf) · [4](preprints/integer-base-expansions/paper4-factor-entropy-threshold.pdf) · [5](preprints/integer-base-expansions/paper5-affine-separation-transcendental-family.pdf) |
+| [整数进制展开](preprints/integer-base-expansions/) | 研究平方词、回文、有理平移与因子熵。 | [1](preprints/integer-base-expansions/paper1-squares-disjoint-repeats-finite-windows.pdf) · [2](preprints/integer-base-expansions/paper2-powers-palindromes-growing-multipliers.pdf) · [3](preprints/integer-base-expansions/paper3-rational-translation-cantor-set.pdf) · [4](preprints/integer-base-expansions/paper4-factor-entropy-threshold.pdf) · [5](preprints/integer-base-expansions/paper5-affine-separation-transcendental-family.pdf) · [Lean 4 (第 3 篇)](lean/MathProblems/CantorPalindrome/Main.lean) |
 
 ## Lean 4 形式化证明
 
-[论文第 3 节](preprints/symmetric-unitaries/paper/paper.pdf)给出了 15 个五阶复矩阵。Lean 证明了每个矩阵都对称且为酉矩阵，并验证了全部 225 个迹内积。这 15 个矩阵两两正交，构成**所有五阶复对称矩阵所成空间的一组基**。
+[本地复现](lean/README.md) · [61 项公理审计](lean/Audit.lean) · [独立检查定理表述](lean/Specification.lean) · [GitHub Actions](https://github.com/KevinMaSAI/math-problems/actions/workflows/lean.yml)
 
-形式化仅覆盖 $n=5$ 的显式构造。其他奇数维的区间计算和量子信道的混合酉秩推论不在此次证明范围内。
+### 康托集平移的最优回文上界
 
-[主定理](lean/MathProblems/SymmetricUnitaryFive/Main.lean) · [本地复现](lean/README.md) · [公理审计](lean/Audit.lean) · [验证报告](lean/FORMALIZATION_REPORT.md) · [GitHub Actions](https://github.com/KevinMaSAI/math-problems/actions/workflows/lean.yml)
+给定任意实数 $\tau$，都能在三分康托集中选取一个点 $x$，使 $x+\tau$ 的小数部分在规范三进制展开中只含长度不超过 **4** 的回文子串。若 $\tau$ 是有理数，$x$ 也可取有理数。
+
+为什么不能降到 3？取 $\tau=3^{-13}$，无论怎样选取康托集中的点，前 13 位小数中都必有长度为 4 或 5 的回文子串。
+
+论文还给出了一个固定的有理平移量，使康托集中的所有**无理点**平移后都满足回文长度上界 145。这一结论尚未形式化。
+
+[论文](preprints/integer-base-expansions/paper3-rational-translation-cantor-set.pdf) · [主定理](lean/MathProblems/CantorPalindrome/Main.lean) · [最优性证明](lean/MathProblems/CantorPalindrome/Sharpness.lean) · [证明说明](lean/CANTOR_PALINDROME.md)
+
+### 五阶对称酉矩阵正交基
+
+[论文第 3 节](preprints/symmetric-unitaries/paper/paper.pdf)给出的 15 个五阶对称酉矩阵构成复对称矩阵空间的一组正交基。Lean 验证了对称性、双侧酉性、全部 225 个迹内积、复线性无关和张成性。形式化仅覆盖 $n=5$ 的显式构造。
+
+[主定理](lean/MathProblems/SymmetricUnitaryFive/Main.lean) · [验证报告](lean/FORMALIZATION_REPORT.md)
 
 ## 阅读与复现
 

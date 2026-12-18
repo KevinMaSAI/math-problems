@@ -7,6 +7,8 @@ Preprints on squares, palindromes, and integer base expansions by Qiyuan Ma (Sch
 4. A factor-entropy threshold for palindromes after rational translation — `paper4-factor-entropy-threshold.pdf`, `paper4-entropy-threshold/`
 5. Affine separation of squares and palindromes and a full-dimensional transcendental family — `paper5-affine-separation-transcendental-family.pdf`, `paper5-affine-separation/`
 
-**Paper 3 revision (30 November 2026).** [Updated PDF](paper3-rational-translation-cantor-set.pdf), [sharp-cap theorem and proof](paper3-cantor-translation/sharp-cap.tex), and [finite check](paper3-cantor-translation/universal-cap-four.js). For each real shift there is a Cantor point (depending on the shift) with ternary palindrome cap 4; cap 3 fails for a specific rational shift. This does not change the quantifiers of the earlier uniform-translation result.
+**Paper 3 revision (30 November 2026).** [Updated PDF](paper3-rational-translation-cantor-set.pdf), [sharp-cap theorem and proof](paper3-cantor-translation/sharp-cap.tex), and [finite check](paper3-cantor-translation/universal-cap-four.js). For each real shift there is a Cantor point (depending on the shift) with ternary palindrome cap 4. Cap 3 fails for a specific rational shift. This does not change the quantifiers of the earlier uniform-translation result.
 
-Run the certificate from the repository root: `node paper3-cantor-translation/universal-cap-four.js`.
+**Lean 4 proof for paper 3.** The [formalization](../../lean/MathProblems/CantorPalindrome/Main.lean) proves the optimal bound 4, including rational witnesses and the 13-digit obstruction. The separate bound 145 uses one rational shift for all **irrational** Cantor points and lies outside this formalization. See the [proof guide](../../lean/CANTOR_PALINDROME.md).
+
+To run the original finite check from the repository root, use `node preprints/integer-base-expansions/paper3-cantor-translation/universal-cap-four.js`.

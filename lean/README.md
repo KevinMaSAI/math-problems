@@ -1,29 +1,11 @@
-# A symmetric unitary basis in dimension five
+# Lean 4 proofs for Math Problems
 
-The dimension-five project targets the explicit construction in §3 of
-Qiyuan Ma's *Orthogonal bases of symmetric unitary matrices in odd
-dimensions and the mixed-unitary rank of the symmetric Werner–Holevo
-channel* (source revision `453e85733f2c6c95e6377f33e024f1fce0778d15`).
-It does not formalize the general odd-dimensional conjecture, the
-Krawczyk proofs through 67, or the mixed-unitary rank corollary.
+Both formalizations are available through `import MathProblems` with Lean and Mathlib 4.36.0.
 
-[Paper](../preprints/symmetric-unitaries/paper/paper.pdf) · [Construction](MathProblems/SymmetricUnitaryFive/Construction.lean) · [Main theorem](MathProblems/SymmetricUnitaryFive/Main.lean) · [Axiom checks](Audit.lean)
-
-## Use the result
-
-```lean
-import MathProblems
-open SymmetricUnitaryFive
-
-#check explicit_symmetric_unitary_orthogonal_basis_five
-#check exists_symmetric_unitary_orthogonal_basis_five
-#check explicitBasisFive
-#check explicitBasisFive_apply
-```
-
-The first theorem concerns the 15 matrices defined in `explicitMatrices`.
-The second states existence without hypotheses. The last two declarations
-give the basis and identify its entries with the explicit construction.
+| Result | Theorem | Guide |
+| --- | --- | --- |
+| Optimal palindrome bound for Cantor translations | [`sharp_palindrome_cap`](MathProblems/CantorPalindrome/Main.lean) | [Proof and certificate](CANTOR_PALINDROME.md) |
+| Symmetric unitary basis in dimension five | [`explicit_symmetric_unitary_orthogonal_basis_five`](MathProblems/SymmetricUnitaryFive/Main.lean) | [Verification report](FORMALIZATION_REPORT.md) |
 
 ## Reproduce
 
@@ -41,7 +23,8 @@ In Windows PowerShell, run the equivalent commands from the repository root.
 
 ```powershell
 Set-Location lean
-$imports = Get-Content MathProblems/SymmetricUnitaryFive/*.lean |
+$imports = Get-ChildItem -Path MathProblems -Recurse -File -Filter '*.lean' |
+  Get-Content -Encoding UTF8 |
   Where-Object { $_ -match '^import Mathlib[.]' } |
   ForEach-Object { ($_ -split ' ')[1] } | Sort-Object -Unique
 lake exe cache get @imports
@@ -50,29 +33,81 @@ python scripts/check_axioms.py
 lake env lean Specification.lean
 ```
 
-The [separate import test](Specification.lean) restates the target independently of the construction and checks both the explicit and existential results against it.
+The [axiom audit](Audit.lean) checks **61 declarations** across both projects.
+The original matrix proof accounts for **32** and the Cantor proof adds **29**.
+The [audit script](scripts/check_axioms.py) runs `lake env lean Audit.lean`
+and permits only `propext`, `Classical.choice` and `Quot.sound`.
 
-The audit runs `lake env lean Audit.lean` and checks 32 declarations.
-It allows only `propext`, `Classical.choice` and `Quot.sound`.
+The [independent import test](Specification.lean) restates the targets using Mathlib objects.
+It checks the matrix theorems and the basis, then checks the real and rational
+Cantor statements, the 13-digit obstruction and the optimality of 4.
 
 The toolchain and full dependency revision list are locked in
 `lean-toolchain` and `lake-manifest.json`. The cache is optional if all
 dependencies are built from source. On a system with a read-only home,
 set `XDG_CACHE_HOME` to a writable directory before fetching cache files.
 
-## Exact certificates
+## Cantor translations
+
+For every real shift there is a Cantor point whose translated canonical ternary
+fractional expansion has no palindromic factor longer than 4. The point may
+depend on the shift. A rational shift admits a rational witness. For a shift
+of $3^{-13}$, every Cantor point produces a palindrome of length 4 or 5
+within the first 13 digits, proving that 4 is optimal.
+
+```lean
+import MathProblems
+open CantorPalindrome
+
+#check universal_cap_four
+#check rational_witness_cap_four
+#check sharp_obstruction
+#check universal_cap_iff
+#check sharp_palindrome_cap
+```
+
+See the [paper](../preprints/integer-base-expansions/paper3-rational-translation-cantor-set.pdf), the [sharpness proof](MathProblems/CantorPalindrome/Sharpness.lean)
+and the [formalization guide](CANTOR_PALINDROME.md).
+
+## Symmetric unitary basis in dimension five
+
+The dimension-five project targets the explicit construction in §3 of
+Qiyuan Ma's *Orthogonal bases of symmetric unitary matrices in odd
+dimensions and the mixed-unitary rank of the symmetric Werner–Holevo
+channel* (source revision `453e85733f2c6c95e6377f33e024f1fce0778d15`).
+The general odd-dimensional conjecture, the interval certificates through dimension 67 and the mixed-unitary rank corollary remain outside this proof.
+
+[Paper](../preprints/symmetric-unitaries/paper/paper.pdf) · [Construction](MathProblems/SymmetricUnitaryFive/Construction.lean) · [Main theorem](MathProblems/SymmetricUnitaryFive/Main.lean) · [Axiom checks](Audit.lean)
+
+### Use the result
+
+```lean
+import MathProblems
+open SymmetricUnitaryFive
+
+#check explicit_symmetric_unitary_orthogonal_basis_five
+#check exists_symmetric_unitary_orthogonal_basis_five
+#check explicitBasisFive
+#check explicitBasisFive_apply
+```
+
+The first theorem concerns the 15 matrices defined in `explicitMatrices`.
+The second states existence without hypotheses. The last two declarations
+give the basis and identify its entries with the explicit construction.
+
+### Exact certificates
 
 The coefficient computation uses two five-entry integer vectors, one for
 the constant term and one for the coefficient of S. The three seeds and
 their shifts are computed at scale 220. Python can regenerate the integer
-numerator table, but is not part of the trusted proof: Lean verifies all
+numerator table, and Lean independently verifies all
 375 entries against the formula using kernel computation. Symmetry,
 unitarity, and the trace Gram identity are then checked at exact integer
 scale and transported to the literal complex matrices. The proof uses
 the Gram identities and a linear equivalence with upper-triangular
 coordinates to establish dimension 15, independence, and span.
 
-To regenerate the table (not required for build):
+To regenerate the table separately, run
 
 ```sh
 python3 scripts/generate_numerator_table.py

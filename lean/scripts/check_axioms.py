@@ -10,13 +10,18 @@ required = {
     "exists_symmetric_unitary_orthogonal_basis_five",
     "explicitBasisFive",
     "explicitBasisFive_apply",
+    "CantorPalindrome.universal_cap_four",
+    "CantorPalindrome.rational_witness_cap_four",
+    "CantorPalindrome.sharp_obstruction",
+    "CantorPalindrome.universal_cap_iff",
+    "CantorPalindrome.sharp_palindrome_cap",
 }
 if not required <= expected:
     raise SystemExit(f"Missing mandatory audit targets: {sorted(required - expected)}")
 
-for path in [root / "MathProblems.lean", root / "Audit.lean", *sorted((root / "MathProblems").rglob("*.lean"))]:
+for path in [root / "MathProblems.lean", root / "Audit.lean", root / "Specification.lean", *sorted((root / "MathProblems").rglob("*.lean"))]:
     text = path.read_text(encoding="utf-8")
-    match = re.search(r"\b(?:sorry|admit|sorryAx|native_decide|Lean\.ofReduceBool|Lean\.trustCompiler)\b|^\s*axiom\b", text, re.M)
+    match = re.search(r"\b(?:sorry|admit|sorryAx|native_decide|Lean\.ofReduceBool|Lean\.trustCompiler|ofReduceBool|trustCompiler)\b|^\s*axiom\b", text, re.M)
     if match:
         raise SystemExit(f"{path.relative_to(root)}: forbidden source token {match.group(0)!r}")
 

@@ -66,7 +66,7 @@ The archive contains `threshold4_paper.tex` and the `proof_and_replay/` director
 
 6 pages · [LaTeX](preprints/integer-base-expansions/paper3-cantor-translation/main.tex) · [Project](preprints/integer-base-expansions/)
 
-The 30 November revision includes the [sharp bound](preprints/integer-base-expansions/paper3-cantor-translation/sharp-cap.tex) and its [finite check](preprints/integer-base-expansions/paper3-cantor-translation/universal-cap-four.js). The Cantor point in this bound can depend on the shift.
+The 30 November revision includes the [sharp bound](preprints/integer-base-expansions/paper3-cantor-translation/sharp-cap.tex) and its [finite check](preprints/integer-base-expansions/paper3-cantor-translation/universal-cap-four.js). The Cantor point in this bound can depend on the shift. See the [Lean 4 proof of the optimal bound 4](lean/MathProblems/CantorPalindrome/Main.lean) and the [proof guide](lean/CANTOR_PALINDROME.md).
 
 ### 11 · [A factor-entropy threshold for palindromes after rational translation](preprints/integer-base-expansions/paper4-factor-entropy-threshold.pdf)
 

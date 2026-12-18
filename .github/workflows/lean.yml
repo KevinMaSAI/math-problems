@@ -1,7 +1,7 @@
 name: Verify the Lean formalization
 on:
   push:
-    branches: [main, lean/symmetric-unitary-five]
+    branches: [main, lean/symmetric-unitary-five, lean/cantor-palindrome-sharp-cap]
     paths: ['lean/**', '.github/workflows/lean.yml']
   pull_request:
     paths: ['lean/**', '.github/workflows/lean.yml']
