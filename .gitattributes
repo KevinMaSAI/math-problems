@@ -1,0 +1,5 @@
+/*.md text eol=lf
+/*.tex text eol=lf
+preprints/** -text
+*.pdf binary
+*.zip binary

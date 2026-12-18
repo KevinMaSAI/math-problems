@@ -1,0 +1,77 @@
+% Build with pdflatex overview.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,xcolor}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr {/Border [0 0 0]} user {/Subtype /Link /A << /S /URI /URI (#1) >>}{\color{teal}#2}\pdfendlink}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006963}
+\definecolor{line}{HTML}{B4CDCE}
+\pdfinfo{/Title (Math Problems | Research overview)}
+\setlength\oddsidemargin{-12pt}
+\setlength\textwidth{\dimexpr\paperwidth-120pt\relax}
+\setlength\topmargin{-24pt}
+\setlength\headheight{0pt}
+\setlength\headsep{0pt}
+\setlength\textheight{\dimexpr\paperheight-96pt\relax}
+\setlength\parindent{0pt}
+\pagestyle{empty}
+\newcommand{\base}{https://github.com/KevinMaSAI/math-problems}
+\newcommand{\header}[2]{%
+  {\sffamily\bfseries\small\color{teal} MATH PROBLEMS\hfill RESEARCH OVERVIEW \quad #1 / 2}\par
+  \vspace{13pt}{\fontsize{25}{30}\selectfont\bfseries #2\par}
+  \vspace{8pt}{\color{line}\hrule height 1pt}\vspace{5pt}}
+\newcommand{\entry}[4]{%
+  \vfill
+  \begin{minipage}[t]{.078\linewidth}\sffamily\large\bfseries\color{teal}#1\end{minipage}%
+  \begin{minipage}[t]{.922\linewidth}
+  {\large\bfseries #2}\hfill\href{\base/blob/main/#3}{\sffamily\bfseries\small PDF}\par
+  \vspace{4pt}\raggedright #4\par
+  \end{minipage}\par}
+\newcommand{\foot}[1]{\vfill{\color{line}\hrule}\vspace{10pt}%
+  {\small\itshape #1\par}\vspace{15pt}%
+  {\sffamily\small\href{\base}{KevinMaSAI/math-problems}\hfill
+  \href{\base/blob/main/CONTENTS.md}{Sources and supporting files}\quad / \quad 18 Dec 2026}\par}
+\begin{document}
+\color{ink}
+\header{1}{Graphs, algebra and real zeros}
+\entry{01}{Doubled graphs}
+  {preprints/doubled-graphs/paper.pdf}
+  {Can two colours distinguish the endpoint degrees of every edge in its own colour? The paper treats doubled connected simple graphs other than $K_2$ with maximum underlying degree at most three. The unrestricted conjecture remains open.}
+\entry{02}{Parking functions}
+  {preprints/parking-functions/paper.pdf}
+  {Record each adjacent comparison as an ascent, descent or tie. For odd lengths $n\geq 3$ the proposed maximizer alternates starting with an ascent. For even $n\geq 4$ both alternating directions attain the maximum.}
+\entry{03}{Symmetric unitary bases}
+  {preprints/symmetric-unitaries/paper/paper.pdf}
+  {Can complex symmetric matrices have an orthogonal basis of unitary matrices? The constructions cover odd dimensions $3\leq n\leq 67$ using exact and interval methods. The general odd case remains open.}
+\entry{04}{Relations in a Lie subalgebra}
+  {preprints/lie-subalgebra/paper/paper.pdf}
+  {Tao asked whether the evident relations among certain Lie algebra generators suffice. The manuscript proposes a complete presentation in characteristic zero and explains its connection to known Hilbert series.}
+\entry{05}{Large blocks in set partitions}
+  {preprints/threshold-four/threshold4_paper.pdf}
+  {Count set partitions by the number of blocks of size at least four. The draft argues that all zeros of each nonconstant polynomial are simple and negative, combining exact computation through $n=5172$ with analytic bounds beyond it.}
+\entry{06}{Balanced binary arrays}
+  {preprints/balanced-arrays/balanced_arrays_u24_paper.pdf}
+  {In a binary array with four columns, each row has at most two ones and all columns have the same sum. The paper counts by this common sum and gives an argument for exactly $\lfloor n/2\rfloor$ distinct negative zeros for $n$ rows.}
+\foot{These summaries describe claims in research drafts. See each project for its review status, use of AI and the scope of its computational checks.}
+\newpage
+\header{2}{Permutations and digit patterns}
+\entry{07}{Excedances in permutations with long cycles}
+  {preprints/long-cycles/Long-Cycle-Excedance-Preprint.pdf}
+  {Restrict permutations to cycles of length at least $k$. For $n\geq k\geq 3$, the candidate proof gives a simple zero at the origin and distinct negative zeros that strictly interlace at consecutive orders for fixed $k$.}
+\entry{08}{Finite windows with few palindromes}
+  {preprints/integer-base-expansions/paper1-squares-disjoint-repeats-finite-windows.pdf}
+  {A square is a repeated block $ww$. The paper studies when limits on the palindromes inside a finite word force a large square or two disjoint copies of a long block.}
+\entry{09}{Growing integer multipliers}
+  {preprints/integer-base-expansions/paper2-powers-palindromes-growing-multipliers.pdf}
+  {For a fixed algebraic irrational $\alpha$, the multiplier $a$ in $a\alpha$ may vary with the target length. The paper studies when long palindromes and powers appear and how far into the expansion one must look.}
+\entry{10}{Translations of the Cantor set}
+  {preprints/integer-base-expansions/paper3-rational-translation-cantor-set.pdf}
+  {One rational shift gives a bound of 145 on ternary palindrome length for all irrational points in the middle-third Cantor set. A separate bound of four allows the point to depend on the prescribed shift.}
+\entry{11}{A factor-entropy threshold}
+  {preprints/integer-base-expansions/paper4-factor-entropy-threshold.pdf}
+  {Below normalized factor entropy $1/2$, the paper constructs a common rational translation that bounds palindrome lengths for a finite list of nonzero rational slopes and digit groupings.}
+\entry{12}{Affine separation and transcendence}
+  {preprints/integer-base-expansions/paper5-affine-separation-transcendental-family.pdf}
+  {The final paper studies how rational affine maps separate long squares from long palindromes. It also constructs a family of transcendental numbers of full Hausdorff dimension.}
+\foot{Papers 08--12 address questions related to Bugeaud's Problem 10.42. The general question for algebraic irrationals in every integer base remains open in this collection.}
+\end{document}
