@@ -37,7 +37,7 @@ The mathematical source snapshot is fixed at 10:25:33 CST on 28 October 2026. Th
   month        = {October},
   howpublished = {Research preprint},
   note         = {Author ORCID: 0009-0000-9532-0821},
-  url          = {https://github.com/KevinMaSAI/doubled-graphs-local-irregularity/blob/main/preprints/Locally-Irregular-Two-Edge-Colourings-of-Doubled-Graphs-October-28-2026/paper.pdf}
+  url          = {https://github.com/KevinMaSAI/math-problems/blob/main/preprints/doubled-graphs/preprints/Locally-Irregular-Two-Edge-Colourings-of-Doubled-Graphs-October-28-2026/paper.pdf}
 }
 ```
 

@@ -24,13 +24,13 @@
     },
     {
       "path": "CITATION.bib",
-      "bytes": 309,
-      "sha256": "1aa8fc46220ff6cbd1e7c879cb9fb1a280d353113c874f8e5a3377890a2374f0"
+      "bytes": 328,
+      "sha256": "5a57fe9c3ae035400afcc5f83d3fa7a879bef15687ab4d2aefd4753d729bd7fa"
     },
     {
       "path": "CITATION.cff",
-      "bytes": 1301,
-      "sha256": "0752373092c4b20dda7f4104c92d9526751245ab4d979bcbd1fdd02b9b2d3d7f"
+      "bytes": 1310,
+      "sha256": "58763ef691c631fa8ba9cc379bf7a4574ec7281571f0c98cc78b1b84ff48f3d8"
     },
     {
       "path": "docs/proof_zh.md",

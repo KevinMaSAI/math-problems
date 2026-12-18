@@ -17,7 +17,7 @@ The publication structure was informed by the public [OpenAI mathematics reposit
 
 ## 28 October 2026 — initial public deposit
 
-[Commit 07f1f720200384990ef0c26540749c5d191b0e8b](https://github.com/KevinMaSAI/doubled-graphs-local-irregularity/tree/07f1f720200384990ef0c26540749c5d191b0e8b) contains the initial public paper, complete archive, checksums, AI-assistance disclosure, citation metadata, licence texts and literature-screening note.
+[Commit 07f1f720200384990ef0c26540749c5d191b0e8b](https://github.com/KevinMaSAI/math-problems/tree/07f1f720200384990ef0c26540749c5d191b0e8b) contains the initial public paper, complete archive, checksums, AI-assistance disclosure, citation metadata, licence texts and literature-screening note.
 
 ## Revision policy
 

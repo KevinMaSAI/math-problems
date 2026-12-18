@@ -10,8 +10,8 @@ authors:
     affiliation: "Shanghai Jiao Tong University"
     email: mqyqwerty@sjtu.edu.cn
 date-released: 2026-10-28
-url: "https://github.com/KevinMaSAI/parking-function-encoding-maxima"
-repository-code: "https://github.com/KevinMaSAI/parking-function-encoding-maxima"
+url: "https://github.com/KevinMaSAI/math-problems/tree/main/preprints/parking-functions"
+repository-code: "https://github.com/KevinMaSAI/math-problems"
 abstract: "AI-assisted research preprint giving explicit injections and a complete classification of the largest adjacent comparison classes of parking functions, with an exact maximum recurrence and reproducible checks."
 keywords:
   - parking functions
@@ -28,4 +28,4 @@ preferred-citation:
       affiliation: "Shanghai Jiao Tong University"
   title: "Maximizing the adjacent comparison classes of parking functions"
   year: 2026
-  url: "https://github.com/KevinMaSAI/parking-function-encoding-maxima/blob/main/paper.pdf"
+  url: "https://github.com/KevinMaSAI/math-problems/blob/main/preprints/parking-functions/paper.pdf"

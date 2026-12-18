@@ -9,8 +9,8 @@ authors:
     affiliation: "Shanghai Jiao Tong University"
     email: mqyqwerty@sjtu.edu.cn
 date-released: 2026-10-28
-url: "https://github.com/KevinMaSAI/doubled-graphs-local-irregularity"
-repository-code: "https://github.com/KevinMaSAI/doubled-graphs-local-irregularity"
+url: "https://github.com/KevinMaSAI/math-problems/tree/main/preprints/doubled-graphs"
+repository-code: "https://github.com/KevinMaSAI/math-problems"
 abstract: "Research preprint presenting a computer-assisted subcubic proof and further conditional constructions for locally irregular two-edge-colourings of doubled graphs. The unrestricted conjecture is not proved. Python code is separately licensed under MIT."
 keywords:
   - graph theory
@@ -27,4 +27,4 @@ preferred-citation:
       affiliation: "Shanghai Jiao Tong University"
   title: "Locally Irregular Two-Edge-Colourings of Doubled Graphs: Constructions, Extensions, and Obstructions"
   year: 2026
-  url: "https://github.com/KevinMaSAI/doubled-graphs-local-irregularity/blob/main/paper.pdf"
+  url: "https://github.com/KevinMaSAI/math-problems/blob/main/preprints/doubled-graphs/paper.pdf"

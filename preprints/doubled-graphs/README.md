@@ -53,7 +53,7 @@ The **[novelty and related-work note](NOVELTY_AND_RELATED_WORK.md)** distinguish
 
 ## Versions and citations
 
-The initial public deposit remains accessible at [commit 07f1f72](https://github.com/KevinMaSAI/doubled-graphs-local-irregularity/tree/07f1f720200384990ef0c26540749c5d191b0e8b). Corrections and revisions are recorded in **[history.md](history.md)**; earlier Git versions remain accessible.
+The initial public deposit remains accessible at [commit 07f1f72](https://github.com/KevinMaSAI/math-problems/tree/07f1f720200384990ef0c26540749c5d191b0e8b). Corrections and revisions are recorded in **[history.md](history.md)**; earlier Git versions remain accessible.
 
 Use the manuscript's **[BibTeX](preprints/Locally-Irregular-Two-Edge-Colourings-of-Doubled-Graphs-October-28-2026/CITATION.bib)** or **[CITATION.cff](CITATION.cff)**. The current paper has no assigned DOI. Zenodo submission has not occurred.
 
