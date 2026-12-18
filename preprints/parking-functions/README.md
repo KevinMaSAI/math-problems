@@ -3,9 +3,10 @@
 **Qiyuan Ma · Shanghai Jiao Tong University**  
 [mqyqwerty@sjtu.edu.cn](mailto:mqyqwerty@sjtu.edu.cn) · [ORCID: 0009-0000-9532-0821](https://orcid.org/0009-0000-9532-0821) · [中文说明](README_zh.md)
 
-This repository contains the research preprint **Maximizing the adjacent comparison classes of parking functions**, explicit injections and inverse maps, exact counts, and executable verification. Version **1.0.0**, October 28, 2026. Independent expert peer review and proof-assistant formalisation are not claimed.
+This repository contains the research preprint **Maximizing the adjacent comparison classes of parking functions**, explicit injections and inverse maps, exact counts, and executable verification. Version **1.0.0**, October 28, 2026. Independent expert peer review is not claimed.
 
 - **[Read the paper (PDF)](paper.pdf)** or its **[LaTeX source](preprints/Parking-Function-Comparison-Encodings-October-28-2026/main.tex)**.
+- **[Lean 4 proof](../../lean/MathProblems/ParkingFunctions/Main.lean)** · [Verification guide](../../lean/PARKING_FUNCTIONS.md). Lean proves the classification for every positive length and identifies the maximum. The subset recurrence remains outside the formalization.
 - **[Read the full Chinese proof](docs/proof_zh.md)**.
 - **[Download the complete reproducibility archive](reproducibility.zip)**.
 - See **[verification scope](VERIFICATION.md)**, **[related work](RELATED_WORK.md)** and **[AI assistance](AI_ASSISTANCE.md)**.
@@ -31,7 +32,7 @@ The maximum is the up-down parking function count [OEIS A260694](https://oeis.or
 
 ## Reproduce
 
-Python 3.10 or later; no third-party packages, solver, account, or network is required:
+From `preprints/parking-functions/`, run these checks with Python 3.10 or later. They use only the standard library.
 
 ~~~sh
 python -I -B verify_snapshot.py

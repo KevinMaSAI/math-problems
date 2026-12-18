@@ -9,7 +9,7 @@
 | Maximum recurrence | Exact integer values computed through n = 20. |
 | Snapshot integrity | SHA-256 and byte counts in MANIFEST.json, checked by verify_snapshot.py. |
 | External expert review | Not claimed. |
-| Proof assistant | No Lean/Coq/Isabelle formalisation is supplied. |
+| Proof assistant | [Lean 4](../../lean/PARKING_FUNCTIONS.md) proves the full classification and maximum-value identity for every positive length. The subset recurrence is outside its scope. |
 
 Run the unified verifier from this snapshot. It imports the released implementations and checks their actual outputs. It does not rewrite the frozen audit files. Optional --json PATH writes a fresh summary to a chosen path.
 

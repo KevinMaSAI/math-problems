@@ -3,9 +3,10 @@
 **Qiyuan Ma · 上海交通大学**  
 [ORCID: 0009-0000-9532-0821](https://orcid.org/0009-0000-9532-0821) · [English](README.md)
 
-本仓库保存研究预印本、完整中文证明、显式单射与逆映射、精确计数和复现程序。版本 1.0.0，2026-10-28；不声称已通过独立专家审稿或证明助理形式化。
+本仓库保存研究预印本、完整中文证明、显式单射与逆映射、精确计数和复现程序。预印本版本为 1.0.0（2026 年 10 月 28 日），未声称已通过独立专家审稿。
 
 - [英文论文 PDF](paper.pdf)
+- [Lean 4 主定理](../../lean/MathProblems/ParkingFunctions/Main.lean) · [验证说明](../../lean/PARKING_FUNCTIONS.md)。Lean 已证明所有正整数长度的最大编码分类及最大值等式。子集递推尚未形式化。
 - [完整中文证明](docs/proof_zh.md)
 - [LaTeX 源码](preprints/Parking-Function-Comparison-Encodings-October-28-2026/main.tex)
 - [完整复现包](reproducibility.zip)
@@ -26,7 +27,7 @@
 
 ## 复现
 
-在仓库根目录执行：
+请在 `preprints/parking-functions/` 目录下运行以下命令。
 
 ~~~sh
 python -I -B verify_snapshot.py

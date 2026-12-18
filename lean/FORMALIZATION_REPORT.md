@@ -49,8 +49,8 @@ corresponding explicit matrix.
 ## Local verification on Windows
 
 The timings below describe the original 32-declaration matrix audit.
-The [current project audit](README.md#reproduce) also covers 29 declarations
-for Cantor translations, bringing the total to 61.
+The [current project audit](README.md#reproduce) covers 103 declarations in total,
+including 29 for Cantor translations and 42 for parking functions.
 
 The Lean sources were prepared with OpenAI Dot. A separate Windows checkout
 recompiled all project modules from source with Lean 4.36.0. It used

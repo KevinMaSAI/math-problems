@@ -11,7 +11,7 @@ A collection of **12 mathematical preprints in 8 problem families** curated by [
 | Project | Question or scope | Paper |
 | --- | --- | --- |
 | [Doubled graphs](preprints/doubled-graphs/) | Locally irregular edge colourings for subcubic graphs. The general conjecture remains open. | [PDF](preprints/doubled-graphs/paper.pdf) |
-| [Parking functions](preprints/parking-functions/) | Which adjacent comparison patterns occur most often? | [PDF](preprints/parking-functions/paper.pdf) |
+| [Parking functions](preprints/parking-functions/) | Which adjacent comparison patterns occur most often? | [PDF](preprints/parking-functions/paper.pdf) · [Lean 4](lean/MathProblems/ParkingFunctions/Main.lean) |
 | [Symmetric unitary bases](preprints/symmetric-unitaries/) | Constructions in odd dimensions from 3 through 67. The general odd case remains open. | [PDF](preprints/symmetric-unitaries/paper/paper.pdf) · [Lean 4 (n=5)](lean/MathProblems/SymmetricUnitaryFive/Main.lean) |
 | [Lie subalgebras](preprints/lie-subalgebra/) | A proposed presentation for the subalgebra in Tao’s question. | [PDF](preprints/lie-subalgebra/paper/paper.pdf) |
 | [Set partitions](preprints/threshold-four/) | Simple negative zeros when counting blocks of size at least four. | [PDF](preprints/threshold-four/threshold4_paper.pdf) |
@@ -21,7 +21,22 @@ A collection of **12 mathematical preprints in 8 problem families** curated by [
 
 ## Lean 4 formalizations
 
-[Build locally](lean/README.md) · [Axiom audit of 61 declarations](lean/Audit.lean) · [Independent statements](lean/Specification.lean) · [GitHub Actions](https://github.com/KevinMaSAI/math-problems/actions/workflows/lean.yml)
+[Build locally](lean/README.md) · [Axiom audit of 103 declarations](lean/Audit.lean) · [Independent statements](lean/Specification.lean) · [GitHub Actions](https://github.com/KevinMaSAI/math-problems/actions/workflows/lean.yml)
+
+### Largest adjacent-comparison classes of parking functions
+
+Record each adjacent pair as an ascent (A), descent (D) or tie (T). Which patterns occur most often? Lean proves the complete classification for every positive length.
+
+| Length of the parking function | All maximizing patterns |
+| --- | --- |
+| 1 | The empty word |
+| 2 | A, D and T, with one parking function each |
+| Odd $n \ge 3$ | Only the alternating word starting with A, such as ADAD for $n=5$ |
+| Even $n \ge 4$ | Both alternating words, such as ADA and DAD for $n=4$ |
+
+The maximum equals the size of the ascent-first alternating class. The paper's subset recurrence for computing that size remains outside the formalization.
+
+[Paper](preprints/parking-functions/paper.pdf) · [Main theorem](lean/MathProblems/ParkingFunctions/Main.lean) · [Proof guide](lean/PARKING_FUNCTIONS.md)
 
 ### Sharp palindrome bound for Cantor translations
 

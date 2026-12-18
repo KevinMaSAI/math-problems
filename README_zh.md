@@ -11,7 +11,7 @@
 | 主题与材料 | 研究问题与范围 | 论文 |
 | --- | --- | --- |
 | [倍边图](preprints/doubled-graphs/) | 最大度不超过 3 时的局部不规则边染色。一般情形仍未解决。 | [PDF](preprints/doubled-graphs/paper.pdf) |
-| [停车函数](preprints/parking-functions/) | 哪些相邻比较模式对应的停车函数最多？ | [PDF](preprints/parking-functions/paper.pdf) |
+| [停车函数](preprints/parking-functions/) | 哪些相邻比较模式对应的停车函数最多？ | [PDF](preprints/parking-functions/paper.pdf) · [Lean 4](lean/MathProblems/ParkingFunctions/Main.lean) |
 | [对称酉矩阵正交基](preprints/symmetric-unitaries/) | 给出 3 至 67 各奇数维的构造。一般奇数维情形仍未解决。 | [PDF](preprints/symmetric-unitaries/paper/paper.pdf) · [Lean 4 (n=5)](lean/MathProblems/SymmetricUnitaryFive/Main.lean) |
 | [李子代数](preprints/lie-subalgebra/) | 针对陶哲轩提出的问题，给出一组候选完备关系。 | [PDF](preprints/lie-subalgebra/paper/paper.pdf) |
 | [集合划分](preprints/threshold-four/) | 按大小至少为 4 的块数计数，研究所得多项式的负单根。 | [PDF](preprints/threshold-four/threshold4_paper.pdf) |
@@ -21,7 +21,22 @@
 
 ## Lean 4 形式化证明
 
-[本地复现](lean/README.md) · [61 项公理审计](lean/Audit.lean) · [独立检查定理表述](lean/Specification.lean) · [GitHub Actions](https://github.com/KevinMaSAI/math-problems/actions/workflows/lean.yml)
+[本地复现](lean/README.md) · [103 项公理审计](lean/Audit.lean) · [独立检查定理表述](lean/Specification.lean) · [GitHub Actions](https://github.com/KevinMaSAI/math-problems/actions/workflows/lean.yml)
+
+### 哪些相邻比较编码对应的停车函数最多？
+
+用 A、D、T 分别表示相邻两项的严格上升、严格下降和相等。下表列出了所有能达到最大值的编码。Lean 已对任意正整数长度证明这一分类。
+
+| 停车函数长度 | 全部最大编码 |
+| --- | --- |
+| 1 | 空编码 |
+| 2 | A、D、T，每类恰有一个停车函数 |
+| 奇数 $n \ge 3$ | 只有从 A 开始的交替编码。例如 $n=5$ 时只有 ADAD。 |
+| 偶数 $n \ge 4$ | 两个方向的交替编码并列。例如 $n=4$ 时为 ADA 和 DAD。 |
+
+因此，计算最大值时，只需统计从 A 开始的交替编码所对应的停车函数个数。论文给出的子集递推算法尚未形式化。
+
+[论文](preprints/parking-functions/paper.pdf) · [中文证明](preprints/parking-functions/docs/proof_zh.md) · [Lean 主定理](lean/MathProblems/ParkingFunctions/Main.lean) · [证明说明](lean/PARKING_FUNCTIONS.md)
 
 ### 康托集平移的最优回文上界
 

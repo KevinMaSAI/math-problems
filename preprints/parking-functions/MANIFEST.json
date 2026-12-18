@@ -19,8 +19,8 @@
     },
     {
       "path": "AI_ASSISTANCE.md",
-      "bytes": 709,
-      "sha256": "8a006ccdca8dc42efb6dce0f1085f96bfe47a666c150de02ccad7c84cb91d11d"
+      "bytes": 800,
+      "sha256": "ee10563dbcbe2aac379fc0f0053a64b1b1318161a019be0c89a60b6005800617"
     },
     {
       "path": "CITATION.bib",
@@ -169,13 +169,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 3141,
-      "sha256": "858390a0bd4b7a9f18a1d1e0ac301553493ff51737974c957d14d857f531e715"
+      "bytes": 3408,
+      "sha256": "94fc149abf0c9d0740458e00711cf440d1f6d80ef977a1b9a83c89dd17cc7494"
     },
     {
       "path": "README_zh.md",
-      "bytes": 1624,
-      "sha256": "2d76733340328324d33d6c559f976c62e47cf66ef820c5dd71bfb2d121c0aada"
+      "bytes": 1902,
+      "sha256": "684d5aded07cef0c682e128223c3904357d2e3619f6b8826d780f97c5667d435"
     },
     {
       "path": "RELATED_WORK.md",
@@ -239,8 +239,8 @@
     },
     {
       "path": "VERIFICATION.md",
-      "bytes": 1397,
-      "sha256": "9b0087f1742aa4232b2049ac95ebdd6c5149f65958493e0b4feac4b6fde0421a"
+      "bytes": 1520,
+      "sha256": "e6af352d81c1493b17effb2c38fd2f85e27e9f34180e4ddd1bfc7b2b15ccc458"
     },
     {
       "path": "verify_snapshot.py",

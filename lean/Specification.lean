@@ -70,3 +70,36 @@ theorem least_target : IsLeast {k : ℕ | RealTarget k} 4 :=
 #print axioms least_target
 
 end ExternalCantorCheck
+
+namespace ExternalParkingCheck
+
+open ParkingFunctions
+
+/-- Cardinalities are counted using finite preference functions and the
+    sorted rearrangement criterion in the independent reference definitions. -/
+theorem full_target {n : ℕ} (hpos : 1 ≤ n) (w : List Sign) (hw : w.length = n-1) :
+    (∀ u : List Sign, u.length = n-1 → Reference.size n u ≤ Reference.size n w) ↔
+      (n = 1 ∧ w = []) ∨ n = 2 ∨
+      (3 ≤ n ∧ Odd n ∧ w = alt .A (n-1)) ∨
+      (4 ≤ n ∧ Even n ∧ (w = alt .A (n-1) ∨ w = alt .D (n-1))) :=
+  (Reference.maximizes_iff n w).trans (maximizing_encoding_iff hpos w hw)
+
+theorem size_one : Reference.size 1 [] = 1 := by
+  rw [Reference.size_eq_classSize]
+  exact class_one_empty
+
+theorem size_two :
+    Reference.size 2 [.A] = 1 ∧ Reference.size 2 [.D] = 1 ∧ Reference.size 2 [.T] = 1 := by
+  simp only [Reference.size_eq_classSize, class_two_ascent, class_two_descent, class_two_tie,
+    and_self]
+
+theorem maximum_target {n : ℕ} (hn : 1 ≤ n) :
+    maximumClassSize n = Reference.size n (alt .A (n-1)) := by
+  rw [Reference.size_eq_classSize, maximum_value hn]
+
+#print axioms full_target
+#print axioms size_one
+#print axioms size_two
+#print axioms maximum_target
+
+end ExternalParkingCheck

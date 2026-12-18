@@ -16,7 +16,7 @@ The titles below link directly to the manuscripts. Page counts refer to the PDFs
 
 7 pages · [LaTeX](preprints/parking-functions/preprints/Parking-Function-Comparison-Encodings-October-28-2026/main.tex) · [Project](preprints/parking-functions/)
 
-[Chinese proof](preprints/parking-functions/docs/proof_zh.md) · [Checks](preprints/parking-functions/proof_artifacts/) · [Verification scope](preprints/parking-functions/VERIFICATION.md) · [Archive](preprints/parking-functions/reproducibility.zip) · [AI assistance](preprints/parking-functions/AI_ASSISTANCE.md) · [Citation](preprints/parking-functions/CITATION.cff)
+[Lean 4 classification](lean/MathProblems/ParkingFunctions/Main.lean) · [Proof guide](lean/PARKING_FUNCTIONS.md) · [Chinese proof](preprints/parking-functions/docs/proof_zh.md) · [Checks](preprints/parking-functions/proof_artifacts/) · [Verification scope](preprints/parking-functions/VERIFICATION.md) · [Archive](preprints/parking-functions/reproducibility.zip) · [AI assistance](preprints/parking-functions/AI_ASSISTANCE.md) · [Citation](preprints/parking-functions/CITATION.cff)
 
 ## Linear algebra and Lie theory
 

@@ -1,9 +1,10 @@
 # Lean 4 proofs for Math Problems
 
-Both formalizations are available through `import MathProblems` with Lean and Mathlib 4.36.0.
+All three formalizations are available through `import MathProblems` with Lean and Mathlib 4.36.0.
 
 | Result | Theorem | Guide |
 | --- | --- | --- |
+| Parking functions and maximizing comparison patterns | [`maximizing_encoding_iff`](MathProblems/ParkingFunctions/Main.lean) | [Classification and proof](PARKING_FUNCTIONS.md) |
 | Optimal palindrome bound for Cantor translations | [`sharp_palindrome_cap`](MathProblems/CantorPalindrome/Main.lean) | [Proof and certificate](CANTOR_PALINDROME.md) |
 | Symmetric unitary basis in dimension five | [`explicit_symmetric_unitary_orthogonal_basis_five`](MathProblems/SymmetricUnitaryFive/Main.lean) | [Verification report](FORMALIZATION_REPORT.md) |
 
@@ -33,19 +34,40 @@ python scripts/check_axioms.py
 lake env lean Specification.lean
 ```
 
-The [axiom audit](Audit.lean) checks **61 declarations** across both projects.
-The original matrix proof accounts for **32** and the Cantor proof adds **29**.
+The [axiom audit](Audit.lean) checks **103 declarations** across the three projects.
+There are 42 for parking functions, 29 for Cantor translations and 32 for symmetric unitary matrices.
 The [audit script](scripts/check_axioms.py) runs `lake env lean Audit.lean`
 and permits only `propext`, `Classical.choice` and `Quot.sound`.
 
 The [independent import test](Specification.lean) restates the targets using Mathlib objects.
-It checks the matrix theorems and the basis, then checks the real and rational
-Cantor statements, the 13-digit obstruction and the optimality of 4.
+It checks the parking-function classification using sorted preferences and finite functions,
+the real and rational Cantor statements with their sharp bound, and the matrix theorems and basis.
 
 The toolchain and full dependency revision list are locked in
 `lean-toolchain` and `lake-manifest.json`. The cache is optional if all
 dependencies are built from source. On a system with a read-only home,
 set `XDG_CACHE_HOME` to a writable directory before fetching cache files.
+
+## Parking functions
+
+For each positive length, [the classification](MathProblems/ParkingFunctions/Main.lean)
+identifies every comparison word of maximum class size. The independent
+[reference count](MathProblems/ParkingFunctions/SpecificationBridge.lean)
+uses a nondecreasing rearrangement of the preferences and compares adjacent entries.
+
+```lean
+import MathProblems
+open ParkingFunctions
+
+#check maximizing_encoding_iff
+#check odd_unique_maximum
+#check even_maximizers
+#check maximum_value
+#check Reference.size_eq_classSize
+```
+
+The [proof guide](PARKING_FUNCTIONS.md) explains the injections, equality cases
+and the distinction between the maximum-value identity and the subset recurrence.
 
 ## Cantor translations
 

@@ -15,6 +15,14 @@ required = {
     "CantorPalindrome.sharp_obstruction",
     "CantorPalindrome.universal_cap_iff",
     "CantorPalindrome.sharp_palindrome_cap",
+    "ParkingFunctions.maximizing_encoding_iff",
+    "ParkingFunctions.alternatingA_maximizes",
+    "ParkingFunctions.odd_unique_maximum",
+    "ParkingFunctions.even_maximizers",
+    "ParkingFunctions.maximum_value",
+    "ParkingFunctions.tied_strictly_dominated",
+    "ParkingFunctions.binary_class_dominated",
+    "ParkingFunctions.Reference.size_eq_classSize",
 }
 if not required <= expected:
     raise SystemExit(f"Missing mandatory audit targets: {sorted(required - expected)}")
