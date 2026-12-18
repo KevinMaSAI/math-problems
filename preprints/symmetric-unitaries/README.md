@@ -14,6 +14,12 @@ It proves, by an exact n = 5 construction and a computer-assisted Krawczyk / Arb
 
 本文**没有**解决全部奇数维情形，只证明了每个奇数 **3 ≤ n ≤ 67** 存在由对称酉矩阵组成的正交基底，因而上述猜想对所有 n ≤ 68 成立。一般奇数维情形仍然开放。
 
+## Lean 4 proof for n = 5 / 五阶情形的形式化证明
+
+The [Lean theorem](../../lean/MathProblems/SymmetricUnitaryFive/Main.lean) verifies the 15 explicit matrices in Section 3 and packages them as a basis. See the [build instructions](../../lean/) and [verification report](../../lean/FORMALIZATION_REPORT.md).
+
+[Lean 证明](../../lean/MathProblems/SymmetricUnitaryFive/Main.lean)覆盖第 3 节中 15 个五阶对称酉矩阵的显式构造及其正交基性质。其他奇数维的区间计算与混合酉秩推论尚未形式化。
+
 ## Identifiers and files / 标识与文件
 
 - Hexagon: [hexagon:2611.00505v1](https://hexagonmath.org/2611.00505v1)

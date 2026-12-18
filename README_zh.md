@@ -4,7 +4,7 @@
 
 这里收录了 [Qiyuan Ma](https://orcid.org/0009-0000-9532-0821) 整理的 **8 个研究主题、12 篇数学预印本**，以及相应的 LaTeX 源码、证明材料和计算记录。
 
-[研究概览（英文 PDF）](overview.pdf) · [逐篇目录与验证材料](CONTENTS.md) · [版本与来源](history.md)
+[研究概览（英文 PDF）](overview.pdf) · [逐篇目录与验证材料](CONTENTS.md) · [版本与来源](history.md) · [Lean 4](lean/)
 
 ## 按主题阅读
 
@@ -12,12 +12,20 @@
 | --- | --- | --- |
 | [倍边图](preprints/doubled-graphs/) | 最大度不超过 3 时的局部不规则边染色。一般情形仍未解决。 | [PDF](preprints/doubled-graphs/paper.pdf) |
 | [停车函数](preprints/parking-functions/) | 哪些相邻比较模式对应的停车函数最多？ | [PDF](preprints/parking-functions/paper.pdf) |
-| [对称酉矩阵正交基](preprints/symmetric-unitaries/) | 给出 3 至 67 各奇数维的构造。一般奇数维情形仍未解决。 | [PDF](preprints/symmetric-unitaries/paper/paper.pdf) |
+| [对称酉矩阵正交基](preprints/symmetric-unitaries/) | 给出 3 至 67 各奇数维的构造。一般奇数维情形仍未解决。 | [PDF](preprints/symmetric-unitaries/paper/paper.pdf) · [Lean 4 (n=5)](lean/MathProblems/SymmetricUnitaryFive/Main.lean) |
 | [李子代数](preprints/lie-subalgebra/) | 针对陶哲轩提出的问题，给出一组候选完备关系。 | [PDF](preprints/lie-subalgebra/paper/paper.pdf) |
 | [集合划分](preprints/threshold-four/) | 按大小至少为 4 的块数计数，研究所得多项式的负单根。 | [PDF](preprints/threshold-four/threshold4_paper.pdf) |
 | [平衡二元矩阵](preprints/balanced-arrays/) | 固定 4 列、每行至多两个 1，按共同列和计数，研究多项式的实根。 | [PDF](preprints/balanced-arrays/balanced_arrays_u24_paper.pdf) |
 | [长循环排列](preprints/long-cycles/) | 限制最小循环长度，给出超越数多项式实根性与交错性的候选证明。 | [PDF](preprints/long-cycles/Long-Cycle-Excedance-Preprint.pdf) |
 | [整数进制展开](preprints/integer-base-expansions/) | 研究平方词、回文、有理平移与因子熵。 | [1](preprints/integer-base-expansions/paper1-squares-disjoint-repeats-finite-windows.pdf) · [2](preprints/integer-base-expansions/paper2-powers-palindromes-growing-multipliers.pdf) · [3](preprints/integer-base-expansions/paper3-rational-translation-cantor-set.pdf) · [4](preprints/integer-base-expansions/paper4-factor-entropy-threshold.pdf) · [5](preprints/integer-base-expansions/paper5-affine-separation-transcendental-family.pdf) |
+
+## Lean 4 形式化证明
+
+[论文第 3 节](preprints/symmetric-unitaries/paper/paper.pdf)给出了 15 个五阶复矩阵。Lean 证明了每个矩阵都对称且为酉矩阵，并验证了全部 225 个迹内积。这 15 个矩阵两两正交，构成**所有五阶复对称矩阵所成空间的一组基**。
+
+形式化仅覆盖 $n=5$ 的显式构造。其他奇数维的区间计算和量子信道的混合酉秩推论不在此次证明范围内。
+
+[主定理](lean/MathProblems/SymmetricUnitaryFive/Main.lean) · [本地复现](lean/README.md) · [公理审计](lean/Audit.lean) · [验证报告](lean/FORMALIZATION_REPORT.md) · [GitHub Actions](https://github.com/KevinMaSAI/math-problems/actions/workflows/lean.yml)
 
 ## 阅读与复现
 

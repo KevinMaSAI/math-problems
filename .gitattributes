@@ -3,3 +3,5 @@
 preprints/** -text
 *.pdf binary
 *.zip binary
+/lean/** text eol=lf
+/.github/workflows/lean.yml text eol=lf

@@ -24,7 +24,7 @@ The titles below link directly to the manuscripts. Page counts refer to the PDFs
 
 8 pages · [LaTeX](preprints/symmetric-unitaries/paper/main.tex) · [Project](preprints/symmetric-unitaries/)
 
-[Certification code and logs](preprints/symmetric-unitaries/code/README.md) · [Version and AI disclosure](preprints/symmetric-unitaries/README.md) · [Citation](preprints/symmetric-unitaries/CITATION.cff) · [Zenodo v1.1](https://doi.org/10.5281/zenodo.24246318)
+[Lean 4 proof for n = 5](lean/MathProblems/SymmetricUnitaryFive/Main.lean) · [Reproduction guide](lean/) · [Certification code and logs](preprints/symmetric-unitaries/code/README.md) · [Version and AI disclosure](preprints/symmetric-unitaries/README.md) · [Citation](preprints/symmetric-unitaries/CITATION.cff) · [Zenodo v1.1](https://doi.org/10.5281/zenodo.24246318)
 
 ### 04 · [The relations of a Lie subalgebra considered by Tao: a complete presentation](preprints/lie-subalgebra/paper/paper.pdf)
 

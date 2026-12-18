@@ -1,0 +1,35 @@
+name: Verify the Lean formalization
+on:
+  push:
+    branches: [main, lean/symmetric-unitary-five]
+    paths: ['lean/**', '.github/workflows/lean.yml']
+  pull_request:
+    paths: ['lean/**', '.github/workflows/lean.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          lake-package-directory: lean
+          build: 'false'
+          auto-config: 'false'
+          use-mathlib-cache: 'false'
+          use-github-cache: 'false'
+      - name: Fetch pinned Mathlib dependencies
+        working-directory: lean
+        run: bash scripts/get_cache.sh
+      - name: Compile project proofs
+        working-directory: lean
+        run: lake build
+      - name: Audit proof dependencies
+        working-directory: lean
+        run: python3 scripts/check_axioms.py
+      - name: Check the exported theorem against the specification
+        working-directory: lean
+        run: lake env lean Specification.lean
