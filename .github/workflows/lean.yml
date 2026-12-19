@@ -36,6 +36,9 @@ jobs:
           python3 -I -B scripts/check_ternary_threshold_frontier.py --check
           python3 -I -B scripts/check_optimal_finite.py
           python3 -I -B scripts/check_ternary_optimality_independent.py
+      - name: Check doubled graph constructions
+        working-directory: lean
+        run: python3 -I -B scripts/check_doubled_graphs.py
       - name: Compile project proofs
         working-directory: lean
         run: lake build

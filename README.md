@@ -10,7 +10,7 @@ A collection of **12 mathematical preprints in 8 problem families** curated by [
 
 | Project | Question or scope | Paper |
 | --- | --- | --- |
-| [Doubled graphs](preprints/doubled-graphs/) | Locally irregular edge colourings for subcubic graphs. The general conjecture remains open. | [PDF](preprints/doubled-graphs/paper.pdf) |
+| [Doubled graphs](preprints/doubled-graphs/) | Locally irregular edge colourings for subcubic graphs and a complement construction for unbounded degrees. | [PDF](preprints/doubled-graphs/paper.pdf) · [Lean 4 (D4)](lean/DOUBLED_GRAPHS.md) |
 | [Parking functions](preprints/parking-functions/) | Which adjacent comparison patterns occur most often? | [PDF](preprints/parking-functions/paper.pdf) · [Lean 4](lean/MathProblems/ParkingFunctions/Main.lean) |
 | [Symmetric unitary bases](preprints/symmetric-unitaries/) | Constructions in odd dimensions from 3 through 67. The general odd case remains open. | [PDF](preprints/symmetric-unitaries/paper/paper.pdf) · [Lean 4 (n=5)](lean/MathProblems/SymmetricUnitaryFive/Main.lean) |
 | [Lie subalgebras](preprints/lie-subalgebra/) | A proposed presentation for the subalgebra in Tao’s question. | [PDF](preprints/lie-subalgebra/paper/paper.pdf) |
@@ -21,7 +21,17 @@ A collection of **12 mathematical preprints in 8 problem families** curated by [
 
 ## Lean 4 formalizations
 
-[Build locally](lean/README.md) · [Axiom audit of 292 declarations](lean/Audit.lean) · [Independent statements](lean/Specification.lean) · [GitHub Actions](https://github.com/KevinMaSAI/math-problems/actions/workflows/lean.yml)
+[Build locally](lean/README.md) · [Axiom audit of 381 declarations](lean/Audit.lean) · [Independent statements](lean/Specification.lean) · [GitHub Actions](https://github.com/KevinMaSAI/math-problems/actions/workflows/lean.yml)
+
+### Doubled graphs and a family of nonregular graphs
+
+Start with a cycle on vertices $0,\ldots,2k$, add the chord joining 0 to 2, and take the complement $G_k$. **For every integer $k\ge 2$, the doubled graph $2G_k$ admits a locally irregular red–blue edge colouring.** Each edge has two copies. In each colour, the endpoints of every edge of that colour have different degrees in that colour.
+
+The [manuscript](preprints/doubled-graphs/paper.pdf) treats odd $k\ge 3$. The Lean proof adds a five-vertex colouring for $k=2$. Together with the seven-vertex case, it starts both induction chains. The D4 lift replaces one edge in the complement with a five-edge path, taking $k$ to $k+2$ while preserving the blue-degree inequality needed for the next step.
+
+The proof also gives the graph sizes, degrees and connectivity, a five-cycle obstruction to one extension rule, and a parity obstruction for partitions when $k$ is odd. The full subcubic theorem and the unrestricted conjecture are outside the scope of this formalization.
+
+[D4 lift](lean/MathProblems/DoubledGraphs/LiftTheorem.lean) · [All integers $k\ge2$](lean/MathProblems/DoubledGraphs/FamilyInduction.lean) · [Partitions](lean/MathProblems/DoubledGraphs/Partition.lean) · [Proof and verification](lean/DOUBLED_GRAPHS.md)
 
 ### Sharp bounds for squares in ternary words
 

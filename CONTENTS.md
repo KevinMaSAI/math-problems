@@ -8,7 +8,7 @@ The titles below link directly to the manuscripts. Page counts refer to the PDFs
 
 ### 01 · [Locally Irregular Two-Edge-Colourings of Doubled Graphs: Constructions, Extensions, and Obstructions](preprints/doubled-graphs/paper.pdf)
 
-64 pages · [LaTeX](preprints/doubled-graphs/preprints/Locally-Irregular-Two-Edge-Colourings-of-Doubled-Graphs-October-28-2026/main.tex) · [Project](preprints/doubled-graphs/)
+64 pages · [D4 lift and the extension to all integers $k\ge2$](lean/DOUBLED_GRAPHS.md) · [LaTeX](preprints/doubled-graphs/preprints/Locally-Irregular-Two-Edge-Colourings-of-Doubled-Graphs-October-28-2026/main.tex) · [Project](preprints/doubled-graphs/)
 
 [Proof artifacts](preprints/doubled-graphs/proof_artifacts/) · [Verification scope](preprints/doubled-graphs/VERIFICATION.md) · [Archive](preprints/doubled-graphs/reproducibility.zip) · [AI assistance](preprints/doubled-graphs/AI_ASSISTANCE.md) · [Citation](preprints/doubled-graphs/CITATION.cff)
 

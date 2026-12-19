@@ -34,9 +34,9 @@ Here delta is minimum degree and chi is chromatic number. The second condition a
 | Manuscript | Complete displayed arguments, including structural reductions and lifting. Research preprint; independent expert peer review is not claimed. |
 | Complete finite interfaces | Supplied certificate domains and independent local recalculations pass executable checks. |
 | Constructor tests | Documented implementation tests under their stated hypotheses; bounded/random tests are not universal proofs. |
-| Lean formalisation | None is included. Python certificates are not proof-assistant formalisation. |
+| Lean formalisation | [D4 and its application](../../lean/DOUBLED_GRAPHS.md) cover the complement-path lift and the cycle-plus-chord family for every $k\ge 2$. The A1 subcubic result is outside this Lean development. |
 
-From this repository root, with Python 3.10 or later:
+From this directory, with Python 3.10 or later:
 
 ```sh
 python -I -B proof_artifacts/subcubic/verify.py

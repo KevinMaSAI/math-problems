@@ -21,3 +21,5 @@ import MathProblems.TernarySixPalindromes.OptimalThresholdBound29
 import MathProblems.TernarySixPalindromes.OptimalFixedScale
 import MathProblems.TernarySixPalindromes.OptimalReal
 import MathProblems.TernarySixPalindromes.OptimalArbitrary
+
+import MathProblems.DoubledGraphs.Main

@@ -8,7 +8,7 @@
 | E1–E4 auditors | Four constructor-independent standard-library programs in the archive | Recount 972 saved colour copies and rederive saved rows, truth tables and parity conditions. |
 | Additional endpoint audit | Archive's independent content audit | 1,114 bounded endpoint cases supporting the displayed path argument; bounded checks alone are not an arbitrary-length proof. |
 | Constructor regression | Scope-gated implementations and documented tests in the archive | Executions on the tested inputs, not existence for every untested graph. |
-| Proof assistant | No Lean or equivalent formalisation is included | No formal-verification claim is made. |
+| Proof assistant | [Lean 4 proof of D4](../../lean/DOUBLED_GRAPHS.md) | Covers the lift, the strengthened cycle-plus-chord family and related obstructions. The full A1 subcubic theorem is outside its scope. |
 | Independent expert review | Not obtained as part of this release | Internal AI-assisted review is not external peer review. |
 
 ## Reproduce

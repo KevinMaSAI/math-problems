@@ -10,7 +10,7 @@
 
 | 主题与材料 | 研究问题与范围 | 论文 |
 | --- | --- | --- |
-| [倍边图](preprints/doubled-graphs/) | 最大度不超过 3 时的局部不规则边染色。一般情形仍未解决。 | [PDF](preprints/doubled-graphs/paper.pdf) |
+| [倍边图](preprints/doubled-graphs/) | 最大度不超过 3 的图与一族度数无上界的图的局部不规则边染色。 | [PDF](preprints/doubled-graphs/paper.pdf) · [Lean 4（D4）](lean/DOUBLED_GRAPHS.md) |
 | [停车函数](preprints/parking-functions/) | 哪些相邻比较模式对应的停车函数最多？ | [PDF](preprints/parking-functions/paper.pdf) · [Lean 4](lean/MathProblems/ParkingFunctions/Main.lean) |
 | [对称酉矩阵正交基](preprints/symmetric-unitaries/) | 给出 3 至 67 各奇数维的构造。一般奇数维情形仍未解决。 | [PDF](preprints/symmetric-unitaries/paper/paper.pdf) · [Lean 4 (n=5)](lean/MathProblems/SymmetricUnitaryFive/Main.lean) |
 | [李子代数](preprints/lie-subalgebra/) | 针对陶哲轩提出的问题，给出一组候选完备关系。 | [PDF](preprints/lie-subalgebra/paper/paper.pdf) |
@@ -21,7 +21,17 @@
 
 ## Lean 4 形式化证明
 
-[本地复现](lean/README.md) · [292 项公理审计](lean/Audit.lean) · [独立检查定理表述](lean/Specification.lean) · [GitHub Actions](https://github.com/KevinMaSAI/math-problems/actions/workflows/lean.yml)
+[本地复现](lean/README.md) · [381 项公理审计](lean/Audit.lean) · [独立检查定理表述](lean/Specification.lean) · [GitHub Actions](https://github.com/KevinMaSAI/math-problems/actions/workflows/lean.yml)
+
+### 倍边图的局部不规则二染色
+
+在顶点依次为 $0,\ldots,2k$ 的奇圈上加一条连接 0 和 2 的弦，再取补图，得到 $G_k$。**对每个整数 $k\ge 2$，把 $G_k$ 的每条边复制成两条平行边后，都能用红、蓝两色合法染边。** 具体来说，每条红边两端的红度不同，每条蓝边两端的蓝度不同。两条平行边可以异色。
+
+[原稿](preprints/doubled-graphs/paper.pdf)证明了奇数 $k\ge 3$ 的情形。Lean 证明补上了 $k=2$ 的五顶点构造，与 $k=3$ 的七顶点构造一起覆盖奇偶两种起点。D4 扩张把补图中的一条边换成五边路径，使 $k$ 增加 2，并保证下一次扩张所需的两个端点蓝度仍然不同。
+
+Lean 还证明了该图族的边数、度数和连通性，给出了五圈上等量增加色度会失败的例子，并证明了奇数 $k$ 时带红度奇偶限制的划分不可能存在。此次形式化未覆盖论文中最大度不超过 3 的完整定理，也未解决一般猜想。
+
+[D4 扩张](lean/MathProblems/DoubledGraphs/LiftTheorem.lean) · [全部整数 $k\ge2$](lean/MathProblems/DoubledGraphs/FamilyInduction.lean) · [划分定理](lean/MathProblems/DoubledGraphs/Partition.lean) · [证明与复现](lean/DOUBLED_GRAPHS.md)
 
 ### 三元词中的长平方词与最优常数
 

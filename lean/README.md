@@ -1,9 +1,10 @@
 # Lean 4 proofs for Math Problems
 
-All five formalizations are available through `import MathProblems` with Lean and Mathlib 4.36.0.
+All six formalizations are available through `import MathProblems` with Lean and Mathlib 4.36.0.
 
 | Result | Theorem | Guide |
 | --- | --- | --- |
+| D4 complement-path lift and the doubled graphs $2G_k$ for every $k\ge 2$ | [`complement_path_lift`](MathProblems/DoubledGraphs/LiftTheorem.lean) · [`family_all_with_interface`](MathProblems/DoubledGraphs/FamilyInduction.lean) | [Construction and obstructions](DOUBLED_GRAPHS.md) |
 | Prescribed squares in ternary words with at most six palindromes | [`optimal_parameters`](MathProblems/TernarySixPalindromes/Optimality.lean) | [Sharp bounds](TERNARY_OPTIMALITY.md) · [Earlier results](TERNARY_SIX_PALINDROMES.md) |
 | Bound 145 for one rational shift and all Cantor points | [`explicit_uniform_cap_145_all`](MathProblems/CantorUniformTranslation/Main.lean) | [Proof and certificate](CANTOR_UNIFORM_TRANSLATION.md) |
 | Parking functions and maximizing comparison patterns | [`maximizing_encoding_iff`](MathProblems/ParkingFunctions/Main.lean) | [Classification and proof](PARKING_FUNCTIONS.md) |
@@ -12,7 +13,7 @@ All five formalizations are available through `import MathProblems` with Lean an
 
 ## Reproduce
 
-Use Elan, Git and Python 3.9 or later. The project pins Lean and Mathlib to 4.36.0. From the repository root in Bash 4 or later, run
+Use Elan, Git and Python 3.10 or later. The project pins Lean and Mathlib to 4.36.0. From the repository root in Bash 4 or later, run
 
 ```sh
 cd lean
@@ -22,6 +23,7 @@ python3 -I -B scripts/check_ternary_frontiers.py --check
 python3 -I -B scripts/check_ternary_threshold_frontier.py --check
 python3 -I -B scripts/check_optimal_finite.py
 python3 -I -B scripts/check_ternary_optimality_independent.py
+python3 -I -B scripts/check_doubled_graphs.py
 lake build
 python3 scripts/check_axioms.py
 lake env lean Specification.lean
@@ -41,18 +43,20 @@ python -I -B scripts/check_ternary_frontiers.py --check
 python -I -B scripts/check_ternary_threshold_frontier.py --check
 python -I -B scripts/check_optimal_finite.py
 python -I -B scripts/check_ternary_optimality_independent.py
+python -I -B scripts/check_doubled_graphs.py
 lake build
 python scripts/check_axioms.py
 lake env lean Specification.lean
 ```
 
-The [axiom audit](Audit.lean) checks **292 declarations** across the five projects.
-These include 136 for ternary words (59 earlier and 77 for optimality), 53 for the uniform translation bound 145,
+The [axiom audit](Audit.lean) checks **381 declarations** across the six projects.
+These include 89 for doubled graphs, 136 for ternary words (59 earlier and 77 for optimality), 53 for the uniform translation bound 145,
 42 for parking functions, 29 for the bound 4 and 32 for matrices.
 The [audit script](scripts/check_axioms.py) runs `lake env lean Audit.lean`
 and permits only `propext`, `Classical.choice` and `Quot.sound`.
 
 The [independent import test](Specification.lean) restates the targets using Mathlib objects.
+For doubled graphs it uses modular cycle adjacency and explicit red and blue sums to check the canonical family and the D4 extension.
 It checks the ternary square bounds using contiguous factors, positive periods and the signed root-length formula.
 It also checks the parking-function classification using sorted preferences and finite functions,
 both Cantor statements, the exact uniform shift and its optimality, the conditional arithmetic

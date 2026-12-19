@@ -446,3 +446,239 @@ theorem optimal_nonstrict_target : IsLeast {c : ℕ | WeakTarget c} 20 := by
 #print axioms optimal_nonstrict_target
 
 end ExternalTernarySixCheck
+
+namespace ExternalDoubledGraphsCheck
+
+open scoped BigOperators
+
+/-- Independent adjacency description: remove the cyclic-neighbor pairs
+and the extra chord from the complete graph. -/
+def Adj (k : ℕ) (x y : Fin (2*k+1)) : Prop :=
+  x ≠ y ∧
+  (x.val + 1) % (2*k+1) ≠ y.val ∧
+  (y.val + 1) % (2*k+1) ≠ x.val ∧
+  (x.val, y.val) ≠ (0, 2) ∧ (x.val, y.val) ≠ (2, 0)
+
+instance {k : ℕ} : DecidableRel (Adj k) := fun x y => by
+  unfold Adj
+  infer_instance
+
+def GoodWeights {V : Type*} (adj : V → V → Prop) (w : V → V → ℕ) : Prop :=
+  (∀ x y, w x y = w y x) ∧ (∀ x y, w x y ≤ 2) ∧
+    (∀ x y, ¬ adj x y → w x y = 0)
+
+def R {V : Type*} [Fintype V] (w : V → V → ℕ) (x : V) : ℕ :=
+  ∑ y, w x y
+
+def B {V : Type*} [Fintype V] (adj : V → V → Prop) [DecidableRel adj]
+    (w : V → V → ℕ) (x : V) : ℕ :=
+  ∑ y, if adj x y then 2 - w x y else 0
+
+def Irregular {V : Type*} [Fintype V] (adj : V → V → Prop) [DecidableRel adj]
+    (w : V → V → ℕ) : Prop :=
+  ∀ x y, adj x y →
+    (w x y = 0 ∨ R w x ≠ R w y) ∧
+    (w x y = 2 ∨ B adj w x ≠ B adj w y)
+
+private theorem mod_succ_iff {k : ℕ} (x y : Fin (2*k+1)) :
+    (x.val + 1) % (2*k+1) = y.val ↔
+      x.val + 1 = y.val ∨ (x.val = 2*k ∧ y.val = 0) := by
+  have hx := x.isLt
+  have hy := y.isLt
+  by_cases hl : x.val = 2*k
+  · rw [show x.val + 1 = 2*k+1 by omega, Nat.mod_self]
+    omega
+  · rw [Nat.mod_eq_of_lt (by omega)]
+    omega
+
+theorem canonical_adjacency {k : ℕ} (x y : Fin (2*k+1)) :
+    (DoubledGraphs.familyGraph k).Adj x y ↔ Adj k x y := by
+  rw [DoubledGraphs.familyGraph_adj]
+  simp only [DoubledGraphs.cycleChordAdj, Adj, ne_eq, mod_succ_iff, Prod.mk.injEq]
+  tauto
+
+private theorem reference_blue_eq {k : ℕ} (C : DoubledGraphs.Coloring
+    (DoubledGraphs.familyGraph k)) (x : Fin (2*k+1)) :
+    B (Adj k) C.weight x = C.blue x := by
+  unfold B DoubledGraphs.Coloring.blue
+  apply Finset.sum_congr rfl
+  intro y _
+  by_cases h : Adj k x y
+  · rw [ite_eq_left h, ite_eq_left ((canonical_adjacency x y).mpr h)]
+  · rw [ite_eq_right h, ite_eq_right (fun ha => h ((canonical_adjacency x y).mp ha))]
+
+/-- The exported proof yields symmetric legal raw weights on the canonical
+labeled graph, with the final closing nonedge still usable. -/
+theorem all_canonical_graphs (k : ℕ) (hk : 2 ≤ k) :
+    ∃ w : Fin (2*k+1) → Fin (2*k+1) → ℕ,
+      GoodWeights (Adj k) w ∧ Irregular (Adj k) w ∧
+      B (Adj k) w ⟨2*k, by omega⟩ ≠ B (Adj k) w ⟨0, by omega⟩ := by
+  obtain ⟨C, hC, hlast⟩ := DoubledGraphs.family_all_with_interface k hk
+  refine ⟨C.weight, ⟨C.symm, C.le_two, ?_⟩, ?_, ?_⟩
+  · intro x y h
+    exact C.off x y fun hxy => h ((canonical_adjacency x y).mp hxy)
+  · intro x y h
+    have hlegal := hC ((canonical_adjacency x y).mpr h)
+    have hbound := C.le_two x y
+    constructor
+    · by_cases hz : C.weight x y = 0
+      · exact Or.inl hz
+      · exact Or.inr (hlegal.1 (by omega))
+    · by_cases ht : C.weight x y = 2
+      · exact Or.inl ht
+      · rw [reference_blue_eq, reference_blue_eq]
+        exact Or.inr (hlegal.2 (by omega))
+  · rw [reference_blue_eq, reference_blue_eq]
+    exact hlast
+
+private theorem irregular_iff_legal {V : Type*} [Fintype V] {G : SimpleGraph V}
+    [DecidableRel G.Adj] (C : DoubledGraphs.Coloring G) :
+    Irregular G.Adj C.weight ↔ C.Legal := by
+  constructor
+  · intro h x y hxy
+    rcases h x y hxy with ⟨hr,hb⟩
+    exact ⟨fun hp => hr.resolve_left (by omega), fun hp => hb.resolve_left (by omega)⟩
+  · intro h x y hadj
+    have hW := C.le_two x y
+    constructor
+    · by_cases he : C.weight x y = 0
+      · exact Or.inl he
+      · exact Or.inr ((h hadj).1 (by omega))
+    · by_cases he : C.weight x y = 2
+      · exact Or.inl he
+      · exact Or.inr ((h hadj).2 (by omega))
+
+/-- The D4 operation described on the complement, rather than by listing
+the actual edges of the lifted graph. -/
+def Replaced {V : Type*} (G : SimpleGraph V) (u v : V) :
+    (V ⊕ Fin 4) → (V ⊕ Fin 4) → Prop
+  | .inl x, .inl y => x ≠ y ∧ ¬ G.Adj x y ∧ (x,y) ≠ (u,v) ∧ (x,y) ≠ (v,u)
+  | .inl x, .inr i | .inr i, .inl x => (x,i) = (u,0) ∨ (x,i) = (v,3)
+  | .inr i, .inr j => i.val + 1 = j.val ∨ j.val + 1 = i.val
+
+theorem replacement_is_complement {V : Type*} (G : SimpleGraph V) (u v : V)
+    (x y : V ⊕ Fin 4) : (DoubledGraphs.liftGraph G u v)ᶜ.Adj x y ↔ Replaced G u v x y := by
+  rw [DoubledGraphs.liftGraph_compl_adj]
+  rcases x with x|i <;> rcases y with y|j
+  · simp only [DoubledGraphs.pathReplacementAdj, Replaced, SimpleGraph.compl_adj,
+      DoubledGraphs.link, ne_eq, Prod.mk.injEq]
+    tauto
+  · simp [DoubledGraphs.pathReplacementAdj, Replaced]
+  · simp [DoubledGraphs.pathReplacementAdj, Replaced]
+  · exact (show ∀ a b : Fin 4, DoubledGraphs.pathReplacementAdj G u v (.inr a) (.inr b) ↔
+        a.val + 1 = b.val ∨ b.val + 1 = a.val by
+      have h : ∀ a b : Fin 4, (DoubledGraphs.link 0 1 a b ∨
+           DoubledGraphs.link 1 2 a b ∨ DoubledGraphs.link 2 3 a b) ↔
+           a.val + 1 = b.val ∨ b.val + 1 = a.val := by decide
+      exact h) i j
+
+/-- The D4 conclusion checked using independently stated local comparisons
+and a complement adjacency certificate. -/
+theorem extension_of_raw_weights {V : Type*} [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (u v : V)
+    (w : V → V → ℕ) (hw : GoodWeights G.Adj w) (hl : Irregular G.Adj w)
+    (hne : u ≠ v) (hn : ¬ G.Adj u v) (hc : 3 ≤ Fintype.card V)
+    (hcap : ∀ x, G.degree x ≤ Fintype.card V - 3)
+    (hp : (R w u, B G.Adj w u) ≠ (R w v, B G.Adj w v)) :
+    ∃ (H : SimpleGraph (V ⊕ Fin 4)) (dH : DecidableRel H.Adj)
+      (weight : (V ⊕ Fin 4) → (V ⊕ Fin 4) → ℕ),
+      (∀ x y, Hᶜ.Adj x y ↔ Replaced G u v x y) ∧
+      GoodWeights H.Adj weight ∧ @Irregular _ _ H.Adj dH weight ∧
+      (∀ x y, G.Adj x y → weight (.inl x) (.inl y) = w x y) ∧
+      (∀ x, R weight (.inl x) = R w x + 4 ∧
+        @B _ _ H.Adj dH weight (.inl x) = B G.Adj w x + 4) ∧
+      (∀ x, @SimpleGraph.degree _ H x (by letI := dH; infer_instance) ≤
+        Fintype.card (V ⊕ Fin 4) - 3) ∧
+      (∀ x y, (x,y) ∈ [(.inl u, .inr 0), (.inr 0, .inr 1), (.inr 1, .inr 2),
+        (.inr 2, .inr 3), (.inr 3, .inl v)] →
+        (R weight x, @B _ _ H.Adj dH weight x) ≠
+        (R weight y, @B _ _ H.Adj dH weight y)) ∧
+      Fintype.card (V ⊕ Fin 4) = Fintype.card V + 4 := by
+  let C : DoubledGraphs.Coloring G := ⟨w, hw.1, hw.2.1, hw.2.2⟩
+  have hC : C.Legal := (irregular_iff_legal C).mp hl
+  obtain ⟨D, hD, hold, hinc, hbound, hpath, hcard⟩ :=
+    DoubledGraphs.complement_path_lift C u v hne hn hc hcap hC hp
+  refine ⟨DoubledGraphs.liftGraph G u v, inferInstance, D.weight, replacement_is_complement G u v,
+    ⟨D.symm, D.le_two, D.off⟩, (irregular_iff_legal D).mpr hD, hold, hinc, hbound, ?_, hcard⟩
+  intro x y hxy
+  rcases hpath with ⟨ha,hb,hc,hd,he⟩
+  simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at hxy
+  rcases hxy with h|h|h|h|h <;> rcases h with ⟨rfl,rfl⟩ <;> assumption
+
+end ExternalDoubledGraphsCheck
+
+#print axioms ExternalDoubledGraphsCheck.all_canonical_graphs
+#print axioms ExternalDoubledGraphsCheck.replacement_is_complement
+#print axioms ExternalDoubledGraphsCheck.extension_of_raw_weights
+
+namespace ExternalDoubledPartitionCheck
+open DoubledGraphs
+
+variable {k : ℕ}
+
+/-- Restate both degree restrictions on two explicit, complementary parts. -/
+
+def partDegree (k : ℕ) (S : Finset (Fin (2*k+1))) (x : Fin (2*k+1)) :=
+  (S.filter (fun y => (familyGraph k).Adj x y)).card
+
+def SplitOK (k : ℕ) (A B : Finset (Fin (2*k+1))) : Prop :=
+  (∀ x, x ∈ A ↔ x ∉ B) ∧
+  (∀ x ∈ A, partDegree k A x < k) ∧
+  (∀ x ∈ B, partDegree k B x + 2 ≤ k)
+
+theorem forced_size (hk : 3 ≤ k) (A B : Finset (Fin (2*k+1))) (h : SplitOK k A B) :
+    B.card = k ∧ A.card = k+1 := by
+  rcases h with ⟨h,hA,hB⟩
+  have he : A = Bᶜ := by ext x; exact (h x).trans Finset.mem_compl.symm
+  subst A
+  have hc : B.card = k := by
+    apply family_defective_partition_card hk
+    · intro x hx
+      change partDegree k Bᶜ x ≤ k - 1
+      have := hA x hx
+      omega
+    · intro x hx
+      change partDegree k B x ≤ k - 2
+      have := hB x hx
+      omega
+  refine ⟨hc, ?_⟩
+  rw [Finset.card_compl, Fintype.card_fin]
+  omega
+
+theorem split_exists (hk : 3 ≤ k) :
+    ∃ A B : Finset (Fin (2*k+1)), SplitOK k A B := by
+  obtain ⟨B,hA,hB⟩ := family_defective_partition_exists hk
+  refine ⟨Bᶜ,B,fun x => Finset.mem_compl,?_,?_⟩
+  · intro x hx
+    have h : partDegree k Bᶜ x ≤ k-1 := hA x hx
+    omega
+  · intro x hx
+    have h : partDegree k B x ≤ k-2 := hB x hx
+    omega
+
+/-- Symmetric red-copy counts suffice. Local irregularity is not assumed. -/
+theorem parity_impossible (hk : 3 ≤ k) (ho : Odd k)
+    (A B : Finset (Fin (2*k+1))) (h : SplitOK k A B)
+    (w : Fin (2*k+1) → Fin (2*k+1) → ℕ)
+    (hs : ∀ x y, w x y = w y x) (hw : ∀ x y, w x y ≤ 2)
+    (hz : ∀ x y, ¬ (familyGraph k).Adj x y → w x y = 0) :
+    ¬ ((∀ x ∈ A, Even (∑ y, w x y)) ∧ (∀ x ∈ B, Odd (∑ y, w x y))) := by
+  intro ⟨ha,hb⟩
+  rcases h with ⟨h,hA,hB⟩
+  have he : A = Bᶜ := by ext x; exact (h x).trans Finset.mem_compl.symm
+  subst A
+  let c : Coloring (familyGraph k) := ⟨w,hs,hw,hz⟩
+  apply family_parity_partition_obstruction hk ho c B _ _ ha hb
+  · intro x hx
+    change partDegree k Bᶜ x ≤ k-1
+    have := hA x hx
+    omega
+  · intro x hx
+    change partDegree k B x ≤ k-2
+    have := hB x hx
+    omega
+
+#print axioms forced_size
+#print axioms split_exists
+#print axioms parity_impossible
+end ExternalDoubledPartitionCheck

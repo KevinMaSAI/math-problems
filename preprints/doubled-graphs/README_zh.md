@@ -14,9 +14,13 @@
 5. **[有限证书和检查程序](proof_artifacts/)**：A1 的关键数据和程序已展开；全部 697 个文件保留在 [完整复现 ZIP](reproducibility.zip) 中。
 6. **[验证范围](VERIFICATION.md)**、**[查新说明](NOVELTY_AND_RELATED_WORK.md)**、**[更新记录](history.md)**：分别说明检查了什么、新颖性结论的边界、版本如何变化。
 
+## Lean 4 形式化
+
+[D4 补图路径扩张](../../lean/DOUBLED_GRAPHS.md)及其在带弦奇圈补图上的应用已形式化。证明把原稿的奇数 $k\ge 3$ 推广到所有整数 $k\ge 2$，并覆盖图的结构、五圈反例和划分的奇偶性障碍。A1 的次三正则图完整定理尚未形式化。
+
 ## 运行检查
 
-下载整个仓库（Code → Download ZIP）并解压，在仓库根目录执行：
+下载整个仓库（Code → Download ZIP）并解压，在本目录执行：
 
 ```sh
 python -I -B proof_artifacts/subcubic/verify.py
