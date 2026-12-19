@@ -2,7 +2,7 @@
 
 [English](README.md) · **中文**
 
-这里收录了 [Qiyuan Ma](https://orcid.org/0009-0000-9532-0821) 整理的 **8 个研究主题、12 篇数学预印本**，以及相应的 LaTeX 源码、证明材料和计算记录。
+这里收录了 [Qiyuan Ma](https://orcid.org/0009-0000-9532-0821) 整理的 **9 个研究主题、13 篇数学预印本**，以及相应的 LaTeX 源码、证明材料和计算记录。
 
 [研究概览（英文 PDF）](overview.pdf) · [逐篇目录与验证材料](CONTENTS.md) · [版本与来源](history.md) · [Lean 4](lean/)
 
@@ -18,6 +18,7 @@
 | [平衡二元矩阵](preprints/balanced-arrays/) | 固定 4 列、每行至多两个 1，按共同列和计数，研究多项式的实根。 | [PDF](preprints/balanced-arrays/balanced_arrays_u24_paper.pdf) |
 | [长循环排列](preprints/long-cycles/) | 限制最小循环长度，给出超越数多项式实根性与交错性的候选证明。 | [PDF](preprints/long-cycles/Long-Cycle-Excedance-Preprint.pdf) |
 | [整数进制展开](preprints/integer-base-expansions/) | 研究平方词、回文、有理平移与因子熵。 | [1](preprints/integer-base-expansions/paper1-squares-disjoint-repeats-finite-windows.pdf) · [2](preprints/integer-base-expansions/paper2-powers-palindromes-growing-multipliers.pdf) · [3](preprints/integer-base-expansions/paper3-rational-translation-cantor-set.pdf) · [4](preprints/integer-base-expansions/paper4-factor-entropy-threshold.pdf) · [5](preprints/integer-base-expansions/paper5-affine-separation-transcendental-family.pdf) · [平方词](lean/TERNARY_OPTIMALITY.md) · [上界 4](lean/MathProblems/CantorPalindrome/Main.lean) · [上界 145](lean/MathProblems/CantorUniformTranslation/Main.lean) |
+| [五个阶乘](preprints/five-factorials/) | 使五个阶乘变成平方数的整数平移的有限性。 | [PDF](preprints/five-factorials/five-factorials.pdf) |
 
 ## Lean 4 形式化证明
 
