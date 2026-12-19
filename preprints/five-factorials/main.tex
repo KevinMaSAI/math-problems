@@ -1,0 +1,921 @@
+% Compile main.tex twice with pdfLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\usepackage{xcolor}
+\definecolor{refs}{RGB}{10,66,107}
+\newcommand{\source}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /S /URI /URI (#1) >>}{\color{refs}#2}\pdfendlink}
+\setlength{\textwidth}{155mm}
+\setlength{\textheight}{239mm}
+\setlength{\oddsidemargin}{0.95mm}
+\setlength{\evensidemargin}{0.95mm}
+\setlength{\topmargin}{-12mm}
+\setlength{\headheight}{13.6pt}
+\setlength{\headsep}{7.7mm}
+\setlength{\footskip}{10mm}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.045}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\enspace}{\unskip\nobreak\hfill\penalty50\hskip1em\null\nobreak\hfill$\square$\par\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\G}{\mathbb G_m}
+\newcommand{\T}{\mathbb T}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\de}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dlog}{\mathrm d\log}
+\newcommand{\hyp}{\textup{(TV)}}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\numberwithin{equation}{section}
+\makeatletter
+\def\@begintheorem#1#2{\trivlist\item[\hskip\labelsep{\bfseries #1\ #2.}]\itshape}
+\def\@oddhead{\small\itshape Integer shifts taking five factorials to squares\hfil\upshape\thepage}
+\def\@oddfoot{}
+\makeatother
+\pdfinfo{/Title (Finiteness of integer shifts taking five factorials to squares) /Author (Qiyuan Ma) /Keywords (Shanghai Jiao Tong University, ORCID 0009-0000-9532-0821) /Subject (Diophantine equations and heights)}
+\title{Finiteness of integer shifts taking five factorials to squares}
+\author{Qiyuan Ma}
+\date{19 December 2026}
+\makeatletter
+\renewcommand{\maketitle}{%
+\thispagestyle{plain}
+\begin{center}
+\begin{minipage}{0.82\textwidth}\centering
+{\LARGE\bfseries \@title\par}
+\end{minipage}\par
+\medskip
+{\large\@author\par}
+\vspace{3pt}
+{\small Shanghai Jiao Tong University\par}
+\vspace{2pt}
+{\small \source{mailto:mqyqwerty@sjtu.edu.cn}{\texttt{mqyqwerty@sjtu.edu.cn}}%
+\enspace\textperiodcentered\enspace
+\source{https://orcid.org/0009-0000-9532-0821}{ORCID 0009-0000-9532-0821}\par}
+\smallskip
+{\small\@date\par}
+\end{center}}
+\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+For an integer $A$, let $N(A)$ count the positive integers $n$ for which $n!+A$ is a positive square. We prove that only finitely many integers $A$ satisfy $N(A)\geq 5$. We use the truncated Vojta inequality from Theorem A of the December 2026 preprint of OpenAI, only for rational points and in dimension at most five. For four comparable solution indices, we show that the logarithm of the ratio of the largest factorial to the smallest is sublinear in the largest index. Joint congruences for factorial valuations allow us to apply height inequalities outside their exceptional loci. A pair of logarithmic bicanonical sections on a family of double covers gives an upper bound for the height of a cross-ratio, while a blow-up bounds cancellation in its denominator. The final step compares five moving targets with the square factors forced by the equation. The proof gives no numerical cutoff and leaves open the existence of a shift with four solutions.
+\end{abstract}
+\smallskip
+{\small\noindent\textit{2020 Mathematics Subject Classification.} Primary 11D85. Secondary 11G50, 11L20.\par
+\noindent\textit{Keywords.} Factorials, square values, truncated counting functions, cross-ratios.\par}
+\section{Introduction}\label{intro}
+For $A\in\Z$ put
+\[
+ N(A)=\#\{n\ge1:n!+A=m^2\text{ for some integer }m\ge1\}.
+\]
+Each admissible index contributes exactly one positive root. Ulas
+\cite[Theorem~2.3]{Ulas} constructed infinitely many shifts with at least
+three solutions and asked whether even one shift has four
+\cite[Question~2.6]{Ulas}. The additional coefficient allowed in the
+equations of D\k{a}browski and Ulas \cite{DU} changes the latter question.
+For results counting solutions of $n!=P(m)$ with $P$ fixed, see
+Bui, Pratt and Zaharescu \cite{BPZ}. Here the constant term varies.
+
+\begin{theorem}\label{main}
+Only finitely many integers $A$ have $N(A)\ge5$.
+\end{theorem}
+\noindent
+Combining this with Ulas's construction gives
+\[
+ 3\le \limsup_{|A|\to\infty} N(A)\le4 .
+\]
+The upper bound allows both an infinite family with four solutions
+and finitely many exceptions with more than four solutions.
+The proof gives no effective bound on the exceptional shifts.
+
+\subsection*{Structure of the proof}
+Write $a<b<c<d<e$ for five indices. A one-variable consequence of
+the truncated height inequality makes $b,c,d,e$ comparable in size. The central step is the
+following four-index estimate. We will apply the estimate first to the
+four indices starting at $b$ and later to four starting at $a$.
+
+\begin{proposition}\label{cluster}
+Fix $\rho>0$. For four solutions at indices
+$n_1<n_2<n_3<n_4=x$ with $n_1\ge\rho x$, as $x\to\infty$ one has
+\[
+ \log(x!/n_1!)=o(x),\qquad h(A/n_1!)=O_\rho(x).
+\]
+Here $h$ is the absolute logarithmic height. The estimates hold along
+every such sequence, with $A$ allowed to vary.
+\end{proposition}
+The cross-ratio of the four factorials measures their spread on the
+logarithmic scale, provided its numerator and denominator do not
+cancel too much. We bound the cancellation using the blow-up of a
+two-dimensional torus at a point. For the opposite bound we use a
+double cover with four branch points. Keeping both points at infinity
+in the open variety removes the contribution of the denominator of
+$A/n_1!$ at this step.
+
+Both height arguments must avoid fixed exceptional subvarieties.
+Sections~\ref{exp} and~\ref{val} supply the requisite genericity.
+We use a triangular argument with lattice directions to cover indices
+whose ratios need not tend to one. Section~\ref{end} uses the height
+bound at $b$ to control the radical of $A$ and hence the height at $a$.
+A second application of Proposition~\ref{cluster} then brings all five
+indices into an interval of length $o(e/\log e)$.
+
+\section{Height estimates}\label{heights}
+We use natural logarithms. For coprime integers $u,v$ with $v>0$ put
+$h(u/v)=\log\max(|u|,v)$. For a rational projective point take the
+logarithm of the largest absolute value in a primitive integral
+representative. For a nonzero integer $t$ set
+$\rad(t)=\prod_{p\mid t}p$ and $\sfk(t)=\prod_{v_p(t)\ {\rm odd}}p$.
+We write $\vartheta(x)=\sum_{p\le x}\log p$.
+
+\medskip\noindent
+\textbf{Truncated height inequality \hyp{} \cite[Theorem~A]{OAI}.}
+Let $X$ be a smooth, geometrically integral projective variety over
+$\Q$ of dimension at most five, let $\cB$ be a reduced simple normal
+crossings divisor, and let $H$ be an ample line bundle.
+For each rational $\eps>0$ there is a proper closed subset containing
+$\cB$ outside which all $P\in X(\Q)$ satisfy
+\begin{equation}\label{tv}
+ h_{K_X+\cB}(P)\le N^{(1)}_{\cB}(P)+\eps h_H(P)+O_\eps(1).
+\end{equation}
+For a fixed proper model away from finitely many primes, the count is
+the sum of $\log p$ over primes at which the section of $P$ meets the
+closure of $\cB$, once per prime. Changes at finitely many primes
+cost $O(1)$.
+
+We use the rational-point case of OpenAI's Theorem~A \cite{OAI},
+in the setting of Vojta's truncated conjecture \cite{Vojta}.
+In that theorem take $K=F=\Q$ and $r=1$. The normalized logarithmic
+discriminant is zero. Projectivity implies properness, simple normal
+crossings suffice for geometric normal crossings here, and an ample
+bundle is big. The normalized prime weight is $\log p$. For the
+formal statement \texttt{truncated\_height\_inequality} and external
+verification of its Lean proof, see Sutherland \cite{Suth}.
+We use the mathematical statement of Theorem~A as a cited result.
+
+\subsection{Height conventions and exceptional sets}
+We use the Weil height machine \cite[Chapter~B]{HS}. A fixed rational
+map of projective varieties increases an ample height by at most a
+constant factor and an additive constant away from its indeterminacy
+locus. If $s_0,\ldots,s_l$ are sections of a line bundle $\cL$, then
+\begin{equation}\label{sections}
+ h([s_0(P):\cdots:s_l(P)])\le h_{\cL}(P)+O(1)
+\end{equation}
+off their common zero set. Indeed, on the blow-up of the base ideal,
+the moving bundle differs from the pullback of $\cL$ by subtraction of
+an effective divisor, whose height is bounded below off its support.
+
+Call a sequence \emph{generic} on an integral variety if every proper
+closed subset contains only finitely many of its terms. We may always
+pass to a subsequence with this property on its closure, by choosing a
+minimal closed set containing infinitely many terms. For rational
+points we may do this over $\overline{\Q}$. The closure is irreducible
+by minimality and is defined over $\Q$ by Galois invariance. In
+particular, a fixed proper closed exceptional set causes no loss.
+For a generic sequence with $h_H=O(B)$, $B\to\infty$, we may use
+\eqref{tv} with error $o(B)$ in the sense of an upper bound. First fix
+$\eps$, divide by $B$ and take a limit superior, then let $\eps$ tend
+to zero. All varieties, maps and line bundles used in each such
+application are fixed after passage to the subsequence.
+
+\subsection{One solution and the radical of the shift}
+\begin{lemma}\label{single}
+For any $n\ge1$ and $A\ne0$ with $n!+A=m^2$,
+$m\ge1$, one has
+\[
+ h(A/n!)\ll 1+n+\log\rad(A).
+\]
+\end{lemma}
+\begin{proof}
+Write $A/n!=u/v$ in lowest terms. Apply \eqref{tv} to $\PP^1$
+with boundary $0,-1,\infty$ and auxiliary bundle $\mathcal O(1)$.
+The log canonical bundle has degree one. The excluded points off the
+boundary form a finite set and can be handled by increasing the constant.
+With $\eps=1/4$ this gives
+\[
+ \tfrac34 h(u/v)\le\log\rad\big(uv(u+v)\big)+O(1).
+\]
+Put $G=\gcd(A,n!)$. Then $v=n!/G$, $u+v=m^2/G>0$.
+For $p>n$ every exponent of $p$ in $u+v$ is even. Counting all primes
+up to $n$ once, and using $u\mid A$, gives
+\[
+ \log\rad\big(uv(u+v)\big)
+ \le\vartheta(n)+\log\rad(A)+\tfrac12\log(u+v).
+\]
+Since $\log(u+v)\le h(u/v)+\log2$ and $\vartheta(n)\ll n$, the result
+follows.
+\end{proof}
+
+\subsection{Rational targets of small height}
+We give the moving-target consequence of \hyp{} needed below.
+The total space in the proof is fixed, even though the marked points
+vary with the sequence.
+
+\begin{lemma}\label{moving}
+Let $B\to\infty$ be a scale along a sequence. At each
+term let $r_1,\ldots,r_s$ be distinct integers of height $o(B)$,
+with $1\le s\le5$. Mark the points $-r_i$ and optionally $\infty$ on
+$\PP^1$. Put $\delta=1$ if infinity is marked and $0$ otherwise, and
+$q=s+\delta\ge3$. For $z=u/v$ in lowest terms, $v>0$, assume
+$h(z)\asymp B$ and $\prod_i(u+vr_i)\ne0$. Then
+\begin{equation}\label{movingest}
+ (q-2)h(z)\le
+ \log\rad\!\left(v^\delta\prod_{i=1}^s(u+vr_i)\right)+o(B).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First replace $z$ by $z+r_1$ and $r_i$ by $r_i-r_1$. This changes
+$h(z)$ by $o(B)$, preserves the reduced denominator and the integers
+$u+vr_i$, and makes the first target constant.
+If the assertion fails by a positive multiple of $B$, pass to a
+subsequence on which the tuples of targets are generic on a fixed
+closed subvariety $W\subset\mathbb A^s$. We use $r_i$ also for its
+coordinate functions. The pairs $(r,z)$ are generic on
+$W\times\PP^1$. Indeed, otherwise a nonzero polynomial in $z$ over
+$\Q[W]$ vanishes infinitely often. Some coefficient is nonzero at all
+sufficiently late terms. The specialized coefficients have height
+$o(B)$, so any rational root has height $o(B)$ by clearing
+denominators and using the rational root test, a contradiction.
+
+Choose a nonzero polynomial on $W$ whose principal open set $W^0$
+is smooth and has all $r_i$ distinct. This is possible since the
+generic point has these properties. On $W^0\times\PP^1$ remove the
+marked sections. Take a smooth projective compactification $X$ of this
+open set with reduced simple normal crossings boundary $\cB$, using
+resolution in characteristic zero \cite{Hir}. As the first coordinate is constant,
+$\dim X=\dim W+1\le s\le5$.
+ 
+All fixed ample heights of the lifted points are $O(B)$ by the
+rational map height bound. Away from a fixed finite set of primes,
+the points reduce into the open set whenever the defining polynomial
+of $W^0$ is a unit and no marked section is met. The logarithm of the
+absolute value of this polynomial after clearing fixed denominators
+is $o(B)$. The section $[u:v]$ meets a finite target precisely when
+$p\mid u+vr_i$, and meets infinity precisely when $p\mid v$.
+Consequently the right side of \eqref{movingest} bounds
+$N^{(1)}_{\cB}$ up to $o(B)$.
+
+We verify the coefficient $q-2$ on the left. Let $\theta$ be a wedge
+of logarithmic differentials of a transcendence basis chosen among the
+nonconstant coordinates on $W$ (use $1$ in dimension zero). Shrink
+$W^0$ further so that these coordinates are units, with the same
+$o(B)$ cost. In homogeneous coordinates $[U:V]$ let
+$\ell_i=U+r_i V$ for finite targets and $\ell_q=V$ for the optional
+last target. For $2\le j\le q$ the forms
+\[
+ \omega_j=\theta\wedge\dlog(\ell_j/\ell_1)
+\]
+are sections of $K_X+\cB$. They are regular on the open part. At the
+generic point of any boundary divisor, logarithmic differentials of
+rational functions have at most simple logarithmic poles, and at most
+one normal differential can occur in a nonzero wedge.
+
+On the affine chart $V=1$, differentiation along the base disappears
+after wedging with $\theta$. Clearing the common denominator
+$\prod_i\ell_i$ identifies the projective coordinates of the forms
+with evaluations of the binary forms
+\[
+ c_j\prod_{i\ne1,j}\ell_i,\qquad
+ c_j=r_1-r_j\ \text{for a finite }j,\qquad c_q=-1\ \text{at infinity}.
+\]
+Here the last assignment is used only if $\delta=1$. Indeed, for
+finite $j$ the affine coefficient is
+$(r_1-r_j)/((z+r_1)(z+r_j))$, and the infinite target gives
+$-1/(z+r_1)$. Homogenization to degree $q-2$ inserts the factor $V$
+in each finite column when infinity is marked.
+These $q-1$ forms of degree $q-2$ are a basis, as is seen by evaluation
+at the targets indexed by $2,\ldots,q$. Their coefficient matrix and
+its inverse have projective height $o(B)$ by the fixed-size minor
+formulas. Thus the projective height of the section values differs
+by $o(B)$ from that of the Veronese vector of $[u:v]$, which is
+$(q-2)h(z)$. Now apply \eqref{sections} and \eqref{tv}. This
+contradicts the chosen subsequence.
+\end{proof}
+
+\section{A prime exponential sum}\label{exp}
+Write $\ee(t)=\exp(2\pi i t)$. For the valuations of one factorial,
+Ma \cite[Theorem~3.1]{Ma} treats reciprocal-power phases with a common
+scale multiplying a fixed frequency vector. We need coefficients that
+can vary independently, including cancellation between terms of the
+same size. We give the subinterval and bilinear estimates in this
+generality.
+
+\begin{lemma}\label{deriv}
+Fix $k\ge2$ and $0<\alpha<1/2$. Let $I$ have length at most $M$,
+and let $g$ be a real $C^k$ function on $I$ with
+\[
+ |g^{(k)}(t)|\asymp W M^{-k},\qquad M^\alpha\le W\le M^{k-\alpha}.
+\]
+Then $\sum_{n\in I\cap\Z}\ee(g(n))\ll M^{1-\eta}$ for some $\eta>0$,
+with constants depending only on $k,\alpha$ and the comparison constants.
+\end{lemma}
+\begin{proof}
+The second derivative test \cite{GK} gives
+$O(\sqrt W+M/\sqrt W)$ when $k=2$. Suppose $k\ge3$. For the sum $S$
+and the sums $S_h$ of the differences $g(t+h)-g(t)$ on $I\cap(I-h)$,
+van der Corput differencing gives
+\[
+ |S|^2\ll M^2/H+(M/H)\sum_{1\le h<H}|S_h|.
+\]
+This remains valid for short $I$ by extending the summands by zero.
+Take $H=\lfloor M^{1-\alpha/2}\rfloor$ if $W\le M^{k-1}$, and
+$H=\lfloor M^{\alpha/2}\rfloor$ otherwise.
+The terms with $h<HM^{-\alpha/4}$ contribute $O(M^{2-\alpha/4})$.
+For the rest, the derivative of order $k-1$ of the difference has
+magnitude comparable to $hW M^{-k}$ since $g^{(k)}$ has constant
+sign. In both ranges the new scale $hW/M$ lies between
+$M^{\alpha/5}$ and $M^{k-1-\alpha/5}$ for large $M$. The induction
+hypothesis with $\alpha/5$ gives a power saving.
+\end{proof}
+
+\begin{lemma}\label{prime}
+Let $J$ be a fixed positive integer and $0<\delta<C$ be fixed. If
+\[
+ f(t)=\sum_{j=1}^J a_j t^{-j},\qquad
+ X^\delta\le T=\max_j |a_j|X^{-j}\le X^C,\qquad a_j\in\R,
+\]
+then for some $\eta>0$ depending only on $J,\delta,C$,
+\[
+ \sum_{X<p\le2X}\ee(f(p))\ll X^{1-\eta}.
+\]
+\end{lemma}
+\begin{proof}
+We first estimate ordinary integer sums on any subinterval of
+$[M,2M]$ with $X^{1/5}\le M\le2X$. Write $g$ for a phase of the
+same form, with coefficients $b_j$ and scale
+$T_M=\max_j|b_j|M^{-j}$ in $[X^{\delta'},X^{C'}]$ for fixed
+$0<\delta'<C'$. Choose a fixed $k\ge2$ so large that
+$T_M\le M^{k-1}$. For $G(y)=g(My)/T_M$ the expression
+$y^{k+J}G^{(k)}(y)$ is a polynomial of degree at most $J-1$.
+Its coefficients are bounded in terms of $k,J$, and at least one has
+absolute value at least one.
+
+On $1\le y\le2$ the set $|G^{(k)}(y)|<X^{-\delta'/2}$ has length
+$O(X^{-\delta'/(2J)})$. Indeed, if its measure is $l>0$, interpolate
+the polynomial at $J$ points separated by $\gg_J l$. Each coefficient
+is then $O_{k,J}(X^{-\delta'/2}l^{1-J})$, which suffices, including
+the constant polynomial case. The set has a bounded number of
+components, by clearing powers of $y$ in the level equations.
+Its lattice contribution is therefore $O(MX^{-\delta'/(2J)}+1)$.
+On the complement split the derivative magnitude dyadically, into
+$O(\log X)$ intervals in total by the same level-set bound.
+On each interval the scale of $|g^{(k)}|M^k$ is between a constant
+times $X^{\delta'/2}$ and $O(M^{k-1})$. Lemma~\ref{deriv} with a
+sufficiently small fixed $\alpha$ proves a uniform bound
+$O(MX^{-\eta_0})$ for some $\eta_0>0$, after decreasing the exponent
+to absorb logarithms.
+
+For the passage to primes let $\Lambda$ be the von Mangoldt function,
+$\mu$ the M\"obius function, and $\mathbf 1$ the constant arithmetic
+function. Use Dirichlet convolution, with subscripts denoting
+restriction of the argument. For $U=V=\lfloor X^{1/4}\rfloor$,
+Vaughan's identity \cite[Section~13.4]{IK} in the form
+\begin{equation}\label{vaughan}
+ \Lambda=\Lambda_{\le V}+\mu_{\le U}*\log
+ -\mu_{\le U}*\Lambda_{\le V}*\mathbf 1
+ +\mu_{>U}*\Lambda_{>V}*\mathbf 1
+\end{equation}
+follows from $\log=\Lambda*\mathbf 1$ and $\mu*\mathbf 1$ being the
+convolution identity. Work on $(X,Y]$ for any $Y\le2X$ with $Y>X$.
+The first term vanishes. The next two have a short variable
+$m\le X^{1/2}$, of weight at most $1+\log m$ since
+$\sum_{l\mid m}\Lambda(l)=\log m$. For the other variable the phase
+$f(mn)$ has scale $T$ at $X/m$ and the extra weight $\log n$ when
+present is handled by partial summation. The ordinary sum estimate
+and summation over $m$ give a power saving.
+
+In the last term group $\mu_{>U}$ against $\Lambda_{>V}*\mathbf 1$.
+On a dyadic block with $m\asymp M$, $n\asymp N$, we have
+$MN\asymp X$, $M,N\gg X^{1/4}$ and weights $O(\log X)$.
+By Cauchy--Schwarz in $m$ the block sum $S_{M,N}$ satisfies
+\[
+ |S_{M,N}|^2\ll M(\log X)^4 \sum_{n,n'\asymp N}
+ \left|\sum_{m\in I(n,n')}\ee(f(mn)-f(mn'))\right|,
+\]
+where $I(n,n')$ is the intersection of the dyadic interval and the
+two product restrictions. With $\gamma=\min(\delta/3,1/10)$ there are
+$O(N^2X^{-\gamma}+N)$ pairs with $|n-n'|\le NX^{-\gamma}$.
+Use the trivial bound for them. Otherwise the mean value theorem gives
+\[
+ \max_j |a_j(n^{-j}-{n'}^{-j})|M^{-j}
+ \asymp_{J} T|n-n'|/N .
+\]
+This lies between fixed positive powers of $X$ after a harmless
+adjustment of exponents. The ordinary sum estimate applies again.
+The squared block sum is thus $O(X^{2-\eta_1})$ for some $\eta_1>0$.
+Summing the blocks, removing prime powers of exponent at least two
+at cost $O(X^{1/2}\log^2 X)$ and applying partial summation proves
+the lemma.
+\end{proof}
+
+\section{Joint valuations of factorials}\label{val}
+Howe, Huffman, Kohlmeyer and Kruer \cite{HHKK} consider a fixed
+finite set of primes and vary the factorial argument. Here a single
+prime varies and we look at several prescribed arguments at once.
+We require only a positive proportion for each residue vector.
+Distinct
+indices may satisfy linear relations with small integer coefficients.
+It is therefore important to identify the limiting tori before
+applying the floor function.
+
+\begin{lemma}\label{joint}
+Fix integers $m\ge1$, $Q\ge2$ and a real $\delta>0$. Along a sequence
+$x\to\infty$, let $n_1<\cdots<n_m$ be integers with $n_i\asymp x$
+and successive differences at least $x^\delta$. There are a
+subsequence and a fixed $\beta>0$ such that, for $X=x^\beta$,
+every vector in $(\Z/Q\Z)^m$ occurs as
+\[
+ (v_p(n_1!),\ldots,v_p(n_m!))\pmod Q
+\]
+for a positive lower proportion of the primes in $(X,2X]$.
+\end{lemma}
+\begin{proof}
+By diagonal extraction assume that for each $h\in\Z^m$ the limit
+\[
+ \alpha(h)=\lim\frac{\log(1+|h\cdot n|)}{\log x}
+\]
+exists. These limits take only finitely many distinct values in
+$[0,1]$. Indeed $\alpha(h+h')\le\max(\alpha(h),\alpha(h'))$ and
+$\alpha(bh)=\alpha(h)$ for every nonzero integer $b$. The subgroups
+cut out by upper thresholds are saturated, so each strict inclusion
+in this chain increases the rank. In particular there is a smallest
+positive value since each coordinate vector has value one.
+
+Choose $\beta>0$ so small that the first $m(Q-1)$ positive multiples
+of $\beta$ lie below that smallest positive value. Also require
+that no positive multiple of $\beta$ be a value of $\alpha$.
+Put $J=\lfloor1/\beta\rfloor$ and $\T=\R/\Z$. For $1\le j\le J$
+let $H_j\subset\T^m$ be the annihilator of
+$\{h:\alpha(h)<j\beta\}$. These are connected subtori by saturation.
+Their coordinate projections are onto since $\alpha(e_i)=1>j\beta$.
+
+\smallskip\noindent\textit{The limiting distribution.}
+As $p$ ranges over primes in $(X,2X]$, the uniform empirical measures of
+\begin{equation}\label{vector}
+ \left(\frac{n}{Qp^j}\bmod 1\right)_{1\le j\le J}
+\end{equation}
+converge to product Haar probability measure on $\prod_j H_j$.
+For a fixed character $(h_j)_j$, the phase is
+$\sum_j (h_j\cdot n)/(Qp^j)$. If $\alpha(h_j)<j\beta$ for every $j$,
+it tends uniformly to zero. Otherwise at least one inequality is
+strictly reversed. The maximum coefficient scale in Lemma~\ref{prime}
+is then between two fixed positive powers of $X$. That lemma and
+the prime number theorem make the character average tend to zero.
+These limits are exactly the Fourier coefficients of the stated
+measure, proving weak convergence.
+
+\smallskip\noindent\textit{From characters to residues.}
+Let $b(y)_i=\lfloor Q\{y_i\}\rfloor$, viewed modulo $Q$.
+Legendre's formula and $p^{J+1}>n_m$ for large $x$ give the valuation
+vector modulo $Q$ as the sum of $b$ applied to the layers of
+\eqref{vector}. All discontinuity walls have Haar measure zero in
+their respective tori by surjectivity of the coordinate projections.
+
+The first $m(Q-1)$ tori are a common torus $H$ with real tangent space
+\[
+ V=\{v\in\R^m:h\cdot v=0\ \text{whenever }\alpha(h)=0\}.
+\]
+This rational subspace contains an integer vector $w$ with
+$0<w_1<\cdots<w_m$. To see this, fix a basis of the real span of
+the integer relations of exponent zero, chosen from those relations.
+The orthogonal projection of $n$ to $V$ differs from $n$ by
+$x^{o(1)}$ in each coordinate, since the scalar products with
+the finitely many basis vectors have this bound. Hence the projection
+has positive, strictly increasing coordinates for large $x$.
+Approximate one such projection by a rational vector in $V$ and
+clear denominators.
+
+Follow the line $tw\bmod1$ in $H$. When $t$ crosses $1/(Qw_i)$,
+the $i$th digit increases by one. All earlier coordinates remain
+in their first digit interval. Later coordinates may cross walls
+simultaneously, including a wrap at zero. Choose points just before
+and after the crossing which lie on no wall. This gives two
+relatively open sets of positive Haar measure with digit vectors
+$v_i$ and $v_i+d_i$, where $(d_i)_k=0$ for $k<i$ and
+$(d_i)_i=1$. The $d_i$ form a basis modulo $Q$, since the
+corresponding integer matrix can be taken triangular with diagonal one.
+
+Assign a disjoint group of $Q-1$ early layers to each $i$. In that
+group take the second open set on any $j_i$ layers and the first
+on the rest. The total sum changes by $\sum_i j_i d_i$ from a
+fixed offset. The remaining layers can be fixed in any positive
+measure digit cells. As $0\le j_i<Q$ vary, all target vectors occur
+on sets of positive product measure. The zero-boundary observation
+and weak convergence give the assertion.
+\end{proof}
+
+\begin{corollary}\label{separate}
+Let $n_0<\cdots<n_l$ satisfy the comparability and separation assumptions
+of Lemma~\ref{joint}. Put
+\[
+ T_i=n_i!/n_0!\quad(1\le i\le l),\qquad Y=M^2/n_0!,
+\]
+where $M$ is any nonzero integer, allowed to vary. A nonzero polynomial
+in $(T_1,\ldots,T_l,Y)$ of fixed finite monomial support with varying
+rational coefficients of logarithmic height at most $x^{o(1)}$ cannot
+vanish infinitely often. The assertion includes polynomials omitting $Y$.
+\end{corollary}
+\begin{proof}
+On a putative infinite subsequence write the terms as
+$c_{u,h}T^uY^h$ with fixed nonzero support. Take a power of two $Q_0\ge2$
+larger than all $|h-h'|$. Choose an integer vector $w$ separating the
+distinct exponents $u$ by their scalar products. Fix a sufficiently
+large multiple $Q$ of $Q_0$ so that the values $Q_0 u\cdot w$
+are distinct modulo $Q$ for distinct $u$. Apply Lemma~\ref{joint}
+with the prescribed residues
+\[
+ v_p(n_0!)\equiv1,\qquad v_p(n_i!)\equiv 1+Q_0 w_i\pmod Q .
+\]
+The primes supplied have total log weight $\gg x^\beta$, whereas
+those dividing any numerator or denominator of a nonzero coefficient
+have total log weight at most $x^{o(1)}$. Choose a supplied prime
+avoiding the latter set. Then $v_p(Y)$ is odd. Different $h$ give
+distinct term valuations modulo $Q_0$, and for equal $h$ different
+$u$ give distinct valuations modulo $Q$. The sum has a unique term
+of least valuation and cannot vanish.
+\end{proof}
+
+\section{Two estimates for a cross-ratio}\label{cross}
+For four indices as in Proposition~\ref{cluster} put
+\begin{gather*}
+ F=n_1!,\qquad R_i=n_i!/F,\qquad z=A/F,\qquad
+ (R_1,R_2,R_3,R_4)=(1,r,rs,rst),\\
+ L=\log R_4,\qquad B=\max\{x,L,h(z)\}.
+\end{gather*}
+Here $r,s,t$ are the consecutive factorial ratios. Each tends to
+infinity. We first show
+\begin{equation}\label{radbudget}
+ \log\rad(R_4)=o(B).
+\end{equation}
+If $B/x\to\infty$, the bound $\vartheta(x)=O(x)$ suffices.
+If $B=O(x)$, then $k=x-n_1=O(x/\log x)$ since $L\ge k\log n_1$.
+As $R_4=\binom{x}{k}k!$,
+\[
+ \log\rad(R_4)\le k\log(\ee x/k)+O(k)=o(x).
+\]
+These cases suffice by passing to a further subsequence of any
+purported counterexample.
+
+\subsection{Genericity on the base and in the fiber}
+Assume provisionally that
+\begin{equation}\label{large}
+                    L\gg B
+\end{equation}
+along a sequence. After extraction let the tuple $(R_2,R_3,R_4)$
+be generic on its closure $W\subset\G^3$. Also arrange that each
+$\log(n_{i+1}-n_i)/\log x$ has a limit. Call a gap large if its limit
+is positive. The other gaps have size $x^{o(1)}$. At least one gap is
+large, since $L\le(x-n_1)\log x$ and $B\ge x$.
+
+\begin{lemma}\label{genericz}
+Under \eqref{large} the pairs $((R_2,R_3,R_4),z)$ are generic on
+$W\times\PP^1$.
+\end{lemma}
+\begin{proof}
+Select $n_1$ and the right endpoints of all large gaps. The selected
+indices are comparable and separated by at least $x^\delta$ for a
+fixed $\delta>0$. Each $R_i$ is the factorial ratio at the most
+recent selected index, multiplied by a factor whose logarithmic
+height is $x^{o(1)}$. Indeed, the intervening factors number
+$x^{o(1)}$ and are at most $x$.
+
+If genericity fails, some nonzero polynomial over $\Q[W]$ vanishes
+at $Y=1+z=m_1^2/F$ infinitely often, where $m_i$ is the positive
+root at $n_i$. We can take rational coefficients by descent, or by
+expanding a finite set of algebraic coefficients in a rational basis.
+Clear Laurent monomials in the base variables. At least one coefficient
+of a power of $Y$ remains nonzero after specialization of the base,
+by genericity on $W$. Substitute the expressions for the $R_i$ just
+described and collect like monomials in the selected ratios and $Y$.
+All coefficients have logarithmic height at most $x^{o(1)}$ since
+the degrees and number of operations are fixed. They cannot all
+vanish, by the preceding specialization. After fixing their support
+on a subsequence this contradicts Corollary~\ref{separate}.
+\end{proof}
+
+\subsection{A lower bound from cancellation}
+Choose three members $i<j<k$ of $\{n_1,n_2,n_3,n_4\}$ and put
+$U=j!/i!$ and $V=k!/j!$. We claim that
+\begin{equation}\label{gcd}
+ \log\gcd(U-1,V-1)=o(B).
+\end{equation}
+In fact, if the left side is $\gg B$ along a subsequence, then
+$j-i,k-j\gg x/\log x$. By Corollary~\ref{separate} applied to
+$U,UV$, the pair $(U,V)$ is generic on $\G^2$ because the change
+of torus coordinates is invertible.
+
+Blow up $\PP^1\times\PP^1$ at $(1,1)$, with exceptional divisor $E$.
+Let $\cB$ be the sum of the strict transforms of the four coordinate
+zero and pole divisors. The center is disjoint from them, so the
+canonical divisor formula gives $K_X+\cB\sim E$. The lifted sequence
+is generic, with ample height $O(B)$ and truncated count at most
+$\log\rad(UV)+O(1)=o(B)$ by \eqref{radbudget}. At a finite prime the
+local contact with $E$ is the order of the pullback of the ideal
+$(U-1,V-1)$, namely $\min(v_p(U-1),v_p(V-1))$. The archimedean
+contribution is bounded below since $E$ is effective. This is the
+usual interpretation of gcd as a height on a blow-up \cite{Sil}.
+Thus
+\[
+ \log\gcd(U-1,V-1)\le h_E+O(1)\le o(B)
+\]
+by \eqref{tv}, a contradiction.
+
+Define
+\begin{equation}\label{lambda}
+ \lambda=\frac{(R_3-R_1)(R_4-R_2)}{(R_4-R_1)(R_3-R_2)}
+         =\frac{(rs-1)(st-1)}{(rst-1)(s-1)}.
+\end{equation}
+The common divisor of the displayed numerator and denominator
+divides the product of their four pairwise gcds. These are
+\[
+ \gcd(rs-1,t-1),\quad\gcd(r-1,s-1),\quad
+ \gcd(st-1,r-1),\quad\gcd(t-1,s-1),
+\]
+by reducing the longer product modulo the shorter factor minus one.
+Each is covered by \eqref{gcd}. Reading the reduced denominator gives
+\begin{equation}\label{lower}
+ h(\lambda)\ge L+\log s-o(B).
+\end{equation}
+
+\subsection{An upper bound from a proper double cover}
+The following construction keeps the collision locus of the
+branch sections in the base. Deleting it at this stage could cost
+a positive multiple of $B$ in the counting function.
+
+\begin{lemma}\label{bican}
+Assume \eqref{large}. Then $h(\lambda)=o(B)$.
+\end{lemma}
+\begin{proof}
+Over $W\times\PP^1$ form the double cover given on two charts by
+\begin{equation}\label{double}
+ y^2=\prod_{i=1}^4(z+R_i),\qquad
+ (y/z^2)^2=\prod_{i=1}^4(1+R_i/z).
+\end{equation}
+Each chart is finite free of rank two over its base. Over the
+geometric generic fiber the four roots are distinct, so the right
+side is not a square. Freeness and the generic calculation imply
+geometric integrality of the cover. It is proper over $W$.
+There is a rational lift of each term, given by
+$y=m_1m_2m_3m_4/F^2$. The lifts are generic since the morphism is
+finite and a proper closed subset of the integral cover has image
+of smaller dimension. Here we use Lemma~\ref{genericz}.
+
+Take a projective resolution of the cover, then a smooth projective
+compactification $X$ of the resolution with simple normal crossings
+boundary $\cB$. Use a resolution isomorphic over the smooth locus.
+In particular, the open part $X^\circ=X\setminus\cB$ is proper over
+$W$, and the resolution divisors inside $X^\circ$ have not been
+added to $\cB$. The dimension is $\dim W+1\le4$. The generic lifts
+eventually avoid all indeterminacy loci, so define generic rational
+points $P$ of $X$. Equation \eqref{double} gives $h(y)=O(B)$,
+and the rational map height bound gives $h_H(P)=O(B)$ for a fixed
+ample $H$ on $X$.
+
+Spread out the proper map $X^\circ\to W$ and the compactification
+away from a fixed finite set of primes. This is possible using
+projective resolutions and models of the two charts. If $p\nmid R_4$
+then each $R_i$ is a $p$-adic unit, so the base point extends over
+$\Z_p$ in the closed torus model of $W$. By properness the rational
+lift extends in $X^\circ$. Uniqueness in the separated model of $X$
+shows that its reduction misses the boundary. This also applies
+when $z$ has a pole or two sections meet modulo $p$. Therefore
+\begin{equation}\label{propercount}
+ N_{\cB}^{(1)}(P)\le\log\rad(R_4)+O(1)=o(B).
+\end{equation}
+
+Choose a transcendence basis of $\Q(W)$ among the $R_i$ and let
+$\theta$ be the wedge of their logarithmic differentials, with the
+empty wedge equal to one. Consider the rational top forms
+\[
+ \eta_{ij}=\theta\wedge\dlog\frac{z+R_i}{z+R_j}
+ =\frac{R_j-R_i}{(z+R_i)(z+R_j)}\,\theta\wedge\de z.
+\]
+We claim that for distinct $i,j,k,l$, the tensor
+$\eta_{ij}\otimes\eta_{kl}$ is a nonzero global section of
+$2(K_X+\cB)$. Nonvanishing at the generic point follows from
+separability. It suffices to check the order at each prime divisor
+of the smooth $X$.
+
+\smallskip\noindent\emph{Boundary divisors.}
+Every differential in either wedge is logarithmic. At a generic
+boundary point each wedge has at most one simple pole.
+
+\smallskip\noindent\emph{Vertical divisors in the open part.}
+Let $E$ be a prime divisor whose image does not dominate $W$.
+All the $R_i$ are units on $X^\circ$, so $\theta$ is regular.
+Its restriction to the tangent directions of $E$ vanishes because
+the image has dimension less than $\dim W$. With a local parameter
+$t$ at $E$ write the argument of the logarithmic derivative as
+$t^m u$ for a unit $u$. The possible pole is
+$m\theta\wedge\de t/t$. Its residue vanishes by the restriction
+just observed. Explicitly, locally at the generic point one can write
+$\theta=\de t\wedge\alpha+t\beta$ with $\alpha,\beta$ regular, so
+$\theta\wedge\de t/t$ is regular. This treats divisors above
+collisions and above singularities of the base.
+
+\smallskip\noindent\emph{Horizontal divisors.}
+On the generic fiber, at either point above infinity the quotients
+inside the logarithmic derivatives are units. At $z=-R_i$ the
+function $z+R_i$ vanishes to order two. Thus $\eta_{ij}$ has
+at most a simple pole, while the denominators of $\eta_{kl}$
+are units there and
+$\theta\wedge\de z=\theta\wedge\de(z+R_i)$ vanishes to order at
+least one. This cancels the pole in the tensor. The same argument
+applies at each of the other three branch points, and no other
+poles are possible.
+
+The ratio of the sections $\eta_{13}\otimes\eta_{24}$ and
+$\eta_{14}\otimes\eta_{23}$ equals $\lambda$. Hence
+\[
+ h(\lambda)\le 2h_{K_X+\cB}(P)+O(1)\le o(B)
+\]
+by \eqref{sections}, \eqref{tv} and \eqref{propercount}, as claimed.
+\end{proof}
+
+\section{Clustering and the fifth square}\label{end}
+\subsection{Proof of Proposition~\ref{cluster}}
+Combining \eqref{lower} with Lemma~\ref{bican} contradicts
+\eqref{large}. It follows that $L=o(B)$ with
+$B=\max\{x,L,h(z)\}$. We still have to bound $h(z)$, since it may
+have determined the scale.
+
+Suppose along a subsequence that $B/x\to\infty$. Then $h(z)=B$
+eventually, and all four $R_i$ have height $o(B)$. Write $z=u/v$
+in lowest terms and put $G=\gcd(A,F)$. We have
+\[
+ v=F/G,\qquad u+vR_i=m_i^2/G>0.
+\]
+For each $p>x$ every exponent in $u+vR_i$ is even.
+Mark the three finite points $-R_1,-R_2,-R_3$ and infinity.
+Lemma~\ref{moving} gives
+\begin{align*}
+ 2B&\le \log\rad\!\left(v\prod_{i=1}^3(u+vR_i)\right)+o(B)\\
+ &\le\vartheta(x)+\tfrac12\sum_{i=1}^3\log(u+vR_i)+o(B)
+ \le\tfrac32 B+o(B),
+\end{align*}
+where $\log(u+vR_i)\le h(z)+L+\log2$. This is impossible.
+Consequently $B=O_\rho(x)$ and $L=o(x)$, proving the proposition.
+\hfill$\square$
+
+\subsection{Bringing the smallest index into range}
+Suppose there are five solutions at $a<b<c<d<e$ with $e$ unbounded,
+and pass to a sequence on which $e\to\infty$. We can exclude $A=0$,
+since by Bertrand's postulate every $n!\,$ with $n\ge2$ has a prime
+factor of exponent one. For roots $m_a,m_b$ the positive factorization
+\[
+ (m_b-m_a)(m_b+m_a)=b!-a!
+\]
+gives $m_b<b!$ and $|A|\le(b!)^2$. On the other hand
+Lemma~\ref{single} at $e$ gives
+\[
+ \log(e!)\le\log|A|+h(A/e!)\ll e+\log|A|.
+\]
+Stirling's formula now implies $b\gg e$, so
+Proposition~\ref{cluster} applies to $b,c,d,e$. In particular
+\[
+ \log(e!/b!)=o(e),\qquad h(A/b!)=O(e).
+\]
+All prime factors of $A$ exceeding $b$ divide the numerator of
+$A/b!$ in lowest terms. Thus
+\[
+ \log\rad(A)\le\vartheta(b)+h(A/b!)=O(e).
+\]
+Apply Lemma~\ref{single} again, now at $a$, to get $h(A/a!)=O(e)$.
+Taking the quotient of $A/a!$ and $A/b!$ gives
+$\log(b!/a!)=O(e)$, so $\log(e!/a!)=O(e)$. If $a\le e/2$, the
+last $\lfloor e/2\rfloor$ factors alone contradict this bound for
+large $e$. Hence $a>e/2$ eventually, and in fact $e-a=O(e/\log e)$.
+Using Proposition~\ref{cluster} a second time, on $a,b,c,e$, gives
+\begin{equation}\label{narrow}
+ a\sim e,\qquad L=\log(e!/a!)=o(a),\qquad h(A/a!)=O(a).
+\end{equation}
+
+\subsection{Five finite targets}
+Write the five indices as $n_1,\ldots,n_5$, set $F=a!$ and
+$R_i=n_i!/F$, and use $z=A/F=u/v$, $v>0$, in lowest terms.
+Put $G=\gcd(F,A)$ and write $G=g^2s$ with $s$ squarefree.
+For each $i$ the integer $m_i^2$ is divisible by $G$, and hence
+$m_i$ is divisible by $gs$. It follows that
+\begin{equation}\label{squares}
+ u+vR_i=m_i^2/G=s\,q_i^2,\qquad q_i=m_i/(gs)\in\Z_{>0}.
+\end{equation}
+Since $R_1=1$ and $\gcd(u,v)=1$, we have $\gcd(s,v)=1$ and
+$s\mid R_2-1$. In particular $\log s\le L=o(a)$.
+As $F=g^2sv$, we have $\sfk(F)=s\,\sfk(v)$. The prime number
+theorem on $(a/2,a]$ gives
+\[
+ h(z)\ge\log v\ge\log\sfk(F)-\log s
+ \ge\vartheta(a)-\vartheta(a/2)-o(a)=a/2+o(a).
+\]
+Together with \eqref{narrow} this yields $h(z)\asymp a$.
+
+We can now mark all five finite points $-R_i$ and leave infinity
+unmarked. The $R_i$ are distinct and have height $o(a)$. By
+Lemma~\ref{moving} with $B=a$ and by \eqref{squares},
+\begin{align*}
+ 3h(z)
+ &\le \log\rad\!\left(\prod_{i=1}^5(u+vR_i)\right)+o(a)\\
+ &\le \log s+\sum_{i=1}^5\log q_i+o(a)\\
+ &\le \tfrac52 h(z)+o(a).
+\end{align*}
+Here $\log(u+vR_i)\le h(z)+L+\log2$. The difference between the
+two coefficients contradicts the lower bound for $h(z)$.
+Thus the largest index in any five solutions is bounded. Each
+fixed pair $a<b$ gives only finitely many possible shifts, by the
+positive factorization of $b!-a!$ above. This proves
+Theorem~\ref{main}.\hfill$\square$
+
+\subsection*{Why this argument stops at five}
+With four finite targets and no mark at infinity, the coefficient on
+the left of \eqref{movingest} is $4-2=2$, while the four square
+factors contribute at most $4/2=2$ times the height to first order.
+Marking infinity introduces the radical of $v$, which need not be
+small on this scale. Thus the last comparison gives no contradiction
+for four solutions.
+
+\subsection*{Statement on the use of AI}
+OpenAI's Codex generated the proof strategy, the mathematical
+derivations and the manuscript text in an interactive session with
+a human who posed the research question and directed the investigation.
+Codex also assisted with literature searches and checks of the
+arguments. The new proofs in this article have not been formally
+verified or independently refereed.
+
+\clearpage
+\begin{thebibliography}{99}
+\small
+\bibitem{BPZ} H.~M. Bui, K.~Pratt and A.~Zaharescu,
+\emph{Power savings for counting solutions to polynomial-factorial
+equations}, Adv. Math. \textbf{422} (2023), 109021.
+\source{https://doi.org/10.1016/j.aim.2023.109021}{doi:10.1016/j.aim.2023.109021}.
+
+\bibitem{DU} A.~D\k{a}browski and M.~Ulas,
+\emph{Variations on the Brocard--Ramanujan equation},
+J. Number Theory \textbf{133} (2013), 1168--1185.
+\source{https://doi.org/10.1016/j.jnt.2012.09.005}{doi:10.1016/j.jnt.2012.09.005}.
+
+\bibitem{GK} S.~W. Graham and G.~Kolesnik,
+\emph{Van der Corput's Method of Exponential Sums},
+London Mathematical Society Lecture Note Series, vol.~126,
+Cambridge University Press, Cambridge, 1991.
+\source{https://doi.org/10.1017/CBO9780511661976}{doi:10.1017/CBO9780511661976}.
+
+\bibitem{HS} M.~Hindry and J.~H. Silverman,
+\emph{Diophantine Geometry: An Introduction}, Graduate Texts in
+Mathematics, vol.~201, Springer, New York, 2000.
+
+\bibitem{Hir} H.~Hironaka, \emph{Resolution of singularities of an
+algebraic variety over a field of characteristic zero. I, II},
+Ann. of Math. (2) \textbf{79} (1964), 109--203 and 205--326.
+
+\bibitem{HHKK} W.~Howe, G.~Huffman, J.~Kohlmeyer and L.~Kruer,
+\emph{Joint distribution of factorial units and valuations in translated
+intervals}, preprint, 12 November 2026.
+\source{https://hexagonmath.org/2611.00310v1}{Hexagon 2611.00310v1}.
+
+\bibitem{IK} H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory},
+American Mathematical Society Colloquium Publications, vol.~53,
+American Mathematical Society, Providence, RI, 2004.
+
+\bibitem{Ma} Ma Yicen, \emph{Weighted equidistribution of
+factorial prime valuations in fixed power bands}, preprint, 27 September 2026.
+\source{https://arxiv.org/abs/2609.37460}{arXiv:2609.37460}.
+
+\bibitem{OAI} OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang},
+OpenAI Math Release, preprint, 11 December 2026,
+\source{https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{Theorem~A, family 383}.
+
+\bibitem{Sil} J.~H. Silverman, \emph{Generalized greatest common divisors,
+divisibility sequences, and Vojta's conjecture for blowups},
+Monatsh. Math. \textbf{145} (2005), 333--350.
+\source{https://arxiv.org/abs/math/0407415}{arXiv:math/0407415}.
+
+\bibitem{Suth} A.~V. Sutherland,
+\emph{Vojta's conjecture and strong Bombieri--Lang: verification status},
+15 December 2026.
+\source{https://math.mit.edu/\string~drew/vojta/}{MIT verification report}.
+
+\bibitem{Ulas} M.~Ulas, \emph{Some observations on the Diophantine
+equation $y^2=x!+A$ and related results}, Bull. Aust. Math. Soc.
+\textbf{86} (2012), 377--388.
+\source{https://doi.org/10.1017/S0004972712000512}{doi:10.1017/S0004972712000512}.
+
+\bibitem{Vojta} P.~Vojta, \emph{A more general $abc$ conjecture},
+Int. Math. Res. Not. \textbf{1998} (1998), no.~21, 1103--1116.
+\end{thebibliography}
+\end{document}
+
