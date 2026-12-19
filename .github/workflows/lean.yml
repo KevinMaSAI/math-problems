@@ -1,7 +1,7 @@
 name: Verify the Lean formalization
 on:
   push:
-    branches: [main, lean/symmetric-unitary-five, lean/cantor-palindrome-sharp-cap, lean/parking-function-encoding-maxima]
+    branches: [main, lean/symmetric-unitary-five, lean/cantor-palindrome-sharp-cap, lean/parking-function-encoding-maxima, lean/cantor-uniform-translation-145]
     paths: ['lean/**', '.github/workflows/lean.yml']
   pull_request:
     paths: ['lean/**', '.github/workflows/lean.yml']
@@ -24,6 +24,9 @@ jobs:
       - name: Fetch pinned Mathlib dependencies
         working-directory: lean
         run: bash scripts/get_cache.sh
+      - name: Compare generated uniform Cantor certificate
+        working-directory: lean
+        run: python3 -I -B scripts/generate_uniform_cantor_trace.py --check
       - name: Compile project proofs
         working-directory: lean
         run: lake build

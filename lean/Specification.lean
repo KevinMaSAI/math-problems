@@ -103,3 +103,83 @@ theorem maximum_target {n : ℕ} (hn : 1 ≤ n) :
 #print axioms maximum_target
 
 end ExternalParkingCheck
+
+namespace ExternalCantorUniformCheck
+
+theorem exact_rational :
+    CantorUniformTranslation.translation =
+      (23223208152359091504477475052541746828018230294123596327740476038093 : ℚ) /
+       28196043669800866706653008874538686494930125010647993736868191228604 := by
+  exact CantorUniformTranslation.translation_reduced
+
+theorem uniform_target :
+    ∃ τ : ℚ, ∀ x : ℝ, x ∈ cantorSet → Irrational x →
+      ∀ s L : ℕ,
+        (∀ j : ℕ, j < L →
+          Real.digits (Int.fract (x + (τ : ℝ))) 3 (s + j) =
+          Real.digits (Int.fract (x + (τ : ℝ))) 3 (s + (L - 1 - j))) →
+        L ≤ 145 :=
+  CantorUniformTranslation.exists_uniform_rational_translation
+
+theorem explicit_all_target (x : ℝ) (hx : x ∈ cantorSet) (s L : ℕ)
+    (h : ∀ j : ℕ, j < L →
+      Real.digits (Int.fract (x + (CantorUniformTranslation.translation : ℝ))) 3 (s + j) =
+      Real.digits (Int.fract (x + (CantorUniformTranslation.translation : ℝ))) 3 (s + (L - 1 - j))) :
+    L ≤ 145 :=
+  CantorUniformTranslation.explicit_uniform_cap_145_all x hx s L h
+
+#print axioms exact_rational
+#print axioms uniform_target
+#print axioms explicit_all_target
+
+end ExternalCantorUniformCheck
+
+namespace ExternalCantorUniformCheck
+
+theorem rational_attainment_target :
+    ∃ x : ℚ, (x : ℝ) ∈ cantorSet ∧
+      ∀ j : ℕ, j < 145 →
+        Real.digits (Int.fract ((x : ℝ) + (CantorUniformTranslation.translation : ℝ))) 3 (93 + j) =
+        Real.digits (Int.fract ((x : ℝ) + (CantorUniformTranslation.translation : ℝ))) 3
+          (93 + (145 - 1 - j)) :=
+  CantorUniformTranslation.exists_rational_attainment
+
+theorem irrational_attainment_target :
+    ∃ x : ℝ, x ∈ cantorSet ∧ Irrational x ∧
+      ∀ j : ℕ, j < 145 →
+        Real.digits (Int.fract (x + (CantorUniformTranslation.translation : ℝ))) 3 (93 + j) =
+        Real.digits (Int.fract (x + (CantorUniformTranslation.translation : ℝ))) 3
+          (93 + (145 - 1 - j)) :=
+  CantorUniformTranslation.exists_irrational_attainment
+
+#print axioms rational_attainment_target
+#print axioms irrational_attainment_target
+
+open ExternalCantorCheck
+
+/-- An upper bound on every canonical fractional block of a given real number. -/
+def HasCap (z : ℝ) (k : ℕ) : Prop :=
+  ∀ s L : ℕ, SymmetricFactor (Real.digits (Int.fract z) 3) s L → L ≤ k
+
+theorem all_points_optimality (k : ℕ) :
+    (∀ x ∈ cantorSet, HasCap (x + (CantorUniformTranslation.translation : ℝ)) k) ↔
+      145 ≤ k :=
+  CantorUniformTranslation.fixed_shift_cap_iff k
+
+theorem irrational_points_optimality (k : ℕ) :
+    (∀ x ∈ cantorSet, Irrational x →
+      HasCap (x + (CantorUniformTranslation.translation : ℝ)) k) ↔ 145 ≤ k :=
+  CantorUniformTranslation.fixed_shift_irrational_cap_iff k
+
+/-- This implication assumes the unbounded-palindrome assertion. -/
+theorem conditional_arithmetic_target
+    (h : ∀ z : ℝ, IsAlgebraic ℚ z → Irrational z → ∀ m : ℕ,
+      ∃ s L : ℕ, m ≤ L ∧ SymmetricFactor (Real.digits (Int.fract z) 3) s L) :
+    ¬ ∃ x : ℝ, x ∈ cantorSet ∧ IsAlgebraic ℚ x ∧ Irrational x :=
+  CantorUniformTranslation.no_algebraic_irrational_cantor_of_unbounded_palindromes h
+
+#print axioms all_points_optimality
+#print axioms irrational_points_optimality
+#print axioms conditional_arithmetic_target
+
+end ExternalCantorUniformCheck

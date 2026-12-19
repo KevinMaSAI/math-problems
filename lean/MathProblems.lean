@@ -3,3 +3,7 @@ import MathProblems.SymmetricUnitaryFive.Main
 import MathProblems.CantorPalindrome.Main
 
 import MathProblems.ParkingFunctions.Main
+
+import MathProblems.CantorUniformTranslation.Main
+import MathProblems.CantorUniformTranslation.Sharpness
+import MathProblems.CantorUniformTranslation.Arithmetic

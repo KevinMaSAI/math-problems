@@ -9,6 +9,9 @@ Preprints on squares, palindromes, and integer base expansions by Qiyuan Ma (Sch
 
 **Paper 3 revision (30 November 2026).** [Updated PDF](paper3-rational-translation-cantor-set.pdf), [sharp-cap theorem and proof](paper3-cantor-translation/sharp-cap.tex), and [finite check](paper3-cantor-translation/universal-cap-four.js). For each real shift there is a Cantor point (depending on the shift) with ternary palindrome cap 4. Cap 3 fails for a specific rational shift. This does not change the quantifiers of the earlier uniform-translation result.
 
-**Lean 4 proof for paper 3.** The [formalization](../../lean/MathProblems/CantorPalindrome/Main.lean) proves the optimal bound 4, including rational witnesses and the 13-digit obstruction. The separate bound 145 uses one rational shift for all **irrational** Cantor points and lies outside this formalization. See the [proof guide](../../lean/CANTOR_PALINDROME.md).
+**Lean 4 proofs for paper 3**
+
+- [One shift for all points](../../lean/CANTOR_UNIFORM_TRANSLATION.md). The manuscript states the bound 145 for irrational Cantor points. The [formal proof](../../lean/MathProblems/CantorUniformTranslation/Main.lean) covers all Cantor points. Both rational and irrational inputs attain 145 for this fixed shift.
+- [One point for each shift](../../lean/CANTOR_PALINDROME.md). The [formal proof](../../lean/MathProblems/CantorPalindrome/Main.lean) gives the optimal bound 4, rational witnesses and the 13-digit obstruction.
 
 To run the original finite check from the repository root, use `node preprints/integer-base-expansions/paper3-cantor-translation/universal-cap-four.js`.

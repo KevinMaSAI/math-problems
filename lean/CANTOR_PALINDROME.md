@@ -9,7 +9,7 @@ in Qiyuan Ma’s [paper](../preprints/integer-base-expansions/paper3-rational-tr
 | Bound | What is chosen first? | What follows? | Lean status |
 | --- | --- | --- | --- |
 | **4** | Any real shift $\tau$ | There exists a Cantor point $x$ for which every palindromic factor of the canonical ternary fractional digits of $x+\tau$ has length at most 4. | [Proved, including optimality](MathProblems/CantorPalindrome/Main.lean) |
-| **145** | A single rational shift chosen in the [paper](../preprints/integer-base-expansions/paper3-cantor-translation/carry-results.tex) | For every **irrational point** of the middle-third Cantor set, the translated ternary fractional digits contain no palindrome longer than 145. | Outside this formalization |
+| **145** | A single rational shift chosen in the [paper](../preprints/integer-base-expansions/paper3-cantor-translation/carry-results.tex) | Every Cantor point satisfies the bound. The manuscript states it for irrational points. | [Proved for all points, with fixed-shift optimality](CANTOR_UNIFORM_TRANSLATION.md) |
 
 For the bound 4, a rational shift admits a rational witness. At $\tau=3^{-13}$,
 the [sharpness theorem](MathProblems/CantorPalindrome/Sharpness.lean) shows that every Cantor point,
@@ -19,7 +19,7 @@ fractional digits. Hence `UniversalCap k` holds exactly when $k \ge 4$.
 ## Verification
 
 Follow the [Bash or PowerShell instructions](README.md#reproduce).
-The shared [audit](Audit.lean) covers 103 declarations, including 29 in
+The shared [audit](Audit.lean) covers 156 declarations, including 29 in
 `CantorPalindrome`. The [independent specification](Specification.lean)
 checks all five exported targets using the standard Cantor set and
 canonical ternary fractional digits.

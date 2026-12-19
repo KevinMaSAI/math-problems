@@ -17,11 +17,11 @@
 | [集合划分](preprints/threshold-four/) | 按大小至少为 4 的块数计数，研究所得多项式的负单根。 | [PDF](preprints/threshold-four/threshold4_paper.pdf) |
 | [平衡二元矩阵](preprints/balanced-arrays/) | 固定 4 列、每行至多两个 1，按共同列和计数，研究多项式的实根。 | [PDF](preprints/balanced-arrays/balanced_arrays_u24_paper.pdf) |
 | [长循环排列](preprints/long-cycles/) | 限制最小循环长度，给出超越数多项式实根性与交错性的候选证明。 | [PDF](preprints/long-cycles/Long-Cycle-Excedance-Preprint.pdf) |
-| [整数进制展开](preprints/integer-base-expansions/) | 研究平方词、回文、有理平移与因子熵。 | [1](preprints/integer-base-expansions/paper1-squares-disjoint-repeats-finite-windows.pdf) · [2](preprints/integer-base-expansions/paper2-powers-palindromes-growing-multipliers.pdf) · [3](preprints/integer-base-expansions/paper3-rational-translation-cantor-set.pdf) · [4](preprints/integer-base-expansions/paper4-factor-entropy-threshold.pdf) · [5](preprints/integer-base-expansions/paper5-affine-separation-transcendental-family.pdf) · [Lean 4 (第 3 篇)](lean/MathProblems/CantorPalindrome/Main.lean) |
+| [整数进制展开](preprints/integer-base-expansions/) | 研究平方词、回文、有理平移与因子熵。 | [1](preprints/integer-base-expansions/paper1-squares-disjoint-repeats-finite-windows.pdf) · [2](preprints/integer-base-expansions/paper2-powers-palindromes-growing-multipliers.pdf) · [3](preprints/integer-base-expansions/paper3-rational-translation-cantor-set.pdf) · [4](preprints/integer-base-expansions/paper4-factor-entropy-threshold.pdf) · [5](preprints/integer-base-expansions/paper5-affine-separation-transcendental-family.pdf) · [上界 4](lean/MathProblems/CantorPalindrome/Main.lean) · [上界 145](lean/MathProblems/CantorUniformTranslation/Main.lean) |
 
 ## Lean 4 形式化证明
 
-[本地复现](lean/README.md) · [103 项公理审计](lean/Audit.lean) · [独立检查定理表述](lean/Specification.lean) · [GitHub Actions](https://github.com/KevinMaSAI/math-problems/actions/workflows/lean.yml)
+[本地复现](lean/README.md) · [156 项公理审计](lean/Audit.lean) · [独立检查定理表述](lean/Specification.lean) · [GitHub Actions](https://github.com/KevinMaSAI/math-problems/actions/workflows/lean.yml)
 
 ### 哪些相邻比较编码对应的停车函数最多？
 
@@ -38,15 +38,21 @@
 
 [论文](preprints/parking-functions/paper.pdf) · [中文证明](preprints/parking-functions/docs/proof_zh.md) · [Lean 主定理](lean/MathProblems/ParkingFunctions/Main.lean) · [证明说明](lean/PARKING_FUNCTIONS.md)
 
-### 康托集平移的最优回文上界
+### 康托集平移与三进制回文
 
-给定任意实数 $\tau$，都能在三分康托集中选取一个点 $x$，使 $x+\tau$ 的小数部分在规范三进制展开中只含长度不超过 **4** 的回文子串。若 $\tau$ 是有理数，$x$ 也可取有理数。
+[同一篇论文](preprints/integer-base-expansions/paper3-rational-translation-cantor-set.pdf)中的两个问题都考察 $x+\tau$ 的小数部分在规范三进制展开中的连续回文。区别在于如何选取平移量 $\tau$ 和康托点 $x$。
 
-为什么不能降到 3？取 $\tau=3^{-13}$，无论怎样选取康托集中的点，前 13 位小数中都必有长度为 4 或 5 的回文子串。
+**固定一个平移量，对所有点都有效。** 论文给出了一个三进制循环节为 142 位的有理数 $\tau$，并对所有无理康托点证明了上界 **145**。Lean 将结论扩展到整个三分康托集，包括有理点和端点。
 
-论文还给出了一个固定的有理平移量，使康托集中的所有**无理点**平移后都满足回文长度上界 145。这一结论尚未形式化。
+有一个有理康托点和一个无理康托点，它们平移后的三进制小数从第 94 位到第 238 位都构成长度为 145 的回文。因此，即使只考虑无理点，145 也是这个固定平移量的最优上界。证明没有比较不同平移量的优劣。
 
-[论文](preprints/integer-base-expansions/paper3-rational-translation-cantor-set.pdf) · [主定理](lean/MathProblems/CantorPalindrome/Main.lean) · [最优性证明](lean/MathProblems/CantorPalindrome/Sharpness.lean) · [证明说明](lean/CANTOR_PALINDROME.md)
+Lean 还验证了一条[条件推论](lean/MathProblems/CantorUniformTranslation/Arithmetic.lean)。如果每个实代数无理数的规范三进制展开都含有任意长的回文，那么康托集中就没有代数无理数。这个前提仍未得到证明。
+
+[统一上界](lean/MathProblems/CantorUniformTranslation/Main.lean) · [取到 145 的见证](lean/MathProblems/CantorUniformTranslation/Witness.lean) · [固定平移的最优性](lean/MathProblems/CantorUniformTranslation/Sharpness.lean) · [证明说明](lean/CANTOR_UNIFORM_TRANSLATION.md)
+
+**给定任意平移量，再选一个点。** 对每个实数 $\tau$，都能选到一个康托点 $x$，使回文长度不超过 **4**。若 $\tau$ 是有理数，$x$ 也可取有理数。取 $\tau=3^{-13}$ 时，无论怎样选点，前 13 位小数中都含有长度为 4 或 5 的回文，因此 4 最优。
+
+[上界 4](lean/MathProblems/CantorPalindrome/Main.lean) · [最优性证明](lean/MathProblems/CantorPalindrome/Sharpness.lean) · [证明说明](lean/CANTOR_PALINDROME.md)
 
 ### 五阶对称酉矩阵正交基
 

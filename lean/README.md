@@ -1,11 +1,12 @@
 # Lean 4 proofs for Math Problems
 
-All three formalizations are available through `import MathProblems` with Lean and Mathlib 4.36.0.
+All four formalizations are available through `import MathProblems` with Lean and Mathlib 4.36.0.
 
 | Result | Theorem | Guide |
 | --- | --- | --- |
+| Bound 145 for one rational shift and all Cantor points | [`explicit_uniform_cap_145_all`](MathProblems/CantorUniformTranslation/Main.lean) | [Proof and certificate](CANTOR_UNIFORM_TRANSLATION.md) |
 | Parking functions and maximizing comparison patterns | [`maximizing_encoding_iff`](MathProblems/ParkingFunctions/Main.lean) | [Classification and proof](PARKING_FUNCTIONS.md) |
-| Optimal palindrome bound for Cantor translations | [`sharp_palindrome_cap`](MathProblems/CantorPalindrome/Main.lean) | [Proof and certificate](CANTOR_PALINDROME.md) |
+| Bound 4 with a Cantor point chosen for each shift | [`sharp_palindrome_cap`](MathProblems/CantorPalindrome/Main.lean) | [Proof and certificate](CANTOR_PALINDROME.md) |
 | Symmetric unitary basis in dimension five | [`explicit_symmetric_unitary_orthogonal_basis_five`](MathProblems/SymmetricUnitaryFive/Main.lean) | [Verification report](FORMALIZATION_REPORT.md) |
 
 ## Reproduce
@@ -15,6 +16,7 @@ Use Elan, Git and Python 3.9 or later. The project pins Lean and Mathlib to 4.36
 ```sh
 cd lean
 bash scripts/get_cache.sh
+python3 -I -B scripts/generate_uniform_cantor_trace.py --check
 lake build
 python3 scripts/check_axioms.py
 lake env lean Specification.lean
@@ -29,19 +31,21 @@ $imports = Get-ChildItem -Path MathProblems -Recurse -File -Filter '*.lean' |
   Where-Object { $_ -match '^import Mathlib[.]' } |
   ForEach-Object { ($_ -split ' ')[1] } | Sort-Object -Unique
 lake exe cache get @imports
+python -I -B scripts/generate_uniform_cantor_trace.py --check
 lake build
 python scripts/check_axioms.py
 lake env lean Specification.lean
 ```
 
-The [axiom audit](Audit.lean) checks **103 declarations** across the three projects.
-There are 42 for parking functions, 29 for Cantor translations and 32 for symmetric unitary matrices.
+The [axiom audit](Audit.lean) checks **156 declarations**. The uniform translation proof
+adds 53 to the previous 103 (42 for parking functions, 29 for the bound 4 and 32 for matrices).
 The [audit script](scripts/check_axioms.py) runs `lake env lean Audit.lean`
 and permits only `propext`, `Classical.choice` and `Quot.sound`.
 
 The [independent import test](Specification.lean) restates the targets using Mathlib objects.
 It checks the parking-function classification using sorted preferences and finite functions,
-the real and rational Cantor statements with their sharp bound, and the matrix theorems and basis.
+both Cantor statements, the exact uniform shift and its optimality, the conditional arithmetic
+implication, and the matrix theorems and basis.
 
 The toolchain and full dependency revision list are locked in
 `lean-toolchain` and `lake-manifest.json`. The cache is optional if all
@@ -70,6 +74,28 @@ The [proof guide](PARKING_FUNCTIONS.md) explains the injections, equality cases
 and the distinction between the maximum-value identity and the subset recurrence.
 
 ## Cantor translations
+
+### A single shift with bound 145
+
+The [explicit shift](MathProblems/CantorUniformTranslation/Period.lean) works for every
+Cantor point. The bound is attained on both rational and irrational inputs.
+Its optimality concerns this fixed shift. The [proof guide](CANTOR_UNIFORM_TRANSLATION.md)
+also explains the conditional implication for algebraic irrationals.
+
+```lean
+import MathProblems
+open CantorUniformTranslation
+
+#check exists_uniform_rational_translation
+#check explicit_uniform_cap_145_all
+#check rationalWitness_attains
+#check exists_irrational_attainment
+#check fixed_shift_cap_iff
+#check fixed_shift_irrational_cap_iff
+#check no_algebraic_irrational_cantor_of_unbounded_palindromes
+```
+
+### A point chosen for each shift, with bound 4
 
 For every real shift there is a Cantor point whose translated canonical ternary
 fractional expansion has no palindromic factor longer than 4. The point may

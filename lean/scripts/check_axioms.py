@@ -23,6 +23,20 @@ required = {
     "ParkingFunctions.tied_strictly_dominated",
     "ParkingFunctions.binary_class_dominated",
     "ParkingFunctions.Reference.size_eq_classSize",
+    "CantorUniformTranslation.no_even_124",
+    "CantorUniformTranslation.no_odd_147",
+    "CantorUniformTranslation.explicit_uniform_cap_145",
+    "CantorUniformTranslation.exists_uniform_rational_translation",
+    "CantorUniformTranslation.explicit_uniform_cap_145_all",
+    "CantorUniformTranslation.translation_reduced",
+    "CantorUniformTranslation.no_even_124_all",
+    "CantorUniformTranslation.no_odd_147_all",
+    "CantorUniformTranslation.rationalWitness_attains",
+    "CantorUniformTranslation.exists_rational_attainment",
+    "CantorUniformTranslation.exists_irrational_attainment",
+    "CantorUniformTranslation.fixed_shift_cap_iff",
+    "CantorUniformTranslation.fixed_shift_irrational_cap_iff",
+    "CantorUniformTranslation.no_algebraic_irrational_cantor_of_unbounded_palindromes",
 }
 if not required <= expected:
     raise SystemExit(f"Missing mandatory audit targets: {sorted(required - expected)}")

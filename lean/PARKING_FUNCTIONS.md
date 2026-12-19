@@ -26,15 +26,14 @@ computing the maximum remains outside the formalization.
 
 Follow the [build and audit instructions](README.md#reproduce) for Bash or PowerShell.
 The [axiom audit](Audit.lean) covers 42 parking-function declarations and
-61 from the two earlier developments. The [independent specification](Specification.lean)
+114 from the other three developments. The [independent specification](Specification.lean)
 checks the classification, both exceptional lengths and the maximum-value
 identity using [a separate count](MathProblems/ParkingFunctions/SpecificationBridge.lean)
 of functions from `Fin n` to `Fin n`.
 
 The Lean development was prepared with OpenAI Dot from [this manuscript revision](https://github.com/KevinMaSAI/math-problems/tree/54313ce603d16cf37ddbd12db670d7a6906624e7/preprints/parking-functions).
 
-A fresh Windows checkout built all three projects with Lean 4.36.0 and the
-pinned Mathlib dependencies. It started with no compiled project files.
+The following timings cover the three projects at the [parking-function release](https://github.com/KevinMaSAI/math-problems/tree/9b5715e3e0e867510f2c61d6fe1212248dda8e97/lean). The Windows checkout used Lean 4.36.0 and pinned Mathlib dependencies. It started with no compiled project files.
 
 | Local check | Result | Time |
 | --- | --- | --- |
