@@ -682,3 +682,127 @@ theorem parity_impossible (hk : 3 ≤ k) (ho : Odd k)
 #print axioms split_exists
 #print axioms parity_impossible
 end ExternalDoubledPartitionCheck
+
+namespace ExternalSymmetricUnitaryReductionCheck
+
+open scoped BigOperators
+
+variable {n : ℕ} [NeZero n]
+
+private noncomputable def k (μ : ZMod n → ℂ) (d : ZMod n) : ℂ :=
+  (n : ℂ)⁻¹ * ∑ l : ZMod n, μ l * ZMod.stdAddChar (l * d)
+
+noncomputable def matrix (c : ZMod n) (μ : ZMod n → ℂ) (t : ZMod n) :
+    Matrix (ZMod n) (ZMod n) ℂ :=
+  fun a b => ZMod.stdAddChar (t*(a+b)) * ZMod.stdAddChar (c*(a^2+b^2)) * k μ (b-a)
+
+noncomputable def equation (c c' : ZMod n) (μ ν : ZMod n → ℂ) : ℂ :=
+  ∑ d : ZMod n, ZMod.stdAddChar ((c-c')*((((n+1)/2 : ℕ) : ZMod n))*d^2) *
+    k μ d * star (k ν d)
+
+theorem symmetry_and_unitarity (c t : ZMod n) (μ : ZMod n → ℂ)
+    (hmod : ∀ l, ‖μ l‖ = 1) (heven : ∀ l, μ (-l) = μ l) :
+    (matrix c μ t).transpose = matrix c μ t ∧
+    matrix c μ t * (matrix c μ t).conjTranspose = 1 ∧
+    (matrix c μ t).conjTranspose * matrix c μ t = 1 :=
+  ⟨SymmetricUnitaryReduction.mat_transpose c t μ ⟨hmod,heven⟩,
+    SymmetricUnitaryReduction.mat_mul_conjTranspose c t μ ⟨hmod,heven⟩,
+    SymmetricUnitaryReduction.mat_conjTranspose_mul c t μ ⟨hmod,heven⟩⟩
+
+theorem exact_trace (hn : Odd n) (c c' t u : ZMod n) (μ ν : ZMod n → ℂ) :
+    Matrix.trace (matrix c μ t * (matrix c' ν u).conjTranspose) =
+      equation c c' μ ν *
+      ∑ s : ZMod n, ZMod.stdAddChar ((t-u)*s + (c-c')*((((n+1)/2 : ℕ) : ZMod n))*s^2) :=
+  SymmetricUnitaryReduction.hs_factor _ (SymmetricUnitaryReduction.two_mul_q hn) c c' t u μ ν
+
+abbrev Index (n : ℕ) := Fin ((n+1)/2) × ZMod n
+
+noncomputable def matrices (c : Fin ((n+1)/2) → ZMod n)
+    (μ : Fin ((n+1)/2) → ZMod n → ℂ) (p : Index n) : Matrix (ZMod n) (ZMod n) ℂ :=
+  matrix (c p.1) (μ p.1) p.2
+
+theorem scalar_conditions (hn : Odd n) (c : Fin ((n+1)/2) → ZMod n)
+    (μ : Fin ((n+1)/2) → ZMod n → ℂ)
+    (hmod : ∀ i l, ‖μ i l‖ = 1) (heven : ∀ i l, μ i (-l) = μ i l) :
+    (∀ p r : Index n, p ≠ r → Matrix.trace
+      (matrices c μ p * (matrices c μ r).conjTranspose) = 0) ↔
+      ∀ i j, i < j → equation (c i) (c j) (μ i) (μ j) = 0 :=
+  SymmetricUnitaryReduction.orthogonal_iff hn c μ (fun i => ⟨hmod i, heven i⟩)
+
+def symmetricSpace (n : ℕ) : Submodule ℂ (Matrix (ZMod n) (ZMod n) ℂ) where
+  carrier := { A | A.transpose = A }
+  zero_mem' := Matrix.transpose_zero
+  add_mem' := by
+    intro A B hA hB
+    change A.transpose = A at hA
+    change B.transpose = B at hB
+    change (A+B).transpose = A+B
+    rw [Matrix.transpose_add, hA, hB]
+  smul_mem' := by
+    intro z A hA
+    change A.transpose = A at hA
+    change (z • A).transpose = z • A
+    rw [Matrix.transpose_smul, hA]
+
+private theorem space_eq (n : ℕ) : SymmetricUnitaryReduction.Sym n = symmetricSpace n := by
+  ext A
+  exact SymmetricUnitaryReduction.mem_sym_iff_transpose A
+
+theorem exact_basis (hn : Odd n) (c : Fin ((n+1)/2) → ZMod n)
+    (μ : Fin ((n+1)/2) → ZMod n → ℂ)
+    (hmod : ∀ i l, ‖μ i l‖ = 1) (heven : ∀ i l, μ i (-l) = μ i l)
+    (hE : ∀ i j, i < j → equation (c i) (c j) (μ i) (μ j) = 0) :
+    (∀ p, (matrices c μ p).transpose = matrices c μ p) ∧
+    (∀ p, matrices c μ p * (matrices c μ p).conjTranspose = 1) ∧
+    (∀ p, (matrices c μ p).conjTranspose * matrices c μ p = 1) ∧
+    (∀ p r, Matrix.trace (matrices c μ p * (matrices c μ r).conjTranspose) =
+      if p = r then (n : ℂ) else 0) ∧
+    LinearIndependent ℂ (matrices c μ) ∧
+    Submodule.span ℂ (Set.range (matrices c μ)) = symmetricSpace n ∧
+    (∃ B : Module.Basis (Index n) ℂ (symmetricSpace n),
+      ∀ p, (B p : Matrix (ZMod n) (ZMod n) ℂ) = matrices c μ p) := by
+  rw [← space_eq]
+  exact SymmetricUnitaryReduction.reduction hn c μ (fun i => ⟨hmod i, heven i⟩) hE
+
+theorem quantitative_trace (hn : Odd n) (c c' u : ZMod n) (μ ν : ZMod n → ℂ) :
+    (∑ t : ZMod n, ‖Matrix.trace (matrix c μ t * (matrix c' ν u).conjTranspose)‖ ^ 2) =
+      (n : ℝ)^2 * ‖equation c c' μ ν‖ ^ 2 :=
+  SymmetricUnitaryReduction.hs_quantitative _ (SymmetricUnitaryReduction.two_mul_q hn) c c' u μ ν
+
+private def chirp3 (i : Fin 2) : ZMod 3 := if i = 0 then 0 else 1
+
+private noncomputable def spectrum3 (i : Fin 2) (l : ZMod 3) : ℂ :=
+  let x : ℝ := if i = 0 then 2 * Real.sqrt 3 + Real.sqrt 15 else -2 * Real.sqrt 3 + Real.sqrt 15
+  if l = 0 then 1 else (-3 + Complex.I * (x : ℂ)) / (3 + Complex.I * (x : ℂ))
+
+theorem three_exact_family :
+    (∀ p : Index 3,
+      (matrices chirp3 spectrum3 p).transpose = matrices chirp3 spectrum3 p ∧
+      matrices chirp3 spectrum3 p * (matrices chirp3 spectrum3 p).conjTranspose = 1 ∧
+      (matrices chirp3 spectrum3 p).conjTranspose * matrices chirp3 spectrum3 p = 1) ∧
+    (∀ p r : Index 3, Matrix.trace
+      (matrices chirp3 spectrum3 p * (matrices chirp3 spectrum3 r).conjTranspose) =
+      if p = r then (3 : ℂ) else 0) ∧
+    (∃ B : Module.Basis (Index 3) ℂ (symmetricSpace 3),
+      ∀ p, (B p : Matrix (ZMod 3) (ZMod 3) ℂ) = matrices chirp3 spectrum3 p) := by
+  rw [← space_eq]
+  exact ⟨SymmetricUnitaryReduction.three_symmetry_unitarity,
+    SymmetricUnitaryReduction.three_gram,
+    ⟨SymmetricUnitaryReduction.three_basis, SymmetricUnitaryReduction.three_basis_apply⟩⟩
+
+theorem common_chirp_failure (hn : Odd n) (h3 : 3 ≤ n) (c : ZMod n)
+    (μ : Fin ((n+1)/2) → ZMod n → ℂ)
+    (hmod : ∀ i l, ‖μ i l‖ = 1) (heven : ∀ i l, μ i (-l) = μ i l) :
+    ¬ (∀ p r : Index n, p ≠ r → Matrix.trace
+      (matrices (fun _ => c) μ p * (matrices (fun _ => c) μ r).conjTranspose) = 0) :=
+  SymmetricUnitaryReduction.common_chirp_obstruction hn h3 c μ (fun i => ⟨hmod i,heven i⟩)
+
+#print axioms common_chirp_failure
+#print axioms symmetry_and_unitarity
+#print axioms exact_trace
+#print axioms scalar_conditions
+#print axioms exact_basis
+#print axioms quantitative_trace
+#print axioms three_exact_family
+
+end ExternalSymmetricUnitaryReductionCheck

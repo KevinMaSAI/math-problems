@@ -23,3 +23,5 @@ import MathProblems.TernarySixPalindromes.OptimalReal
 import MathProblems.TernarySixPalindromes.OptimalArbitrary
 
 import MathProblems.DoubledGraphs.Main
+
+import MathProblems.SymmetricUnitaryReduction.Main

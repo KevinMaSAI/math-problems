@@ -12,7 +12,7 @@ A collection of **12 mathematical preprints in 8 problem families** curated by [
 | --- | --- | --- |
 | [Doubled graphs](preprints/doubled-graphs/) | Locally irregular edge colourings for subcubic graphs and a complement construction for unbounded degrees. | [PDF](preprints/doubled-graphs/paper.pdf) · [Lean 4 (D4)](lean/DOUBLED_GRAPHS.md) |
 | [Parking functions](preprints/parking-functions/) | Which adjacent comparison patterns occur most often? | [PDF](preprints/parking-functions/paper.pdf) · [Lean 4](lean/MathProblems/ParkingFunctions/Main.lean) |
-| [Symmetric unitary bases](preprints/symmetric-unitaries/) | Constructions in odd dimensions from 3 through 67. The general odd case remains open. | [PDF](preprints/symmetric-unitaries/paper/paper.pdf) · [Lean 4 (n=5)](lean/MathProblems/SymmetricUnitaryFive/Main.lean) |
+| [Symmetric unitary bases](preprints/symmetric-unitaries/) | Constructions in odd dimensions from 3 through 67. The general odd case remains open. | [PDF](preprints/symmetric-unitaries/paper/paper.pdf) · [Lean 4 (reduction, n=3 and n=5)](lean/SYMMETRIC_UNITARY_REDUCTION.md) |
 | [Lie subalgebras](preprints/lie-subalgebra/) | A proposed presentation for the subalgebra in Tao’s question. | [PDF](preprints/lie-subalgebra/paper/paper.pdf) |
 | [Set partitions](preprints/threshold-four/) | Simple negative zeros when counting blocks of size at least four. | [PDF](preprints/threshold-four/threshold4_paper.pdf) |
 | [Balanced binary arrays](preprints/balanced-arrays/) | Real zeros for four columns, with at most two ones per row. | [PDF](preprints/balanced-arrays/balanced_arrays_u24_paper.pdf) |
@@ -21,7 +21,7 @@ A collection of **12 mathematical preprints in 8 problem families** curated by [
 
 ## Lean 4 formalizations
 
-[Build locally](lean/README.md) · [Axiom audit of 381 declarations](lean/Audit.lean) · [Independent statements](lean/Specification.lean) · [GitHub Actions](https://github.com/KevinMaSAI/math-problems/actions/workflows/lean.yml)
+[Build locally](lean/README.md) · [Axiom audit of 521 declarations](lean/Audit.lean) · [Independent statements](lean/Specification.lean) · [GitHub Actions](https://github.com/KevinMaSAI/math-problems/actions/workflows/lean.yml)
 
 ### Doubled graphs and a family of nonregular graphs
 
@@ -77,11 +77,16 @@ Lean also verifies a [conditional implication](lean/MathProblems/CantorUniformTr
 
 [Bound 4](lean/MathProblems/CantorPalindrome/Main.lean) · [Sharpness proof](lean/MathProblems/CantorPalindrome/Sharpness.lean) · [Proof guide](lean/CANTOR_PALINDROME.md)
 
-### Symmetric unitary basis in dimension five
+### Symmetric unitary bases in odd dimensions
 
-The 15 matrices in [Section 3 of the paper](preprints/symmetric-unitaries/paper/paper.pdf) form an orthogonal basis of the space of complex symmetric 5 × 5 matrices. Lean verifies symmetry, both unitary identities, all 225 trace inner products, linear independence and spanning over ℂ. The proof covers the explicit construction at $n=5$.
+For the construction in [Section 2](preprints/symmetric-unitaries/paper/paper.pdf), Lean proves a reduction valid in **every positive odd dimension**, including composite dimensions. Given even spectra of unit modulus, the matrices form an orthogonal basis of the complex symmetric matrices if and only if the scalar equations $E_{ij}=0$ hold for all $i<j$. This leaves $(n^2-1)/4$ real equations after phase normalization.
 
-[Main theorem](lean/MathProblems/SymmetricUnitaryFive/Main.lean) · [Verification report](lean/FORMALIZATION_REPORT.md)
+- **Dimension 3.** [Exact radical parameters](lean/MathProblems/SymmetricUnitaryReduction/ExplicitThree.lean) satisfy the single complex equation. The [general theorem](lean/MathProblems/SymmetricUnitaryReduction/Basis.lean) yields [six symmetric unitaries](lean/MathProblems/SymmetricUnitaryReduction/ThreeBasis.lean) with trace Gram matrix $3I_6$.
+- **Dimension 5.** The [15 previously verified matrices](lean/MathProblems/SymmetricUnitaryFive/Main.lean) agree [entry by entry](lean/MathProblems/SymmetricUnitaryReduction/BridgeFive.lean) with the general construction after reindexing. Their 225 trace inner products give the scalar equations.
+
+The reduction leaves the existence of solutions for arbitrary odd $n$ open. The manuscript's interval certificates through dimension 67 are outside this formalization.
+
+[Proof and extensions](lean/SYMMETRIC_UNITARY_REDUCTION.md) · [Orthogonality criterion](lean/MathProblems/SymmetricUnitaryReduction/Orthogonality.lean) · [Dimension-five report](lean/FORMALIZATION_REPORT.md)
 
 ## Reading and reproducing the work
 

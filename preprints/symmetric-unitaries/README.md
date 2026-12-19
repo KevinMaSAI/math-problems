@@ -14,11 +14,13 @@ It proves, by an exact n = 5 construction and a computer-assisted Krawczyk / Arb
 
 本文**没有**解决全部奇数维情形，只证明了每个奇数 **3 ≤ n ≤ 67** 存在由对称酉矩阵组成的正交基底，因而上述猜想对所有 n ≤ 68 成立。一般奇数维情形仍然开放。
 
-## Lean 4 proof for n = 5 / 五阶情形的形式化证明
+## Lean 4 proofs / 形式化证明
 
-The [Lean theorem](../../lean/MathProblems/SymmetricUnitaryFive/Main.lean) verifies the 15 explicit matrices in Section 3 and packages them as a basis. See the [build instructions](../../lean/) and [verification report](../../lean/FORMALIZATION_REPORT.md).
+The [general reduction](../../lean/SYMMETRIC_UNITARY_REDUCTION.md) applies to every positive odd dimension. An [exact construction in dimension three](../../lean/MathProblems/SymmetricUnitaryReduction/ThreeBasis.lean) uses it to obtain six symmetric unitaries. The [dimension-five comparison](../../lean/MathProblems/SymmetricUnitaryReduction/BridgeFive.lean) identifies all 15 matrices from [Section 3](../../lean/MathProblems/SymmetricUnitaryFive/Main.lean) entry by entry. The interval certificates and the mixed-unitary rank corollary remain outside this Lean development.
 
-[Lean 证明](../../lean/MathProblems/SymmetricUnitaryFive/Main.lean)覆盖第 3 节中 15 个五阶对称酉矩阵的显式构造及其正交基性质。其他奇数维的区间计算与混合酉秩推论尚未形式化。
+[一般约化定理](../../lean/SYMMETRIC_UNITARY_REDUCTION.md)适用于任意正奇数维。Lean 用精确根式构造了三阶的六个基矩阵，并验证了五阶一般公式与原有的 15 个显式矩阵逐项相等。区间计算证书和混合酉秩推论尚未形式化。
+
+[Build instructions / 复现](../../lean/README.md) · [Dimension-five verification / 五阶验证报告](../../lean/FORMALIZATION_REPORT.md)
 
 ## Identifiers and files / 标识与文件
 

@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | [倍边图](preprints/doubled-graphs/) | 最大度不超过 3 的图与一族度数无上界的图的局部不规则边染色。 | [PDF](preprints/doubled-graphs/paper.pdf) · [Lean 4（D4）](lean/DOUBLED_GRAPHS.md) |
 | [停车函数](preprints/parking-functions/) | 哪些相邻比较模式对应的停车函数最多？ | [PDF](preprints/parking-functions/paper.pdf) · [Lean 4](lean/MathProblems/ParkingFunctions/Main.lean) |
-| [对称酉矩阵正交基](preprints/symmetric-unitaries/) | 给出 3 至 67 各奇数维的构造。一般奇数维情形仍未解决。 | [PDF](preprints/symmetric-unitaries/paper/paper.pdf) · [Lean 4 (n=5)](lean/MathProblems/SymmetricUnitaryFive/Main.lean) |
+| [对称酉矩阵正交基](preprints/symmetric-unitaries/) | 给出 3 至 67 各奇数维的构造。一般奇数维情形仍未解决。 | [PDF](preprints/symmetric-unitaries/paper/paper.pdf) · [Lean 4（一般约化、三阶与五阶）](lean/SYMMETRIC_UNITARY_REDUCTION.md) |
 | [李子代数](preprints/lie-subalgebra/) | 针对陶哲轩提出的问题，给出一组候选完备关系。 | [PDF](preprints/lie-subalgebra/paper/paper.pdf) |
 | [集合划分](preprints/threshold-four/) | 按大小至少为 4 的块数计数，研究所得多项式的负单根。 | [PDF](preprints/threshold-four/threshold4_paper.pdf) |
 | [平衡二元矩阵](preprints/balanced-arrays/) | 固定 4 列、每行至多两个 1，按共同列和计数，研究多项式的实根。 | [PDF](preprints/balanced-arrays/balanced_arrays_u24_paper.pdf) |
@@ -21,7 +21,7 @@
 
 ## Lean 4 形式化证明
 
-[本地复现](lean/README.md) · [381 项公理审计](lean/Audit.lean) · [独立检查定理表述](lean/Specification.lean) · [GitHub Actions](https://github.com/KevinMaSAI/math-problems/actions/workflows/lean.yml)
+[本地复现](lean/README.md) · [521 项公理审计](lean/Audit.lean) · [独立检查定理表述](lean/Specification.lean) · [GitHub Actions](https://github.com/KevinMaSAI/math-problems/actions/workflows/lean.yml)
 
 ### 倍边图的局部不规则二染色
 
@@ -77,11 +77,16 @@ Lean 还验证了一条[条件推论](lean/MathProblems/CantorUniformTranslation
 
 [上界 4](lean/MathProblems/CantorPalindrome/Main.lean) · [最优性证明](lean/MathProblems/CantorPalindrome/Sharpness.lean) · [证明说明](lean/CANTOR_PALINDROME.md)
 
-### 五阶对称酉矩阵正交基
+### 奇数维对称酉矩阵正交基
 
-[论文第 3 节](preprints/symmetric-unitaries/paper/paper.pdf)给出的 15 个五阶对称酉矩阵构成复对称矩阵空间的一组正交基。Lean 验证了对称性、双侧酉性、全部 225 个迹内积、复线性无关和张成性。形式化仅覆盖 $n=5$ 的显式构造。
+Lean 证明了[论文第 2 节](preprints/symmetric-unitaries/paper/paper.pdf)的约化定理，适用于**任意正奇数维**，包括奇合数维。在论文的构造中，给定模长为 1 的偶对称频谱，所得矩阵构成复对称矩阵空间的正交基，当且仅当对所有 $i<j$ 都有 $E_{ij}=0$。相位归一化后，共有 $(n^2-1)/4$ 个实方程。
 
-[主定理](lean/MathProblems/SymmetricUnitaryFive/Main.lean) · [验证报告](lean/FORMALIZATION_REPORT.md)
+- **三阶。** [精确根式参数](lean/MathProblems/SymmetricUnitaryReduction/ExplicitThree.lean)满足唯一的复方程。由[一般定理](lean/MathProblems/SymmetricUnitaryReduction/Basis.lean)得到[六个对称酉矩阵组成的正交基](lean/MathProblems/SymmetricUnitaryReduction/ThreeBasis.lean)，迹内积的 Gram 矩阵为 $3I_6$。
+- **五阶。** 重新编号后，一般构造与[已有的 15 个五阶矩阵](lean/MathProblems/SymmetricUnitaryFive/Main.lean)[逐项相等](lean/MathProblems/SymmetricUnitaryReduction/BridgeFive.lean)。由原先验证的 225 个迹内积可反推出标量方程成立。
+
+一般奇数维的方程是否都有解仍未解决。论文中覆盖至 67 维的区间计算证书尚未形式化。
+
+[证明与强化结果](lean/SYMMETRIC_UNITARY_REDUCTION.md) · [正交性充要条件](lean/MathProblems/SymmetricUnitaryReduction/Orthogonality.lean) · [五阶验证报告](lean/FORMALIZATION_REPORT.md)
 
 ## 阅读与复现
 

@@ -1,6 +1,6 @@
 # Lean 4 proofs for Math Problems
 
-All six formalizations are available through `import MathProblems` with Lean and Mathlib 4.36.0.
+All seven formalizations are available through `import MathProblems` with Lean and Mathlib 4.36.0.
 
 | Result | Theorem | Guide |
 | --- | --- | --- |
@@ -9,6 +9,7 @@ All six formalizations are available through `import MathProblems` with Lean and
 | Bound 145 for one rational shift and all Cantor points | [`explicit_uniform_cap_145_all`](MathProblems/CantorUniformTranslation/Main.lean) | [Proof and certificate](CANTOR_UNIFORM_TRANSLATION.md) |
 | Parking functions and maximizing comparison patterns | [`maximizing_encoding_iff`](MathProblems/ParkingFunctions/Main.lean) | [Classification and proof](PARKING_FUNCTIONS.md) |
 | Bound 4 with a Cantor point chosen for each shift | [`sharp_palindrome_cap`](MathProblems/CantorPalindrome/Main.lean) | [Proof and certificate](CANTOR_PALINDROME.md) |
+| Odd-dimensional reduction and the six matrices in dimension three | [`reduction`](MathProblems/SymmetricUnitaryReduction/Basis.lean) · [`three_basis`](MathProblems/SymmetricUnitaryReduction/ThreeBasis.lean) | [Proof and extensions](SYMMETRIC_UNITARY_REDUCTION.md) |
 | Symmetric unitary basis in dimension five | [`explicit_symmetric_unitary_orthogonal_basis_five`](MathProblems/SymmetricUnitaryFive/Main.lean) | [Verification report](FORMALIZATION_REPORT.md) |
 
 ## Reproduce
@@ -49,13 +50,14 @@ python scripts/check_axioms.py
 lake env lean Specification.lean
 ```
 
-The [axiom audit](Audit.lean) checks **381 declarations** across the six projects.
-These include 89 for doubled graphs, 136 for ternary words (59 earlier and 77 for optimality), 53 for the uniform translation bound 145,
-42 for parking functions, 29 for the bound 4 and 32 for matrices.
+The [axiom audit](Audit.lean) checks **521 declarations** across the seven projects.
+These include 140 for the odd-dimensional reduction, 89 for doubled graphs, 136 for ternary words (59 earlier and 77 for optimality), 53 for the uniform translation bound 145,
+42 for parking functions, 29 for the bound 4 and 32 for the original dimension-five proof.
 The [audit script](scripts/check_axioms.py) runs `lake env lean Audit.lean`
 and permits only `propext`, `Classical.choice` and `Quot.sound`.
 
 The [independent import test](Specification.lean) restates the targets using Mathlib objects.
+For the reduction it checks seven statements, including the exact dimension-three family, using explicit finite sums and matrix entries.
 For doubled graphs it uses modular cycle adjacency and explicit red and blue sums to check the canonical family and the D4 extension.
 It checks the ternary square bounds using contiguous factors, positive periods and the signed root-length formula.
 It also checks the parking-function classification using sorted preferences and finite functions,
@@ -162,6 +164,10 @@ open CantorPalindrome
 
 See the [paper](../preprints/integer-base-expansions/paper3-rational-translation-cantor-set.pdf), the [sharpness proof](MathProblems/CantorPalindrome/Sharpness.lean)
 and the [formalization guide](CANTOR_PALINDROME.md).
+
+## Odd-dimensional reduction
+
+The [reduction guide](SYMMETRIC_UNITARY_REDUCTION.md) links the general theorems, the explicit three-dimensional basis and the comparison with the existing dimension-five proof. The [independent statements](Specification.lean) use the trace pairing linear in the first argument.
 
 ## Symmetric unitary basis in dimension five
 
