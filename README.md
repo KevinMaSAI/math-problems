@@ -17,24 +17,24 @@ A collection of **12 mathematical preprints in 8 problem families** curated by [
 | [Set partitions](preprints/threshold-four/) | Simple negative zeros when counting blocks of size at least four. | [PDF](preprints/threshold-four/threshold4_paper.pdf) |
 | [Balanced binary arrays](preprints/balanced-arrays/) | Real zeros for four columns, with at most two ones per row. | [PDF](preprints/balanced-arrays/balanced_arrays_u24_paper.pdf) |
 | [Long cycles](preprints/long-cycles/) | A candidate proof of real-rootedness and interlacing for excedance polynomials. | [PDF](preprints/long-cycles/Long-Cycle-Excedance-Preprint.pdf) |
-| [Integer-base expansions](preprints/integer-base-expansions/) | Squares, palindromes, rational translations and factor entropy. | [1](preprints/integer-base-expansions/paper1-squares-disjoint-repeats-finite-windows.pdf) · [2](preprints/integer-base-expansions/paper2-powers-palindromes-growing-multipliers.pdf) · [3](preprints/integer-base-expansions/paper3-rational-translation-cantor-set.pdf) · [4](preprints/integer-base-expansions/paper4-factor-entropy-threshold.pdf) · [5](preprints/integer-base-expansions/paper5-affine-separation-transcendental-family.pdf) · [Squares](lean/TERNARY_SIX_PALINDROMES.md) · [Bound 4](lean/MathProblems/CantorPalindrome/Main.lean) · [Bound 145](lean/MathProblems/CantorUniformTranslation/Main.lean) |
+| [Integer-base expansions](preprints/integer-base-expansions/) | Squares, palindromes, rational translations and factor entropy. | [1](preprints/integer-base-expansions/paper1-squares-disjoint-repeats-finite-windows.pdf) · [2](preprints/integer-base-expansions/paper2-powers-palindromes-growing-multipliers.pdf) · [3](preprints/integer-base-expansions/paper3-rational-translation-cantor-set.pdf) · [4](preprints/integer-base-expansions/paper4-factor-entropy-threshold.pdf) · [5](preprints/integer-base-expansions/paper5-affine-separation-transcendental-family.pdf) · [Squares](lean/TERNARY_OPTIMALITY.md) · [Bound 4](lean/MathProblems/CantorPalindrome/Main.lean) · [Bound 145](lean/MathProblems/CantorUniformTranslation/Main.lean) |
 
 ## Lean 4 formalizations
 
-[Build locally](lean/README.md) · [Axiom audit of 215 declarations](lean/Audit.lean) · [Independent statements](lean/Specification.lean) · [GitHub Actions](https://github.com/KevinMaSAI/math-problems/actions/workflows/lean.yml)
+[Build locally](lean/README.md) · [Axiom audit of 292 declarations](lean/Audit.lean) · [Independent statements](lean/Specification.lean) · [GitHub Actions](https://github.com/KevinMaSAI/math-problems/actions/workflows/lean.yml)
 
-### Long squares in ternary words with few palindromes
+### Sharp bounds for squares in ternary words
 
-A square $UU$ consists of two adjacent copies of a nonempty word. Consider a ternary word of length $L$ with at most six distinct palindromic factors, counting the empty word. Assume that every contiguous factor of length $m$ and positive period $p$ satisfies $4m < 9p$.
+Let $W$ be a ternary word of length $L$ with at most six distinct palindromic factors, including the empty word. Every contiguous factor of length $m$ and positive period $p$ must satisfy $4m<9p$.
 
-[Theorem 3.2 in the paper](preprints/integer-base-expansions/paper1-squares-disjoint-repeats-finite-windows.pdf) guarantees a square with root length $|U| > L/128$ for $L \ge 64$. Lean verifies two stronger guarantees under the same hypotheses.
+**For $L\ge 10$, some adjacent square $UU$ satisfies $L\le 20|U|$.** The nonempty root has a prescribed length $\ell_s=(4\cdot 2^s-(-1)^s)/3$ from the sequence $1,3,5,11,21,43,\ldots$. This strengthens [Theorem 3.2 of the paper](preprints/integer-base-expansions/paper1-squares-disjoint-repeats-finite-windows.pdf), which gives $L<128|U|$ for $L\ge 64$.
 
-- For $L \ge 48$, the root length exceeds $L/96$. [Proof](lean/MathProblems/TernarySixPalindromes/ImprovedBound.lean)
-- For $L \ge 19$, the root length exceeds $L/33$. [Stronger proof](lean/MathProblems/TernarySixPalindromes/NineBitBound.lean)
+- **Starting length.** For the strict bound $L<21|U|$, the least threshold is **10**. The admissible word `010120101` has only squares of root length 2, which is absent from the sequence.
+- **Coefficient.** At starting length 10, the least nonstrict coefficient is **20**. The admissible word `00120012201200122001` has square-root lengths 1, 4 and 8. Only 1 is prescribed, giving equality. Thus $L<C|U|$ works exactly for $C>20$, and the least integer coefficient is **21**.
 
-In each case the root length can be chosen from $(4\cdot 2^s-(-1)^s)/3$ for integers $s \ge 0$. These are sufficient bounds. The formalization makes no claim of optimality.
+With unrestricted roots, the least threshold at strict coefficient 21 is [8](lean/MathProblems/TernarySixPalindromes/OptimalArbitrary.lean).
 
-[Original theorem in Lean](lean/MathProblems/TernarySixPalindromes/Main.lean) · [Refinements and reproduction](lean/TERNARY_SIX_PALINDROMES.md) · [Infinite words](lean/MathProblems/TernarySixPalindromes/Infinite.lean)
+[Optimality](lean/MathProblems/TernarySixPalindromes/Optimality.lean) · [Nonstrict bound](lean/MathProblems/TernarySixPalindromes/OptimalNonstrict.lean) · [Counterexamples](lean/MathProblems/TernarySixPalindromes/OptimalCounterexamples.lean) · [Proof and reproduction](lean/TERNARY_OPTIMALITY.md) · [Earlier bounds and infinite words](lean/TERNARY_SIX_PALINDROMES.md)
 
 ### Largest adjacent-comparison classes of parking functions
 

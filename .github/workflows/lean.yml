@@ -1,7 +1,7 @@
 name: Verify the Lean formalization
 on:
   push:
-    branches: [main, lean/symmetric-unitary-five, lean/cantor-palindrome-sharp-cap, lean/parking-function-encoding-maxima, lean/cantor-uniform-translation-145, lean/ternary-six-palindromes]
+    branches: [main, lean/symmetric-unitary-five, lean/cantor-palindrome-sharp-cap, lean/parking-function-encoding-maxima, lean/cantor-uniform-translation-145, lean/ternary-six-palindromes, lean/ternary-six-palindromes-optimality]
     paths: ['lean/**', '.github/workflows/lean.yml']
   pull_request:
     paths: ['lean/**', '.github/workflows/lean.yml']
@@ -30,6 +30,12 @@ jobs:
       - name: Compare the six-palindrome frontier certificate
         working-directory: lean
         run: python3 -I -B scripts/check_ternary_frontiers.py --check
+      - name: Reproduce the optimality certificates
+        working-directory: lean
+        run: |
+          python3 -I -B scripts/check_ternary_threshold_frontier.py --check
+          python3 -I -B scripts/check_optimal_finite.py
+          python3 -I -B scripts/check_ternary_optimality_independent.py
       - name: Compile project proofs
         working-directory: lean
         run: lake build

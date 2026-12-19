@@ -49,7 +49,7 @@ corresponding explicit matrix.
 ## Local verification on Windows
 
 The timings below describe the original 32-declaration matrix audit.
-The [current project audit](README.md#reproduce) covers 215 declarations across all five developments.
+The [current project audit](README.md#reproduce) covers 292 declarations across all five developments.
 
 The Lean sources were prepared with OpenAI Dot. A separate Windows checkout
 recompiled all project modules from source with Lean 4.36.0. It used

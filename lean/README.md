@@ -4,7 +4,7 @@ All five formalizations are available through `import MathProblems` with Lean an
 
 | Result | Theorem | Guide |
 | --- | --- | --- |
-| Long squares in ternary words with at most six palindromes | [`proportional_square_33`](MathProblems/TernarySixPalindromes/NineBitBound.lean) | [Theorem and refinements](TERNARY_SIX_PALINDROMES.md) |
+| Prescribed squares in ternary words with at most six palindromes | [`optimal_parameters`](MathProblems/TernarySixPalindromes/Optimality.lean) | [Sharp bounds](TERNARY_OPTIMALITY.md) · [Earlier results](TERNARY_SIX_PALINDROMES.md) |
 | Bound 145 for one rational shift and all Cantor points | [`explicit_uniform_cap_145_all`](MathProblems/CantorUniformTranslation/Main.lean) | [Proof and certificate](CANTOR_UNIFORM_TRANSLATION.md) |
 | Parking functions and maximizing comparison patterns | [`maximizing_encoding_iff`](MathProblems/ParkingFunctions/Main.lean) | [Classification and proof](PARKING_FUNCTIONS.md) |
 | Bound 4 with a Cantor point chosen for each shift | [`sharp_palindrome_cap`](MathProblems/CantorPalindrome/Main.lean) | [Proof and certificate](CANTOR_PALINDROME.md) |
@@ -19,6 +19,9 @@ cd lean
 bash scripts/get_cache.sh
 python3 -I -B scripts/generate_uniform_cantor_trace.py --check
 python3 -I -B scripts/check_ternary_frontiers.py --check
+python3 -I -B scripts/check_ternary_threshold_frontier.py --check
+python3 -I -B scripts/check_optimal_finite.py
+python3 -I -B scripts/check_ternary_optimality_independent.py
 lake build
 python3 scripts/check_axioms.py
 lake env lean Specification.lean
@@ -35,13 +38,16 @@ $imports = Get-ChildItem -Path MathProblems -Recurse -File -Filter '*.lean' |
 lake exe cache get @imports
 python -I -B scripts/generate_uniform_cantor_trace.py --check
 python -I -B scripts/check_ternary_frontiers.py --check
+python -I -B scripts/check_ternary_threshold_frontier.py --check
+python -I -B scripts/check_optimal_finite.py
+python -I -B scripts/check_ternary_optimality_independent.py
 lake build
 python scripts/check_axioms.py
 lake env lean Specification.lean
 ```
 
-The [axiom audit](Audit.lean) checks **215 declarations** across the five projects.
-These include 59 for ternary words, 53 for the uniform translation bound 145,
+The [axiom audit](Audit.lean) checks **292 declarations** across the five projects.
+These include 136 for ternary words (59 earlier and 77 for optimality), 53 for the uniform translation bound 145,
 42 for parking functions, 29 for the bound 4 and 32 for matrices.
 The [audit script](scripts/check_axioms.py) runs `lake env lean Audit.lean`
 and permits only `propext`, `Classical.choice` and `Quot.sound`.
@@ -59,15 +65,19 @@ set `XDG_CACHE_HOME` to a writable directory before fetching cache files.
 
 ## Long squares in ternary words
 
-The [proof guide](TERNARY_SIX_PALINDROMES.md) links the manuscript theorem to
-its refinements. These statements count the empty palindrome and exclude
-exponents equal to 9/4. The hypotheses are the same for all three rows.
+The [optimality proof](TERNARY_OPTIMALITY.md) retains the prescribed root-length
+sequence from the [original result](TERNARY_SIX_PALINDROMES.md). All bounds
+count the empty palindrome and exclude exponents equal to $9/4$. At threshold
+10 the nonstrict coefficient 20 is attained. The strict real coefficients form
+the interval $(20,\infty)$, so the smallest integer among them is 21.
 
-| Sufficient length | Strict root bound | Declaration |
+| Starting length | Root length guarantee | Declaration |
 | --- | --- | --- |
 | 64 | Greater than $L/128$ | [`proportional_square_explicit`](MathProblems/TernarySixPalindromes/Main.lean) |
 | 48 | Greater than $L/96$ | [`proportional_square_96`](MathProblems/TernarySixPalindromes/ImprovedBound.lean) |
 | 19 | Greater than $L/33$ | [`proportional_square_33`](MathProblems/TernarySixPalindromes/NineBitBound.lean) |
+| 10 | Greater than $L/21$ | [`optimal_parameters`](MathProblems/TernarySixPalindromes/Optimality.lean) |
+| 10 | At least $L/20$ | [`prescribed_square_nonstrict_20_from_10`](MathProblems/TernarySixPalindromes/OptimalNonstrict.lean) |
 
 ```lean
 import MathProblems
@@ -76,6 +86,10 @@ open TernarySixPalindromes
 #check proportional_square_explicit
 #check proportional_square_96
 #check proportional_square_33
+#check optimal_parameters
+#check prescribed_square_nonstrict_20_from_10
+#check guarantee_real_iff
+#check arbitrary_guarantee_21_iff
 #check fixed_scale_18_shifted
 #check arbitrarily_late_fixed_scale
 ```

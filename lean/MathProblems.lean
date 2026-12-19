@@ -13,3 +13,11 @@ import MathProblems.TernarySixPalindromes.ImprovedBound
 import MathProblems.TernarySixPalindromes.Infinite
 import MathProblems.TernarySixPalindromes.SharperBound
 import MathProblems.TernarySixPalindromes.NineBitBound
+
+import MathProblems.TernarySixPalindromes.Optimality
+
+import MathProblems.TernarySixPalindromes.OptimalThresholdBound29
+
+import MathProblems.TernarySixPalindromes.OptimalFixedScale
+import MathProblems.TernarySixPalindromes.OptimalReal
+import MathProblems.TernarySixPalindromes.OptimalArbitrary

@@ -300,3 +300,149 @@ theorem positive_scales (s : ℕ) (hs : 1 ≤ s) (w : TWord) (hw : 18 * 2^s ≤ 
 #print axioms positive_scales
 
 end ExternalTernarySixCheck
+
+namespace ExternalTernarySixCheck
+
+/-- Independent statement using decompositions, indexed periodicity, and signed lengths. -/
+def Target (c n : ℕ) : Prop :=
+  ∀ w : TWord, n ≤ w.length → WordFree w →
+    ((PalCatalogue w).Finite ∧ (PalCatalogue w).ncard ≤ 6) →
+    ∃ s : ℕ, ∃ u : TWord, u ≠ [] ∧
+      (∃ p q : TWord, w = p ++ u ++ u ++ q) ∧
+      3 * (u.length : ℤ) = 4 * (2 : ℤ)^s - (-1 : ℤ)^s ∧
+      w.length < c * u.length
+
+theorem target_agrees (c n : ℕ) : Target c n ↔ TernarySixPalindromes.Guarantee c n := by
+  constructor
+  · intro h w hw hf hp
+    change (TernarySixPalindromes.PalindromicFactors w).Finite ∧
+      (TernarySixPalindromes.PalindromicFactors w).ncard ≤ 6 at hp
+    rw [← catalogue_agrees] at hp
+    obtain ⟨s, u, hne, ⟨p, q, he⟩, hlen, hlt⟩ := h w hw ((wordFree_agrees w).mpr hf) hp
+    have hfactor : TernarySixPalindromes.IsFactor (u ++ u) w :=
+      TernarySixPalindromes.factor_iff_exists.mpr ⟨p, q, by simpa only [List.append_assoc] using he⟩
+    have hcast : (u.length : ℤ) = (TernarySixPalindromes.rootLength s : ℤ) := by
+      have hr := TernarySixPalindromes.rootLength_signed s
+      omega
+    exact ⟨s, u, ⟨hne, hfactor⟩, by exact_mod_cast hcast, hlt⟩
+  · intro h w hw hf hp
+    rw [catalogue_agrees] at hp
+    exact check_bound w c (h w hw ((wordFree_agrees w).mp hf) hp)
+
+theorem optimal_integer_target (c : ℕ) : Target c 10 ↔ 21 ≤ c :=
+  (target_agrees c 10).trans (TernarySixPalindromes.optimal_integer_constant c)
+
+theorem optimal_threshold_target (n : ℕ) : Target 21 n ↔ 10 ≤ n :=
+  (target_agrees 21 n).trans (TernarySixPalindromes.optimal_starting_length n)
+
+theorem exact_33_threshold_target (n : ℕ) : Target 33 n ↔ 10 ≤ n :=
+  (target_agrees 33 n).trans (TernarySixPalindromes.threshold_33_iff n)
+
+#print axioms target_agrees
+#print axioms optimal_integer_target
+#print axioms optimal_threshold_target
+#print axioms exact_33_threshold_target
+
+end ExternalTernarySixCheck
+
+namespace ExternalTernarySixCheck
+
+def RealTarget (c : ℝ) (n : ℕ) : Prop :=
+  ∀ w : TWord, n ≤ w.length → WordFree w →
+    ((PalCatalogue w).Finite ∧ (PalCatalogue w).ncard ≤ 6) →
+    ∃ s : ℕ, ∃ u : TWord, u ≠ [] ∧
+      (∃ p q : TWord, w = p ++ u ++ u ++ q) ∧
+      3 * (u.length : ℤ) = 4 * (2 : ℤ)^s - (-1 : ℤ)^s ∧
+      (w.length : ℝ) < c * (u.length : ℝ)
+
+theorem real_target_agrees (c : ℝ) (n : ℕ) :
+    RealTarget c n ↔ TernarySixPalindromes.GuaranteeReal c n := by
+  constructor
+  · intro h w hw hf hp
+    change (TernarySixPalindromes.PalindromicFactors w).Finite ∧
+      (TernarySixPalindromes.PalindromicFactors w).ncard ≤ 6 at hp
+    rw [← catalogue_agrees] at hp
+    obtain ⟨s, u, hne, ⟨p, q, he⟩, hlen, hlt⟩ := h w hw ((wordFree_agrees w).mpr hf) hp
+    have hfactor : TernarySixPalindromes.IsFactor (u ++ u) w :=
+      TernarySixPalindromes.factor_iff_exists.mpr ⟨p, q, by simpa only [List.append_assoc] using he⟩
+    have hcast : (u.length : ℤ) = (TernarySixPalindromes.rootLength s : ℤ) := by
+      have hr := TernarySixPalindromes.rootLength_signed s
+      omega
+    exact ⟨s, u, ⟨hne, hfactor⟩, by exact_mod_cast hcast, hlt⟩
+  · intro h w hw hf hp
+    rw [catalogue_agrees] at hp
+    obtain ⟨s, u, ⟨hne, hin⟩, hlen, hlt⟩ := h w hw ((wordFree_agrees w).mp hf) hp
+    obtain ⟨p, q, he⟩ := TernarySixPalindromes.factor_iff_exists.mp hin
+    exact ⟨s, u, hne, ⟨p, q, by simpa only [List.append_assoc] using he⟩,
+      by rw [hlen, TernarySixPalindromes.rootLength_signed], hlt⟩
+
+theorem real_coefficient_target (c : ℝ) : RealTarget c 10 ↔ 20 < c :=
+  (real_target_agrees c 10).trans (TernarySixPalindromes.guarantee_real_iff c)
+
+def ArbitraryTarget (c n : ℕ) : Prop :=
+  ∀ w : TWord, n ≤ w.length → WordFree w →
+    ((PalCatalogue w).Finite ∧ (PalCatalogue w).ncard ≤ 6) →
+    ∃ u : TWord, u ≠ [] ∧ (∃ p q : TWord, w = p ++ u ++ u ++ q) ∧ w.length < c * u.length
+
+theorem arbitrary_target_agrees (c n : ℕ) :
+    ArbitraryTarget c n ↔ TernarySixPalindromes.ArbitraryGuarantee c n := by
+  constructor
+  · intro h w hw hf hp
+    change (TernarySixPalindromes.PalindromicFactors w).Finite ∧
+      (TernarySixPalindromes.PalindromicFactors w).ncard ≤ 6 at hp
+    rw [← catalogue_agrees] at hp
+    obtain ⟨u, hne, ⟨p, q, he⟩, hlt⟩ := h w hw ((wordFree_agrees w).mpr hf) hp
+    have hfactor : TernarySixPalindromes.IsFactor (u ++ u) w :=
+      TernarySixPalindromes.factor_iff_exists.mpr ⟨p, q, by simpa only [List.append_assoc] using he⟩
+    exact ⟨u, ⟨hne, hfactor⟩, hlt⟩
+  · intro h w hw hf hp
+    rw [catalogue_agrees] at hp
+    obtain ⟨u, ⟨hne, hin⟩, hlt⟩ := h w hw ((wordFree_agrees w).mp hf) hp
+    obtain ⟨p, q, he⟩ := TernarySixPalindromes.factor_iff_exists.mp hin
+    exact ⟨u, hne, ⟨p, q, by simpa only [List.append_assoc] using he⟩, hlt⟩
+
+theorem arbitrary_threshold_target (n : ℕ) : ArbitraryTarget 21 n ↔ 8 ≤ n :=
+  (arbitrary_target_agrees 21 n).trans (TernarySixPalindromes.arbitrary_guarantee_21_iff n)
+
+#print axioms real_target_agrees
+#print axioms real_coefficient_target
+#print axioms arbitrary_target_agrees
+#print axioms arbitrary_threshold_target
+
+/-- Nonstrict bound on the same adjacent square whose root has the signed length. -/
+def WeakTarget (c : ℕ) : Prop :=
+  ∀ w : TWord, 10 ≤ w.length → WordFree w →
+    ((PalCatalogue w).Finite ∧ (PalCatalogue w).ncard ≤ 6) →
+    ∃ s : ℕ, ∃ u : TWord, u ≠ [] ∧
+      (∃ p q : TWord, w = p ++ u ++ u ++ q) ∧
+      3 * (u.length : ℤ) = 4 * (2 : ℤ)^s - (-1 : ℤ)^s ∧
+      w.length ≤ c * u.length
+
+theorem nonstrict_twenty_target : WeakTarget 20 := by
+  intro w hw hf hp
+  rw [catalogue_agrees] at hp
+  obtain ⟨s, u, ⟨hne, hin⟩, hlen, hle⟩ :=
+    TernarySixPalindromes.prescribed_square_nonstrict_20_from_10 w hw
+      ((wordFree_agrees w).mp hf) hp
+  obtain ⟨p, q, he⟩ := TernarySixPalindromes.factor_iff_exists.mp hin
+  exact ⟨s, u, hne, ⟨p, q, by simpa only [List.append_assoc] using he⟩,
+    by rw [hlen, TernarySixPalindromes.rootLength_signed], hle⟩
+
+theorem optimal_nonstrict_target : IsLeast {c : ℕ | WeakTarget c} 20 := by
+  refine ⟨nonstrict_twenty_target, ?_⟩
+  intro c hc
+  change WeakTarget c at hc
+  have h : Target (c + 1) 10 := by
+    intro w hw hf hp
+    obtain ⟨s, u, hne, hin, hlen, hle⟩ := hc w hw hf hp
+    have hpos : 0 < u.length := List.length_pos_iff.mpr hne
+    refine ⟨s, u, hne, hin, hlen, ?_⟩
+    rw [Nat.add_mul, Nat.one_mul]
+    exact lt_of_le_of_lt hle (Nat.lt_add_of_pos_right hpos)
+  have hmin := (optimal_integer_target (c + 1)).mp h
+  omega
+
+#print axioms nonstrict_twenty_target
+#print axioms optimal_nonstrict_target
+
+end ExternalTernarySixCheck

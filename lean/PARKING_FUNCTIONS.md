@@ -26,7 +26,7 @@ computing the maximum remains outside the formalization.
 
 Follow the [build and audit instructions](README.md#reproduce) for Bash or PowerShell.
 The [axiom audit](Audit.lean) covers 42 parking-function declarations and
-173 from the other four developments. The [independent specification](Specification.lean)
+250 from the other four developments. The [independent specification](Specification.lean)
 checks the classification, both exceptional lengths and the maximum-value
 identity using [a separate count](MathProblems/ParkingFunctions/SpecificationBridge.lean)
 of functions from `Fin n` to `Fin n`.

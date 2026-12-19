@@ -18,7 +18,11 @@ $$
 | $L \ge 19$ | Greater than $L/57$ | [`proportional_square_57`](MathProblems/TernarySixPalindromes/SharperBound.lean) |
 | **$L \ge 19$** | **Greater than $L/33$** | [`proportional_square_33`](MathProblems/TernarySixPalindromes/NineBitBound.lean) |
 
-The first row is the manuscript result. The others are refinements in the Lean development. Both 19 and 33 are sufficient bounds. The proof makes no claim of optimality.
+The first row is the manuscript result. The other rows are earlier refinements.
+The [optimality extension](TERNARY_OPTIMALITY.md) lowers the threshold to 10
+and proves $L\le20|U|$ for the same prescribed lengths. It establishes the
+least threshold for the strict coefficients 21 and 33, and the least integer
+strict coefficient at threshold 10.
 
 ## Prescribed scales
 
@@ -47,7 +51,7 @@ To compare the generated files without rewriting them, run the following command
 python3 -I -B scripts/check_ternary_frontiers.py --check
 ```
 
-### Independent Windows build
+### Windows build before the optimality extension
 
 An isolated checkout used Lean 4.36.0, the nine pinned external dependencies and no precompiled project modules. The 26 new proof modules matched the delivered sources byte for byte. The build emitted style, module-import and deprecation warnings.
 

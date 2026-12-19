@@ -58,7 +58,7 @@ The archive contains `threshold4_paper.tex` and the `proof_and_replay/` director
 
 28 pages · [LaTeX](preprints/integer-base-expansions/paper1-finite-windows/main.tex) · [Project](preprints/integer-base-expansions/)
 
-[Lean 4 proof of Theorem 3.2](lean/MathProblems/TernarySixPalindromes/Main.lean) · [Improved bounds](lean/MathProblems/TernarySixPalindromes/NineBitBound.lean) · [Proof guide](lean/TERNARY_SIX_PALINDROMES.md)
+[Lean 4 proof of Theorem 3.2](lean/MathProblems/TernarySixPalindromes/Main.lean) · [Optimal threshold and coefficient](lean/MathProblems/TernarySixPalindromes/Optimality.lean) · [Sharp nonstrict bound](lean/MathProblems/TernarySixPalindromes/OptimalNonstrict.lean) · [Optimality guide](lean/TERNARY_OPTIMALITY.md) · [Proof guide](lean/TERNARY_SIX_PALINDROMES.md)
 
 ### 09 · [Long powers and palindromes under growing integer multipliers](preprints/integer-base-expansions/paper2-powers-palindromes-growing-multipliers.pdf)
 
