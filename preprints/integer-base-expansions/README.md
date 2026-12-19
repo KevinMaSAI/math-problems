@@ -7,6 +7,8 @@ Preprints on squares, palindromes, and integer base expansions by Qiyuan Ma (Sch
 4. A factor-entropy threshold for palindromes after rational translation — `paper4-factor-entropy-threshold.pdf`, `paper4-entropy-threshold/`
 5. Affine separation of squares and palindromes and a full-dimensional transcendental family — `paper5-affine-separation-transcendental-family.pdf`, `paper5-affine-separation/`
 
+**Lean 4 proof for paper 1.** For 9/4-free ternary words with at most six distinct palindromic factors (including the empty word), [Theorem 3.2](paper1-finite-windows/finite-windows.tex) guarantees a square with root length greater than $L/128$ for $L \ge 64$. The [stronger result](../../lean/MathProblems/TernarySixPalindromes/NineBitBound.lean) gives a root longer than $L/33$ for $L \ge 19$. See the [proof guide](../../lean/TERNARY_SIX_PALINDROMES.md) for the exact lengths and the infinite-word corollaries.
+
 **Paper 3 revision (30 November 2026).** [Updated PDF](paper3-rational-translation-cantor-set.pdf), [sharp-cap theorem and proof](paper3-cantor-translation/sharp-cap.tex), and [finite check](paper3-cantor-translation/universal-cap-four.js). For each real shift there is a Cantor point (depending on the shift) with ternary palindrome cap 4. Cap 3 fails for a specific rational shift. This does not change the quantifiers of the earlier uniform-translation result.
 
 **Lean 4 proofs for paper 3**

@@ -7,3 +7,9 @@ import MathProblems.ParkingFunctions.Main
 import MathProblems.CantorUniformTranslation.Main
 import MathProblems.CantorUniformTranslation.Sharpness
 import MathProblems.CantorUniformTranslation.Arithmetic
+
+import MathProblems.TernarySixPalindromes.Main
+import MathProblems.TernarySixPalindromes.ImprovedBound
+import MathProblems.TernarySixPalindromes.Infinite
+import MathProblems.TernarySixPalindromes.SharperBound
+import MathProblems.TernarySixPalindromes.NineBitBound

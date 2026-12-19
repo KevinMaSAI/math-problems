@@ -1,9 +1,10 @@
 # Lean 4 proofs for Math Problems
 
-All four formalizations are available through `import MathProblems` with Lean and Mathlib 4.36.0.
+All five formalizations are available through `import MathProblems` with Lean and Mathlib 4.36.0.
 
 | Result | Theorem | Guide |
 | --- | --- | --- |
+| Long squares in ternary words with at most six palindromes | [`proportional_square_33`](MathProblems/TernarySixPalindromes/NineBitBound.lean) | [Theorem and refinements](TERNARY_SIX_PALINDROMES.md) |
 | Bound 145 for one rational shift and all Cantor points | [`explicit_uniform_cap_145_all`](MathProblems/CantorUniformTranslation/Main.lean) | [Proof and certificate](CANTOR_UNIFORM_TRANSLATION.md) |
 | Parking functions and maximizing comparison patterns | [`maximizing_encoding_iff`](MathProblems/ParkingFunctions/Main.lean) | [Classification and proof](PARKING_FUNCTIONS.md) |
 | Bound 4 with a Cantor point chosen for each shift | [`sharp_palindrome_cap`](MathProblems/CantorPalindrome/Main.lean) | [Proof and certificate](CANTOR_PALINDROME.md) |
@@ -17,6 +18,7 @@ Use Elan, Git and Python 3.9 or later. The project pins Lean and Mathlib to 4.36
 cd lean
 bash scripts/get_cache.sh
 python3 -I -B scripts/generate_uniform_cantor_trace.py --check
+python3 -I -B scripts/check_ternary_frontiers.py --check
 lake build
 python3 scripts/check_axioms.py
 lake env lean Specification.lean
@@ -32,18 +34,21 @@ $imports = Get-ChildItem -Path MathProblems -Recurse -File -Filter '*.lean' |
   ForEach-Object { ($_ -split ' ')[1] } | Sort-Object -Unique
 lake exe cache get @imports
 python -I -B scripts/generate_uniform_cantor_trace.py --check
+python -I -B scripts/check_ternary_frontiers.py --check
 lake build
 python scripts/check_axioms.py
 lake env lean Specification.lean
 ```
 
-The [axiom audit](Audit.lean) checks **156 declarations**. The uniform translation proof
-adds 53 to the previous 103 (42 for parking functions, 29 for the bound 4 and 32 for matrices).
+The [axiom audit](Audit.lean) checks **215 declarations** across the five projects.
+These include 59 for ternary words, 53 for the uniform translation bound 145,
+42 for parking functions, 29 for the bound 4 and 32 for matrices.
 The [audit script](scripts/check_axioms.py) runs `lake env lean Audit.lean`
 and permits only `propext`, `Classical.choice` and `Quot.sound`.
 
 The [independent import test](Specification.lean) restates the targets using Mathlib objects.
-It checks the parking-function classification using sorted preferences and finite functions,
+It checks the ternary square bounds using contiguous factors, positive periods and the signed root-length formula.
+It also checks the parking-function classification using sorted preferences and finite functions,
 both Cantor statements, the exact uniform shift and its optimality, the conditional arithmetic
 implication, and the matrix theorems and basis.
 
@@ -51,6 +56,29 @@ The toolchain and full dependency revision list are locked in
 `lean-toolchain` and `lake-manifest.json`. The cache is optional if all
 dependencies are built from source. On a system with a read-only home,
 set `XDG_CACHE_HOME` to a writable directory before fetching cache files.
+
+## Long squares in ternary words
+
+The [proof guide](TERNARY_SIX_PALINDROMES.md) links the manuscript theorem to
+its refinements. These statements count the empty palindrome and exclude
+exponents equal to 9/4. The hypotheses are the same for all three rows.
+
+| Sufficient length | Strict root bound | Declaration |
+| --- | --- | --- |
+| 64 | Greater than $L/128$ | [`proportional_square_explicit`](MathProblems/TernarySixPalindromes/Main.lean) |
+| 48 | Greater than $L/96$ | [`proportional_square_96`](MathProblems/TernarySixPalindromes/ImprovedBound.lean) |
+| 19 | Greater than $L/33$ | [`proportional_square_33`](MathProblems/TernarySixPalindromes/NineBitBound.lean) |
+
+```lean
+import MathProblems
+open TernarySixPalindromes
+
+#check proportional_square_explicit
+#check proportional_square_96
+#check proportional_square_33
+#check fixed_scale_18_shifted
+#check arbitrarily_late_fixed_scale
+```
 
 ## Parking functions
 

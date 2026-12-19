@@ -19,7 +19,7 @@ fractional digits. Hence `UniversalCap k` holds exactly when $k \ge 4$.
 ## Verification
 
 Follow the [Bash or PowerShell instructions](README.md#reproduce).
-The shared [audit](Audit.lean) covers 156 declarations, including 29 in
+The shared [audit](Audit.lean) covers 215 declarations, including 29 in
 `CantorPalindrome`. The [independent specification](Specification.lean)
 checks all five exported targets using the standard Cantor set and
 canonical ternary fractional digits.

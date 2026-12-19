@@ -1,7 +1,7 @@
 name: Verify the Lean formalization
 on:
   push:
-    branches: [main, lean/symmetric-unitary-five, lean/cantor-palindrome-sharp-cap, lean/parking-function-encoding-maxima, lean/cantor-uniform-translation-145]
+    branches: [main, lean/symmetric-unitary-five, lean/cantor-palindrome-sharp-cap, lean/parking-function-encoding-maxima, lean/cantor-uniform-translation-145, lean/ternary-six-palindromes]
     paths: ['lean/**', '.github/workflows/lean.yml']
   pull_request:
     paths: ['lean/**', '.github/workflows/lean.yml']
@@ -27,6 +27,9 @@ jobs:
       - name: Compare generated uniform Cantor certificate
         working-directory: lean
         run: python3 -I -B scripts/generate_uniform_cantor_trace.py --check
+      - name: Compare the six-palindrome frontier certificate
+        working-directory: lean
+        run: python3 -I -B scripts/check_ternary_frontiers.py --check
       - name: Compile project proofs
         working-directory: lean
         run: lake build

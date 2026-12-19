@@ -17,11 +17,24 @@
 | [集合划分](preprints/threshold-four/) | 按大小至少为 4 的块数计数，研究所得多项式的负单根。 | [PDF](preprints/threshold-four/threshold4_paper.pdf) |
 | [平衡二元矩阵](preprints/balanced-arrays/) | 固定 4 列、每行至多两个 1，按共同列和计数，研究多项式的实根。 | [PDF](preprints/balanced-arrays/balanced_arrays_u24_paper.pdf) |
 | [长循环排列](preprints/long-cycles/) | 限制最小循环长度，给出超越数多项式实根性与交错性的候选证明。 | [PDF](preprints/long-cycles/Long-Cycle-Excedance-Preprint.pdf) |
-| [整数进制展开](preprints/integer-base-expansions/) | 研究平方词、回文、有理平移与因子熵。 | [1](preprints/integer-base-expansions/paper1-squares-disjoint-repeats-finite-windows.pdf) · [2](preprints/integer-base-expansions/paper2-powers-palindromes-growing-multipliers.pdf) · [3](preprints/integer-base-expansions/paper3-rational-translation-cantor-set.pdf) · [4](preprints/integer-base-expansions/paper4-factor-entropy-threshold.pdf) · [5](preprints/integer-base-expansions/paper5-affine-separation-transcendental-family.pdf) · [上界 4](lean/MathProblems/CantorPalindrome/Main.lean) · [上界 145](lean/MathProblems/CantorUniformTranslation/Main.lean) |
+| [整数进制展开](preprints/integer-base-expansions/) | 研究平方词、回文、有理平移与因子熵。 | [1](preprints/integer-base-expansions/paper1-squares-disjoint-repeats-finite-windows.pdf) · [2](preprints/integer-base-expansions/paper2-powers-palindromes-growing-multipliers.pdf) · [3](preprints/integer-base-expansions/paper3-rational-translation-cantor-set.pdf) · [4](preprints/integer-base-expansions/paper4-factor-entropy-threshold.pdf) · [5](preprints/integer-base-expansions/paper5-affine-separation-transcendental-family.pdf) · [平方词](lean/TERNARY_SIX_PALINDROMES.md) · [上界 4](lean/MathProblems/CantorPalindrome/Main.lean) · [上界 145](lean/MathProblems/CantorUniformTranslation/Main.lean) |
 
 ## Lean 4 形式化证明
 
-[本地复现](lean/README.md) · [156 项公理审计](lean/Audit.lean) · [独立检查定理表述](lean/Specification.lean) · [GitHub Actions](https://github.com/KevinMaSAI/math-problems/actions/workflows/lean.yml)
+[本地复现](lean/README.md) · [215 项公理审计](lean/Audit.lean) · [独立检查定理表述](lean/Specification.lean) · [GitHub Actions](https://github.com/KevinMaSAI/math-problems/actions/workflows/lean.yml)
+
+### 三元词中的长平方词
+
+平方词 $UU$ 由两个相邻且相同的非空词组成。设三元词的长度为 $L$，它至多含有六种不同的回文子串（含空词），且任意连续子串的长度都严格小于其任一正周期的 $9/4$ 倍。
+
+在这些条件下，[原论文的定理 3.2](preprints/integer-base-expansions/paper1-squares-disjoint-repeats-finite-windows.pdf)保证当 $L \ge 64$ 时，存在根长 $|U| > L/128$ 的平方词。Lean 验证了两个更强的结论。
+
+- 当 $L \ge 48$ 时，可保证 $|U| > L/96$。[查看证明](lean/MathProblems/TernarySixPalindromes/ImprovedBound.lean)
+- 当 $L \ge 19$ 时，可保证 $|U| > L/33$。[查看更强的证明](lean/MathProblems/TernarySixPalindromes/NineBitBound.lean)
+
+两种情形都可选取根长 $|U|=(4\cdot 2^s-(-1)^s)/3$，其中 $s$ 是非负整数。这里的 19 是已验证的起始词长，证明没有断言 19 和 33 是最优常数。
+
+[原定理的 Lean 证明](lean/MathProblems/TernarySixPalindromes/Main.lean) · [强化证明与复现](lean/TERNARY_SIX_PALINDROMES.md) · [无限词推论](lean/MathProblems/TernarySixPalindromes/Infinite.lean)
 
 ### 哪些相邻比较编码对应的停车函数最多？
 

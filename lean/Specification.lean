@@ -183,3 +183,120 @@ theorem conditional_arithmetic_target
 #print axioms conditional_arithmetic_target
 
 end ExternalCantorUniformCheck
+
+namespace ExternalTernarySixCheck
+
+abbrev TWord := List (Fin 3)
+
+def Contiguous (v w : TWord) : Prop :=
+  ∃ p q : TWord, w = p ++ v ++ q
+
+def PalCatalogue (w : TWord) : Set TWord :=
+  {v | Contiguous v w ∧ v.reverse = v}
+
+def WordFree (w : TWord) : Prop :=
+  ∀ v, Contiguous v w → ∀ p : ℕ, 0 < p →
+    (∀ i < v.length - p, v[i]? = v[i+p]?) → 4 * v.length < 9 * p
+
+theorem empty_counts (w : TWord) : [] ∈ PalCatalogue w :=
+  ⟨⟨[], w, by simp⟩, rfl⟩
+
+theorem catalogue_agrees (w : TWord) :
+    PalCatalogue w = TernarySixPalindromes.PalindromicFactors w := by
+  ext v
+  change (Contiguous v w ∧ v.reverse = v) ↔
+    (TernarySixPalindromes.IsFactor v w ∧ v.reverse = v)
+  rw [Contiguous, TernarySixPalindromes.factor_iff_exists]
+
+theorem wordFree_agrees (w : TWord) :
+    WordFree w ↔ TernarySixPalindromes.NineFourthFree w := by
+  unfold WordFree TernarySixPalindromes.NineFourthFree Contiguous
+  simp only [TernarySixPalindromes.factor_iff_exists, List.hasPeriod_iff_getElem?]
+
+theorem explicit_target (w : TWord) (hw : 64 ≤ w.length)
+    (hf : WordFree w) (hp : (PalCatalogue w).Finite ∧ (PalCatalogue w).ncard ≤ 6) :
+    ∃ s : ℕ, ∃ u : TWord, u ≠ [] ∧
+      (∃ p q : TWord, w = p ++ u ++ u ++ q) ∧
+      3 * (u.length : ℤ) = 4 * (2 : ℤ)^s - (-1 : ℤ)^s ∧
+      w.length < 128 * u.length := by
+  rw [catalogue_agrees] at hp
+  obtain ⟨s, u, ⟨hne, hin⟩, hlen, hlt⟩ :=
+    TernarySixPalindromes.proportional_square_explicit w hw ((wordFree_agrees w).mp hf) hp
+  obtain ⟨p, q, he⟩ := TernarySixPalindromes.factor_iff_exists.mp hin
+  exact ⟨s, u, hne, ⟨p, q, by simpa only [List.append_assoc] using he⟩,
+    by rw [hlen, TernarySixPalindromes.rootLength_signed], hlt⟩
+
+theorem fixed_scale_target (s : ℕ) (w : TWord) (hw : 64 * 2^s ≤ w.length)
+    (hf : WordFree w) (hp : (PalCatalogue w).Finite ∧ (PalCatalogue w).ncard ≤ 6) :
+    ∃ u : TWord, u ≠ [] ∧
+      (∃ p q : TWord, w = p ++ u ++ u ++ q) ∧
+      3 * (u.length : ℤ) = 4 * (2 : ℤ)^s - (-1 : ℤ)^s := by
+  rw [catalogue_agrees] at hp
+  obtain ⟨u, ⟨hne, hin⟩, hlen⟩ :=
+    TernarySixPalindromes.fixed_scale_64 s w hw ((wordFree_agrees w).mp hf) hp
+  obtain ⟨p, q, he⟩ := TernarySixPalindromes.factor_iff_exists.mp hin
+  exact ⟨u, hne, ⟨p, q, by simpa only [List.append_assoc] using he⟩,
+    by rw [hlen, TernarySixPalindromes.rootLength_signed]⟩
+
+/-- The exponent exactly 9/4 is excluded, rather than merely larger exponents. -/
+example : ¬ WordFree ([0,1,2,0,0,1,2,0,0] : TWord) := by
+  let w : TWord := [0,1,2,0,0,1,2,0,0]
+  intro h
+  have hf := (wordFree_agrees w).mp h
+  have hp : w.HasPeriod 4 := ⟨[1,2,0,0], rfl⟩
+  exact TernarySixPalindromes.NineFourthFree.not_factor_of_period hf
+    (by decide) hp (by decide) (List.infix_refl w)
+
+example : (List.range 10).map TernarySixPalindromes.rootLength =
+    [1,3,5,11,21,43,85,171,341,683] := by decide
+
+#print axioms explicit_target
+#print axioms fixed_scale_target
+
+/-- Check that the same contiguous square satisfies both the strict bound
+and the signed length identity under the original hypotheses. -/
+private theorem check_bound (w : TWord) (c : ℕ)
+    (h : ∃ s : ℕ, ∃ u : TWord, TernarySixPalindromes.HasSquareRoot w u ∧
+      u.length = TernarySixPalindromes.rootLength s ∧ w.length < c * u.length) :
+    ∃ s : ℕ, ∃ u : TWord, u ≠ [] ∧
+      (∃ p q : TWord, w = p ++ u ++ u ++ q) ∧
+      3 * (u.length : ℤ) = 4 * (2 : ℤ)^s - (-1 : ℤ)^s ∧ w.length < c * u.length := by
+  obtain ⟨s, u, ⟨hne, hin⟩, hlen, hlt⟩ := h
+  obtain ⟨p, q, he⟩ := TernarySixPalindromes.factor_iff_exists.mp hin
+  exact ⟨s, u, hne, ⟨p, q, by simpa only [List.append_assoc] using he⟩,
+    by rw [hlen, TernarySixPalindromes.rootLength_signed], hlt⟩
+
+theorem bound_96_from_48 (w : TWord) (hw : 48 ≤ w.length)
+    (hf : WordFree w) (hp : (PalCatalogue w).Finite ∧ (PalCatalogue w).ncard ≤ 6) :
+    ∃ s : ℕ, ∃ u : TWord, u ≠ [] ∧
+      (∃ p q : TWord, w = p ++ u ++ u ++ q) ∧
+      3 * (u.length : ℤ) = 4 * (2 : ℤ)^s - (-1 : ℤ)^s ∧ w.length < 96 * u.length := by
+  rw [catalogue_agrees] at hp
+  exact check_bound w 96
+    (TernarySixPalindromes.proportional_square_96 w hw ((wordFree_agrees w).mp hf) hp)
+
+theorem bound_33_from_19 (w : TWord) (hw : 19 ≤ w.length)
+    (hf : WordFree w) (hp : (PalCatalogue w).Finite ∧ (PalCatalogue w).ncard ≤ 6) :
+    ∃ s : ℕ, ∃ u : TWord, u ≠ [] ∧
+      (∃ p q : TWord, w = p ++ u ++ u ++ q) ∧
+      3 * (u.length : ℤ) = 4 * (2 : ℤ)^s - (-1 : ℤ)^s ∧ w.length < 33 * u.length := by
+  rw [catalogue_agrees] at hp
+  exact check_bound w 33
+    (TernarySixPalindromes.proportional_square_33 w hw ((wordFree_agrees w).mp hf) hp)
+
+theorem positive_scales (s : ℕ) (hs : 1 ≤ s) (w : TWord) (hw : 18 * 2^s ≤ w.length + 3)
+    (hf : WordFree w) (hp : (PalCatalogue w).Finite ∧ (PalCatalogue w).ncard ≤ 6) :
+    ∃ u : TWord, u ≠ [] ∧ (∃ p q : TWord, w = p ++ u ++ u ++ q) ∧
+      3 * (u.length : ℤ) = 4 * (2 : ℤ)^s - (-1 : ℤ)^s := by
+  rw [catalogue_agrees] at hp
+  obtain ⟨u, ⟨hne, hin⟩, hlen⟩ :=
+    TernarySixPalindromes.fixed_scale_18_shifted s hs w hw ((wordFree_agrees w).mp hf) hp
+  obtain ⟨p, q, he⟩ := TernarySixPalindromes.factor_iff_exists.mp hin
+  exact ⟨u, hne, ⟨p, q, by simpa only [List.append_assoc] using he⟩,
+    by rw [hlen, TernarySixPalindromes.rootLength_signed]⟩
+
+#print axioms bound_96_from_48
+#print axioms bound_33_from_19
+#print axioms positive_scales
+
+end ExternalTernarySixCheck
