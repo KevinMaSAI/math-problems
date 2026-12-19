@@ -2,7 +2,7 @@
 
 **English** · [中文](README_zh.md)
 
-A collection of **12 mathematical preprints in 8 problem families** curated by [Qiyuan Ma](https://orcid.org/0009-0000-9532-0821), with LaTeX sources, proof notes and computational checks.
+A collection of **13 mathematical preprints in 9 problem families** curated by [Qiyuan Ma](https://orcid.org/0009-0000-9532-0821), with LaTeX sources, proof notes and computational checks.
 
 [Research overview (PDF)](overview.pdf) · [Manuscripts and supporting files](CONTENTS.md) · [History and provenance](history.md) · [Lean 4](lean/)
 
@@ -18,6 +18,7 @@ A collection of **12 mathematical preprints in 8 problem families** curated by [
 | [Balanced binary arrays](preprints/balanced-arrays/) | Real zeros for four columns, with at most two ones per row. | [PDF](preprints/balanced-arrays/balanced_arrays_u24_paper.pdf) |
 | [Long cycles](preprints/long-cycles/) | A candidate proof of real-rootedness and interlacing for excedance polynomials. | [PDF](preprints/long-cycles/Long-Cycle-Excedance-Preprint.pdf) |
 | [Integer-base expansions](preprints/integer-base-expansions/) | Squares, palindromes, rational translations and factor entropy. | [1](preprints/integer-base-expansions/paper1-squares-disjoint-repeats-finite-windows.pdf) · [2](preprints/integer-base-expansions/paper2-powers-palindromes-growing-multipliers.pdf) · [3](preprints/integer-base-expansions/paper3-rational-translation-cantor-set.pdf) · [4](preprints/integer-base-expansions/paper4-factor-entropy-threshold.pdf) · [5](preprints/integer-base-expansions/paper5-affine-separation-transcendental-family.pdf) · [Squares](lean/TERNARY_OPTIMALITY.md) · [Bound 4](lean/MathProblems/CantorPalindrome/Main.lean) · [Bound 145](lean/MathProblems/CantorUniformTranslation/Main.lean) |
+| [Five factorials](preprints/five-factorials/) | Finiteness of integer shifts taking five factorials to squares. | [PDF](preprints/five-factorials/five-factorials.pdf) |
 
 ## Lean 4 formalizations
 
